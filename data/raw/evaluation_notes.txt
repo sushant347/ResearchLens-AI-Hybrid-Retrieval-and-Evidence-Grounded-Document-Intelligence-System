@@ -1,0 +1,3 @@
+Recall at k measures the fraction of relevant items retrieved among the first k results.
+Mean reciprocal rank averages the reciprocal rank of the first relevant result.
+Faithfulness measures whether answer claims are supported by the supplied evidence.

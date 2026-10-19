@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+.cache/
+*.pyc
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/rag_notes.txt
+!data/raw/evaluation_notes.txt
+!data/raw/security_notes.txt
