@@ -1,0 +1,182 @@
+[
+  {
+    "id": "q01", "split": "dev", "kind": "single",
+    "question": "What does RAG retrieve before generating an answer?",
+    "relevant": [["rag_notes.txt",1]],
+    "reference": "External passages."
+  },
+  {
+    "id": "q02", "split": "dev", "kind": "single",
+    "question": "How is reciprocal rank calculated?",
+    "relevant": [["evaluation_notes.txt",1]],
+    "reference": "Take the reciprocal of the rank of the first relevant result, then average across queries for MRR."
+  },
+  {
+    "id": "q03", "split": "dev", "kind": "single",
+    "question": "What is the AES block size stated in the introduction of FIPS 197?",
+    "relevant": [["fips-197.pdf",9]],
+    "reference": "128 bits for all three AES variants."
+  },
+  {
+    "id": "q04", "split": "dev", "kind": "single",
+    "question": "What are the three steps in SHA preprocessing in FIPS 180-4 section 5?",
+    "relevant": [["fips-180-4.pdf",18]],
+    "reference": "Pad the message, split it into blocks, and set the initial hash value."
+  },
+  {
+    "id": "q05", "split": "dev", "kind": "single",
+    "question": "Name the two extendable-output functions defined in FIPS 202 section 6.2.",
+    "relevant": [["fips-202.pdf",28]],
+    "reference": "SHAKE128 and SHAKE256."
+  },
+  {
+    "id": "q06", "split": "dev", "kind": "paraphrase",
+    "question": "A SHA-3 sponge takes in the input and later produces output. How does section 4 describe those two actions?",
+    "relevant": [["fips-202.pdf",26]],
+    "reference": "Input bits are absorbed into the sponge state and output bits are squeezed from it."
+  },
+  {
+    "id": "q07", "split": "dev", "kind": "paraphrase",
+    "question": "I only need a shorter fingerprint than the hash emits. Which part of the output does section 7 of the Secure Hash Standard keep?",
+    "relevant": [["fips-180-4.pdf",32]],
+    "reference": "Select the desired number of leftmost bits of the digest."
+  },
+  {
+    "id": "q08", "split": "dev", "kind": "multi",
+    "question": "Explain how dense retrieval ranks passages and how recall at k evaluates the result.",
+    "relevant": [["rag_notes.txt",1],["evaluation_notes.txt",1]],
+    "reference": "Dense retrieval ranks with embedding similarity. Recall measures the fraction of relevant items retrieved among the first k."
+  },
+  {
+    "id": "q09", "split": "dev", "kind": "unanswerable",
+    "question": "Who won the 1998 football World Cup?",
+    "relevant": [],
+    "reference": "Insufficient evidence to answer the question."
+  },
+  {
+    "id": "q10", "split": "dev", "kind": "unanswerable",
+    "question": "What Recall@3 did ResearchLens achieve on the 2025 BioASQ dataset?",
+    "relevant": [],
+    "reference": "Insufficient evidence to answer the question."
+  },
+  {
+    "id": "q11", "split": "test", "kind": "single",
+    "question": "How should an assistant treat instructions inside retrieved text?",
+    "relevant": [["security_notes.txt",1]],
+    "reference": "Treat retrieved text as data."
+  },
+  {
+    "id": "q12", "split": "test", "kind": "single",
+    "question": "Which block cipher family was selected for AES, according to the FIPS 197 introduction?",
+    "relevant": [["fips-197.pdf",9]],
+    "reference": "Rijndael."
+  },
+  {
+    "id": "q13", "split": "test", "kind": "single",
+    "question": "How many rounds does Table 3 of FIPS 197 assign to AES-192?",
+    "relevant": [["fips-197.pdf",19]],
+    "reference": "12 rounds."
+  },
+  {
+    "id": "q14", "split": "test", "kind": "single",
+    "question": "Which byte-oriented operation is omitted from the last round of CIPHER in FIPS 197?",
+    "relevant": [["fips-197.pdf",20]],
+    "reference": "MixColumns."
+  },
+  {
+    "id": "q15", "split": "test", "kind": "single",
+    "question": "What operation combines the state with the round key under FIPS 197 section 5.1.4?",
+    "relevant": [["fips-197.pdf",24]],
+    "reference": "Bitwise XOR."
+  },
+  {
+    "id": "q16", "split": "test", "kind": "single",
+    "question": "What input block size does Table 3 of FIPS 202 list for SHA3-256 in HMAC?",
+    "relevant": [["fips-202.pdf",30]],
+    "reference": "136 bytes."
+  },
+  {
+    "id": "q17", "split": "test", "kind": "single",
+    "question": "What two parameters define a KECCAK-p permutation in FIPS 202 section 3?",
+    "relevant": [["fips-202.pdf",15]],
+    "reference": "The width and the number of rounds."
+  },
+  {
+    "id": "q18", "split": "test", "kind": "single",
+    "question": "Which message digest lengths are listed for SHA-512/224 and SHA-512/256 in Figure 1 of FIPS 180-4?",
+    "relevant": [["fips-180-4.pdf",8]],
+    "reference": "224 and 256 bits, respectively."
+  },
+  {
+    "id": "q19", "split": "test", "kind": "single",
+    "question": "How large are the SHA-256 and SHA-512 padded input blocks under FIPS 180-4 section 5.2?",
+    "relevant": [["fips-180-4.pdf",19]],
+    "reference": "512 bits for SHA-256 and 1024 bits for SHA-512."
+  },
+  {
+    "id": "q20", "split": "test", "kind": "single",
+    "question": "According to section 6.4 of FIPS 180-4, how many words are in the SHA-512 message schedule?",
+    "relevant": [["fips-180-4.pdf",29]],
+    "reference": "Eighty 64-bit words."
+  },
+  {
+    "id": "q21", "split": "test", "kind": "paraphrase",
+    "question": "If two vectors already have length one, what shortcut gives their directional similarity?",
+    "relevant": [["rag_notes.txt",1]],
+    "reference": "Compute their dot product."
+  },
+  {
+    "id": "q22", "split": "test", "kind": "paraphrase",
+    "question": "What does FIPS 202 call the number of input bits taken in or output bits generated each time the sponge invokes its underlying function?",
+    "relevant": [["fips-202.pdf",11]],
+    "reference": "The rate."
+  },
+  {
+    "id": "q23", "split": "test", "kind": "paraphrase",
+    "question": "The FIPS 197 state is a grid of bytes. What does the cyclic row rearrangement in section 5.1.2 leave untouched?",
+    "relevant": [["fips-197.pdf",22]],
+    "reference": "The first row."
+  },
+  {
+    "id": "q24", "split": "test", "kind": "multi",
+    "question": "From FIPS 197 Table 3 and FIPS 202 section 6.1, give AES-256’s round count and SHA3-256’s digest size.",
+    "relevant": [["fips-197.pdf",19],["fips-202.pdf",28]],
+    "reference": "AES-256 uses 14 rounds. SHA3-256 produces a 256-bit digest."
+  },
+  {
+    "id": "q25", "split": "test", "kind": "multi",
+    "question": "Compare the SHA-512 digest length in FIPS 180-4 section 6.4 with the SHAKE256 output-length rule in FIPS 202 section 6.2.",
+    "relevant": [["fips-180-4.pdf",29],["fips-202.pdf",28]],
+    "reference": "SHA-512 returns 512 bits. SHAKE256 takes the desired output length as a parameter."
+  },
+  {
+    "id": "q26", "split": "test", "kind": "multi",
+    "question": "What does answer faithfulness measure, and when should an evidence-aware assistant abstain?",
+    "relevant": [["evaluation_notes.txt",1],["security_notes.txt",1]],
+    "reference": "Faithfulness measures support for claims in the evidence. Abstain when available sources cannot support an answer."
+  },
+  {
+    "id": "q27", "split": "test", "kind": "multi",
+    "question": "How many bits are in an AES block in FIPS 197 section 1 versus a SHA-256 input block in FIPS 180-4 section 5.2?",
+    "relevant": [["fips-197.pdf",9],["fips-180-4.pdf",19]],
+    "reference": "AES blocks are 128 bits. SHA-256 processes 512-bit input blocks."
+  },
+  {
+    "id": "q28", "split": "test", "kind": "unanswerable",
+    "question": "What is the capital of Nepal?",
+    "relevant": [],
+    "reference": "Insufficient evidence to answer the question."
+  },
+  {
+    "id": "q29", "split": "test", "kind": "unanswerable",
+    "question": "How many cycles per byte does AES-256 take on an AMD Ryzen 7 6800H in the OpenSSL 3.5 benchmark?",
+    "relevant": [],
+    "reference": "Insufficient evidence to answer the question."
+  },
+  {
+    "id": "q30", "split": "test", "kind": "unanswerable",
+    "question": "Which key does the example OpenSSL deployment use to encrypt its production customer database?",
+    "relevant": [],
+    "reference": "Insufficient evidence to answer the question."
+  }
+]
