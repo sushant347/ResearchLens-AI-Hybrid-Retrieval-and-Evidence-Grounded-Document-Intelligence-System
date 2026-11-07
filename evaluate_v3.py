@@ -152,9 +152,10 @@ def diagnose(index, dense, sparse, cases, saved_rows, cutoff, depth):
     outputs = []
     for case, row in zip(cases, saved_rows, strict=True):
         filters = case.get('filters', {})
-        dense_hits = dense.search(case['question'], depth, **filters)
-        sparse_hits = sparse.search(case['question'], depth, **filters)
-        ranked = [Result(c, s) for c, s in dense_hits] + [Result(c, s) for c, s in sparse_hits]
+        probe_depth = max(depth, DIAGNOSTIC_DEPTH)
+        dense_hits = dense.search(case['question'], probe_depth, **filters)
+        sparse_hits = sparse.search(case['question'], probe_depth, **filters)
+        ranked = [Result(c, s) for c, s in dense_hits[:depth] + sparse_hits[:depth]]
         accepted = row['score'] is not None and row['score'] >= cutoff
         problems = []
         for gold in case['gold']:
@@ -229,7 +230,7 @@ def evaluate_profile(index, dense, sparse, dev, test, k, depth, constant, modes)
               f"MRR={test_summary['rr']:.3f} gate={selected.cutoff:.3f}", flush=True)
         if mode == 'hybrid':
             results[mode]['diagnostics'] = diagnose(index, dense, sparse, test, test_rows,
-                                                     selected.cutoff, max(depth, DIAGNOSTIC_DEPTH))
+                                                     selected.cutoff, max(depth, k))
     return results
 
 

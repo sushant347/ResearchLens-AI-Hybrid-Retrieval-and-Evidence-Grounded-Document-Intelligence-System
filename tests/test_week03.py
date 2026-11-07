@@ -7,7 +7,7 @@ import pymupdf
 import pytest
 from qdrant_client import models
 
-from evaluate_v3 import exact_parity, metrics, split_questions, summarize
+from evaluate_v3 import diagnose, exact_parity, metrics, split_questions, summarize
 from rag.v2.chunks import RichChunk
 from rag.v2.documents import load_corpus
 from rag.v2.store import PersistentIndex
@@ -225,3 +225,14 @@ def test_multi_part_metrics_and_gate_counts():
     output = summarize(rows, .5)
     assert output['false_accept'] == output['false_reject'] == 1.
     assert output['accepted_hit'] is None
+
+
+def test_candidate_failure_is_classified_at_actual_fusion_depth():
+    a, b = chunk('a', 'near miss'), chunk('b', 'desired evidence')
+    index = index_for(a, b)
+    branch = SimpleNamespace(search=lambda query, depth, **filters: [(a, 1.), (b, .9)][:depth])
+    case = dict(id='t', question='example',
+                gold=[dict(source='b.txt', page=1, phrase='desired evidence')])
+    output = diagnose(index, branch, branch, [case], [dict(score=.8, hits=[])], .5, 1)[0]
+    assert output['gold'][0]['stage'] == 'candidate_ranking'
+    assert output['dense'][1]['id'] == 'b'
