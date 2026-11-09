@@ -10,12 +10,23 @@ from rag.v5.baseline import digest, read, save
 def rescore(run, labels):
     if run["metadata"]["labels"] != digest(labels):
         raise ValueError("Wrong label file")
-    lookup = {case["id"]: case for case in read(labels)}
+    cases = read(labels)
+    lookup = {case["id"]: case for case in cases}
+    if len(lookup) != len(cases):
+        raise ValueError("Duplicate label IDs")
+    predictions = run["rows"]
+    ids = {row["id"] for row in predictions}
+    if not predictions or len(ids) != len(predictions) or not ids <= lookup.keys():
+        raise ValueError("Missing, duplicate or unknown prediction IDs")
+    splits = {lookup[key]["split"] for key in ids}
+    expected = {case["id"] for case in cases if case["split"] in splits}
+    if expected != ids:
+        raise ValueError("Incomplete prediction split")
     rows = []
     for row in run["rows"]:
         case = lookup[row["id"]].copy()
-        if case["question"] != row["question"]:
-            raise ValueError("Question changed")
+        if any(case[field] != row[field] for field in ("question", "split", "answerable")):
+            raise ValueError("Prediction metadata changed")
         if isinstance(case.get("expected_answer"), list):
             case["expected_answer"] = " | ".join(map(str, case["expected_answer"]))
         record = dict(id=row["id"], answerable=case["answerable"])
