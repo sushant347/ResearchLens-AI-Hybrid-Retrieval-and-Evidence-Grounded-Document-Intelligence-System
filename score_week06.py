@@ -1,10 +1,18 @@
 """Rescore archived cited answers with the legacy ordered-list answer schema."""
 
 import argparse
+import json
 from pathlib import Path
 
 from evaluate_v6 import counts, grade
-from rag.v5.baseline import digest, read, save
+from rag.v5.baseline import digest, read
+
+
+def write_report(output, result):
+    payload = json.dumps(result, indent=2, ensure_ascii=False)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with output.open("x", encoding="utf8") as stream:
+        stream.write(payload + "\n")
 
 
 def breakdown(rows, key):
@@ -70,5 +78,5 @@ if __name__ == "__main__":
     if args.output.exists():
         parser.error("Use a new output file")
     result = rescore(read(args.predictions), args.labels)
-    save(args.output, dict(result, predictions=digest(args.predictions)))
+    write_report(args.output, dict(result, predictions=digest(args.predictions)))
     print(result["summary"])
