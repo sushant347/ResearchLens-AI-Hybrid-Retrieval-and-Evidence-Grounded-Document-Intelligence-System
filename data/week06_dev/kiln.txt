@@ -1,0 +1,5 @@
+1 Drying
+Table 1 Limits (C)
+Asset | Maximum temperature | Minimum temperature
+KX-8 | -3 | -12
+KX-7 | -6 | -14

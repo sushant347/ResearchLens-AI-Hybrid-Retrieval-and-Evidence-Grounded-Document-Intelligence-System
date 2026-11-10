@@ -1,0 +1,1107 @@
+[
+  {
+    "id": "v6-01",
+    "family": "kiln",
+    "split": "dev",
+    "category": "scope",
+    "question": "What is the Maximum temperature of KX-8 in Drying?",
+    "answerable": true,
+    "expected_answer": "-3 C",
+    "required_evidence": [
+      {
+        "source": "kiln.txt",
+        "page": 1,
+        "phrase": "KX-8 | -3 | -12"
+      }
+    ]
+  },
+  {
+    "id": "v6-02",
+    "family": "kiln",
+    "split": "dev",
+    "category": "paraphrase",
+    "question": "Which lowest temperature is for KX-7?",
+    "answerable": true,
+    "expected_answer": "-14 C",
+    "required_evidence": [
+      {
+        "source": "kiln.txt",
+        "page": 1,
+        "phrase": "KX-7 | -6 | -14"
+      }
+    ]
+  },
+  {
+    "id": "v6-03",
+    "family": "kiln",
+    "split": "dev",
+    "category": "multipart",
+    "question": "What is the Minimum temperature of KX-8 and what is the Maximum temperature of KX-7?",
+    "answerable": true,
+    "expected_answer": "-12 C | -6 C",
+    "required_evidence": [
+      {
+        "source": "kiln.txt",
+        "page": 1,
+        "phrase": "KX-8 | -3 | -12"
+      },
+      {
+        "source": "kiln.txt",
+        "page": 1,
+        "phrase": "KX-7 | -6 | -14"
+      }
+    ]
+  },
+  {
+    "id": "v6-04",
+    "family": "kiln",
+    "split": "dev",
+    "category": "comparison",
+    "question": "Compare the Maximum temperature of KX-8 with the Maximum temperature of KX-7?",
+    "answerable": true,
+    "expected_answer": "3 C",
+    "required_evidence": [
+      {
+        "source": "kiln.txt",
+        "page": 1,
+        "phrase": "KX-8 | -3 | -12"
+      },
+      {
+        "source": "kiln.txt",
+        "page": 1,
+        "phrase": "KX-7 | -6 | -14"
+      }
+    ]
+  },
+  {
+    "id": "v6-05",
+    "family": "kiln",
+    "split": "dev",
+    "category": "paraphrase",
+    "question": "What is the highest temperature of KX-7?",
+    "answerable": true,
+    "expected_answer": "-6 C",
+    "required_evidence": [
+      {
+        "source": "kiln.txt",
+        "page": 1,
+        "phrase": "KX-7 | -6 | -14"
+      }
+    ]
+  },
+  {
+    "id": "v6-06",
+    "family": "kiln",
+    "split": "dev",
+    "category": "wrong scope",
+    "question": "What is the Minimum temperature of KX-8 in Maintenance?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "v6-07",
+    "family": "kiln",
+    "split": "dev",
+    "category": "missing",
+    "question": "What is the average price of KX-7?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "v6-08",
+    "family": "kiln",
+    "split": "dev",
+    "category": "identifier",
+    "question": "What is the Maximum temperature of KX-8-Z?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "v6-09",
+    "family": "kiln",
+    "split": "dev",
+    "category": "partial",
+    "question": "What is the Minimum temperature of KX-7 and what is the serial number of KX-8?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "v6-10",
+    "family": "kiln",
+    "split": "dev",
+    "category": "wrong relation",
+    "question": "Compare the Maximum temperature of KX-8 with the Minimum temperature of KX-7?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "v6-11",
+    "family": "tunnel",
+    "split": "dev",
+    "category": "scope",
+    "question": "What is the Maximum speed of GX-5 in Transit?",
+    "answerable": true,
+    "expected_answer": "96 km/h",
+    "required_evidence": [
+      {
+        "source": "tunnel.docx",
+        "page": 1,
+        "phrase": "GX-5 | 96 | 53"
+      }
+    ]
+  },
+  {
+    "id": "v6-12",
+    "family": "tunnel",
+    "split": "dev",
+    "category": "paraphrase",
+    "question": "Which lowest speed is for GX-9?",
+    "answerable": true,
+    "expected_answer": "51 km/h",
+    "required_evidence": [
+      {
+        "source": "tunnel.docx",
+        "page": 1,
+        "phrase": "GX-9 | 93 | 51"
+      }
+    ]
+  },
+  {
+    "id": "v6-13",
+    "family": "tunnel",
+    "split": "dev",
+    "category": "multipart",
+    "question": "What is the Minimum speed of GX-5 and what is the Maximum speed of GX-9?",
+    "answerable": true,
+    "expected_answer": "53 km/h | 93 km/h",
+    "required_evidence": [
+      {
+        "source": "tunnel.docx",
+        "page": 1,
+        "phrase": "GX-5 | 96 | 53"
+      },
+      {
+        "source": "tunnel.docx",
+        "page": 1,
+        "phrase": "GX-9 | 93 | 51"
+      }
+    ]
+  },
+  {
+    "id": "v6-14",
+    "family": "tunnel",
+    "split": "dev",
+    "category": "comparison",
+    "question": "Compare the Maximum speed of GX-5 with the Maximum speed of GX-9?",
+    "answerable": true,
+    "expected_answer": "3 km/h",
+    "required_evidence": [
+      {
+        "source": "tunnel.docx",
+        "page": 1,
+        "phrase": "GX-5 | 96 | 53"
+      },
+      {
+        "source": "tunnel.docx",
+        "page": 1,
+        "phrase": "GX-9 | 93 | 51"
+      }
+    ]
+  },
+  {
+    "id": "v6-15",
+    "family": "tunnel",
+    "split": "dev",
+    "category": "paraphrase",
+    "question": "What is the highest speed of GX-9?",
+    "answerable": true,
+    "expected_answer": "93 km/h",
+    "required_evidence": [
+      {
+        "source": "tunnel.docx",
+        "page": 1,
+        "phrase": "GX-9 | 93 | 51"
+      }
+    ]
+  },
+  {
+    "id": "v6-16",
+    "family": "tunnel",
+    "split": "dev",
+    "category": "wrong scope",
+    "question": "What is the Minimum speed of GX-5 in Maintenance?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "v6-17",
+    "family": "tunnel",
+    "split": "dev",
+    "category": "missing",
+    "question": "What is the average price of GX-9?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "v6-18",
+    "family": "tunnel",
+    "split": "dev",
+    "category": "identifier",
+    "question": "What is the Maximum speed of GX-5-Z?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "v6-19",
+    "family": "tunnel",
+    "split": "dev",
+    "category": "partial",
+    "question": "What is the Minimum speed of GX-9 and what is the serial number of GX-5?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "v6-20",
+    "family": "tunnel",
+    "split": "dev",
+    "category": "wrong relation",
+    "question": "Compare the Maximum speed of GX-5 with the Minimum speed of GX-9?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "v6-21",
+    "family": "press",
+    "split": "dev",
+    "category": "scope",
+    "question": "What is the Maximum pressure of PX-4 in Hydraulics?",
+    "answerable": true,
+    "expected_answer": "225 kPa",
+    "required_evidence": [
+      {
+        "source": "press.pdf",
+        "page": 1,
+        "phrase": "PX-4 | 225 | 120"
+      }
+    ]
+  },
+  {
+    "id": "v6-22",
+    "family": "press",
+    "split": "dev",
+    "category": "paraphrase",
+    "question": "Which lowest pressure is for PX-1?",
+    "answerable": true,
+    "expected_answer": "118 kPa",
+    "required_evidence": [
+      {
+        "source": "press.pdf",
+        "page": 1,
+        "phrase": "PX-1 | 222 | 118"
+      }
+    ]
+  },
+  {
+    "id": "v6-23",
+    "family": "press",
+    "split": "dev",
+    "category": "multipart",
+    "question": "What is the Minimum pressure of PX-4 and what is the Maximum pressure of PX-1?",
+    "answerable": true,
+    "expected_answer": "120 kPa | 222 kPa",
+    "required_evidence": [
+      {
+        "source": "press.pdf",
+        "page": 1,
+        "phrase": "PX-4 | 225 | 120"
+      },
+      {
+        "source": "press.pdf",
+        "page": 1,
+        "phrase": "PX-1 | 222 | 118"
+      }
+    ]
+  },
+  {
+    "id": "v6-24",
+    "family": "press",
+    "split": "dev",
+    "category": "comparison",
+    "question": "Compare the Maximum pressure of PX-4 with the Maximum pressure of PX-1?",
+    "answerable": true,
+    "expected_answer": "3 kPa",
+    "required_evidence": [
+      {
+        "source": "press.pdf",
+        "page": 1,
+        "phrase": "PX-4 | 225 | 120"
+      },
+      {
+        "source": "press.pdf",
+        "page": 1,
+        "phrase": "PX-1 | 222 | 118"
+      }
+    ]
+  },
+  {
+    "id": "v6-25",
+    "family": "press",
+    "split": "dev",
+    "category": "paraphrase",
+    "question": "What is the highest pressure of PX-1?",
+    "answerable": true,
+    "expected_answer": "222 kPa",
+    "required_evidence": [
+      {
+        "source": "press.pdf",
+        "page": 1,
+        "phrase": "PX-1 | 222 | 118"
+      }
+    ]
+  },
+  {
+    "id": "v6-26",
+    "family": "press",
+    "split": "dev",
+    "category": "wrong scope",
+    "question": "What is the Minimum pressure of PX-4 in Maintenance?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "v6-27",
+    "family": "press",
+    "split": "dev",
+    "category": "missing",
+    "question": "What is the average price of PX-1?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "v6-28",
+    "family": "press",
+    "split": "dev",
+    "category": "identifier",
+    "question": "What is the Maximum pressure of PX-4-Z?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "v6-29",
+    "family": "press",
+    "split": "dev",
+    "category": "partial",
+    "question": "What is the Minimum pressure of PX-1 and what is the serial number of PX-4?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "v6-30",
+    "family": "press",
+    "split": "dev",
+    "category": "wrong relation",
+    "question": "Compare the Maximum pressure of PX-4 with the Minimum pressure of PX-1?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "v6-31",
+    "family": "freight",
+    "split": "dev",
+    "category": "scope",
+    "question": "What is the Maximum weight of AX-7 in Loading?",
+    "answerable": true,
+    "expected_answer": "47 kg",
+    "required_evidence": [
+      {
+        "source": "freight.txt",
+        "page": 1,
+        "phrase": "AX-7 | 47 | 8"
+      }
+    ]
+  },
+  {
+    "id": "v6-32",
+    "family": "freight",
+    "split": "dev",
+    "category": "paraphrase",
+    "question": "Which lowest weight is for AX-3?",
+    "answerable": true,
+    "expected_answer": "6 kg",
+    "required_evidence": [
+      {
+        "source": "freight.txt",
+        "page": 1,
+        "phrase": "AX-3 | 44 | 6"
+      }
+    ]
+  },
+  {
+    "id": "v6-33",
+    "family": "freight",
+    "split": "dev",
+    "category": "multipart",
+    "question": "What is the Minimum weight of AX-7 and what is the Maximum weight of AX-3?",
+    "answerable": true,
+    "expected_answer": "8 kg | 44 kg",
+    "required_evidence": [
+      {
+        "source": "freight.txt",
+        "page": 1,
+        "phrase": "AX-7 | 47 | 8"
+      },
+      {
+        "source": "freight.txt",
+        "page": 1,
+        "phrase": "AX-3 | 44 | 6"
+      }
+    ]
+  },
+  {
+    "id": "v6-34",
+    "family": "freight",
+    "split": "dev",
+    "category": "comparison",
+    "question": "Compare the Maximum weight of AX-7 with the Maximum weight of AX-3?",
+    "answerable": true,
+    "expected_answer": "3 kg",
+    "required_evidence": [
+      {
+        "source": "freight.txt",
+        "page": 1,
+        "phrase": "AX-7 | 47 | 8"
+      },
+      {
+        "source": "freight.txt",
+        "page": 1,
+        "phrase": "AX-3 | 44 | 6"
+      }
+    ]
+  },
+  {
+    "id": "v6-35",
+    "family": "freight",
+    "split": "dev",
+    "category": "paraphrase",
+    "question": "What is the highest weight of AX-3?",
+    "answerable": true,
+    "expected_answer": "44 kg",
+    "required_evidence": [
+      {
+        "source": "freight.txt",
+        "page": 1,
+        "phrase": "AX-3 | 44 | 6"
+      }
+    ]
+  },
+  {
+    "id": "v6-36",
+    "family": "freight",
+    "split": "dev",
+    "category": "wrong scope",
+    "question": "What is the Minimum weight of AX-7 in Maintenance?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "v6-37",
+    "family": "freight",
+    "split": "dev",
+    "category": "missing",
+    "question": "What is the average price of AX-3?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "v6-38",
+    "family": "freight",
+    "split": "dev",
+    "category": "identifier",
+    "question": "What is the Maximum weight of AX-7-Z?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "v6-39",
+    "family": "freight",
+    "split": "dev",
+    "category": "partial",
+    "question": "What is the Minimum weight of AX-3 and what is the serial number of AX-7?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "v6-40",
+    "family": "freight",
+    "split": "dev",
+    "category": "wrong relation",
+    "question": "Compare the Maximum weight of AX-7 with the Minimum weight of AX-3?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "v6-41",
+    "family": "relay",
+    "split": "dev",
+    "category": "scope",
+    "question": "What is the Maximum temperature of BX-6 in Storage?",
+    "answerable": true,
+    "expected_answer": "9 C",
+    "required_evidence": [
+      {
+        "source": "relay.docx",
+        "page": 1,
+        "phrase": "BX-6 | 9 | -7"
+      }
+    ]
+  },
+  {
+    "id": "v6-42",
+    "family": "relay",
+    "split": "dev",
+    "category": "paraphrase",
+    "question": "Which lowest temperature is for BX-1?",
+    "answerable": true,
+    "expected_answer": "-9 C",
+    "required_evidence": [
+      {
+        "source": "relay.docx",
+        "page": 1,
+        "phrase": "BX-1 | 6 | -9"
+      }
+    ]
+  },
+  {
+    "id": "v6-43",
+    "family": "relay",
+    "split": "dev",
+    "category": "multipart",
+    "question": "What is the Minimum temperature of BX-6 and what is the Maximum temperature of BX-1?",
+    "answerable": true,
+    "expected_answer": "-7 C | 6 C",
+    "required_evidence": [
+      {
+        "source": "relay.docx",
+        "page": 1,
+        "phrase": "BX-6 | 9 | -7"
+      },
+      {
+        "source": "relay.docx",
+        "page": 1,
+        "phrase": "BX-1 | 6 | -9"
+      }
+    ]
+  },
+  {
+    "id": "v6-44",
+    "family": "relay",
+    "split": "dev",
+    "category": "comparison",
+    "question": "Compare the Maximum temperature of BX-6 with the Maximum temperature of BX-1?",
+    "answerable": true,
+    "expected_answer": "3 C",
+    "required_evidence": [
+      {
+        "source": "relay.docx",
+        "page": 1,
+        "phrase": "BX-6 | 9 | -7"
+      },
+      {
+        "source": "relay.docx",
+        "page": 1,
+        "phrase": "BX-1 | 6 | -9"
+      }
+    ]
+  },
+  {
+    "id": "v6-45",
+    "family": "relay",
+    "split": "dev",
+    "category": "cross-document",
+    "question": "Compare the Maximum temperature of BX-6 with the Maximum temperature of KX-8?",
+    "answerable": true,
+    "expected_answer": "12 C",
+    "required_evidence": [
+      {
+        "source": "relay.docx",
+        "page": 1,
+        "phrase": "BX-6 | 9 | -7"
+      },
+      {
+        "source": "kiln.txt",
+        "page": 1,
+        "phrase": "KX-8 | -3 | -12"
+      }
+    ]
+  },
+  {
+    "id": "v6-46",
+    "family": "relay",
+    "split": "dev",
+    "category": "wrong scope",
+    "question": "What is the Minimum temperature of BX-6 in Maintenance?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "v6-47",
+    "family": "relay",
+    "split": "dev",
+    "category": "missing",
+    "question": "What is the average price of BX-1?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "v6-48",
+    "family": "relay",
+    "split": "dev",
+    "category": "identifier",
+    "question": "What is the Maximum temperature of BX-6-Z?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "v6-49",
+    "family": "relay",
+    "split": "dev",
+    "category": "partial",
+    "question": "What is the Minimum temperature of BX-1 and what is the serial number of BX-6?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "v6-50",
+    "family": "relay",
+    "split": "dev",
+    "category": "wrong relation",
+    "question": "Compare the Maximum temperature of BX-6 with the Minimum temperature of BX-1?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "v6-51",
+    "family": "lab",
+    "split": "dev",
+    "category": "scope",
+    "question": "What is the Maximum pressure of CX-4 in Calibration?",
+    "answerable": true,
+    "expected_answer": "650 Pa",
+    "required_evidence": [
+      {
+        "source": "lab.pdf",
+        "page": 1,
+        "phrase": "CX-4 | 650 | 400"
+      }
+    ]
+  },
+  {
+    "id": "v6-52",
+    "family": "lab",
+    "split": "dev",
+    "category": "paraphrase",
+    "question": "Which lowest pressure is for CX-2?",
+    "answerable": true,
+    "expected_answer": "398 Pa",
+    "required_evidence": [
+      {
+        "source": "lab.pdf",
+        "page": 1,
+        "phrase": "CX-2 | 647 | 398"
+      }
+    ]
+  },
+  {
+    "id": "v6-53",
+    "family": "lab",
+    "split": "dev",
+    "category": "multipart",
+    "question": "What is the Minimum pressure of CX-4 and what is the Maximum pressure of CX-2?",
+    "answerable": true,
+    "expected_answer": "400 Pa | 647 Pa",
+    "required_evidence": [
+      {
+        "source": "lab.pdf",
+        "page": 1,
+        "phrase": "CX-4 | 650 | 400"
+      },
+      {
+        "source": "lab.pdf",
+        "page": 1,
+        "phrase": "CX-2 | 647 | 398"
+      }
+    ]
+  },
+  {
+    "id": "v6-54",
+    "family": "lab",
+    "split": "dev",
+    "category": "comparison",
+    "question": "Compare the Maximum pressure of CX-4 with the Maximum pressure of CX-2?",
+    "answerable": true,
+    "expected_answer": "3 Pa",
+    "required_evidence": [
+      {
+        "source": "lab.pdf",
+        "page": 1,
+        "phrase": "CX-4 | 650 | 400"
+      },
+      {
+        "source": "lab.pdf",
+        "page": 1,
+        "phrase": "CX-2 | 647 | 398"
+      }
+    ]
+  },
+  {
+    "id": "v6-55",
+    "family": "lab",
+    "split": "dev",
+    "category": "paraphrase",
+    "question": "What is the highest pressure of CX-2?",
+    "answerable": true,
+    "expected_answer": "647 Pa",
+    "required_evidence": [
+      {
+        "source": "lab.pdf",
+        "page": 1,
+        "phrase": "CX-2 | 647 | 398"
+      }
+    ]
+  },
+  {
+    "id": "v6-56",
+    "family": "lab",
+    "split": "dev",
+    "category": "wrong scope",
+    "question": "What is the Minimum pressure of CX-4 in Maintenance?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "v6-57",
+    "family": "lab",
+    "split": "dev",
+    "category": "missing",
+    "question": "What is the average price of CX-2?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "v6-58",
+    "family": "lab",
+    "split": "dev",
+    "category": "identifier",
+    "question": "What is the Maximum pressure of CX-4-Z?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "v6-59",
+    "family": "lab",
+    "split": "dev",
+    "category": "partial",
+    "question": "What is the Minimum pressure of CX-2 and what is the serial number of CX-4?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "v6-60",
+    "family": "lab",
+    "split": "dev",
+    "category": "wrong relation",
+    "question": "Compare the Maximum pressure of CX-4 with the Minimum pressure of CX-2?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "v6-61",
+    "family": "costume",
+    "split": "dev",
+    "category": "paraphrase",
+    "question": "Which hue is the cape at the Lyric hall?",
+    "answerable": true,
+    "expected_answer": "purple",
+    "required_evidence": [
+      {
+        "source": "costume.txt",
+        "page": 1,
+        "phrase": "The Lyric hall cape is purple."
+      }
+    ]
+  },
+  {
+    "id": "v6-62",
+    "family": "costume",
+    "split": "dev",
+    "category": "prose",
+    "question": "Who manages the Lyric hall?",
+    "answerable": true,
+    "expected_answer": "Nora Chase",
+    "required_evidence": [
+      {
+        "source": "costume.txt",
+        "page": 1,
+        "phrase": "Nora Chase manages the Lyric hall."
+      }
+    ]
+  },
+  {
+    "id": "v6-63",
+    "family": "costume",
+    "split": "dev",
+    "category": "prose",
+    "question": "Does the Lyric hall allow skating?",
+    "answerable": true,
+    "expected_answer": "No",
+    "required_evidence": [
+      {
+        "source": "costume.txt",
+        "page": 1,
+        "phrase": "The Lyric hall does not allow skating."
+      }
+    ]
+  },
+  {
+    "id": "v6-64",
+    "family": "costume",
+    "split": "dev",
+    "category": "prose",
+    "question": "How many boxes does the Lyric hall hold?",
+    "answerable": true,
+    "expected_answer": "15",
+    "required_evidence": [
+      {
+        "source": "costume.txt",
+        "page": 1,
+        "phrase": "The Lyric hall holds 15 boxes."
+      }
+    ]
+  },
+  {
+    "id": "v6-65",
+    "family": "costume",
+    "split": "dev",
+    "category": "prose",
+    "question": "What is the Lyric hall sensor offset?",
+    "answerable": true,
+    "expected_answer": "-3 degrees Celsius",
+    "required_evidence": [
+      {
+        "source": "costume.txt",
+        "page": 1,
+        "phrase": "The Lyric hall sensor offset is -3 degrees Celsius."
+      }
+    ]
+  },
+  {
+    "id": "v6-66",
+    "family": "costume",
+    "split": "dev",
+    "category": "unsupported",
+    "question": "Which hue is the window at the Lyric hall?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "v6-67",
+    "family": "costume",
+    "split": "dev",
+    "category": "unsupported",
+    "question": "Who designed the Lyric hall?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "v6-68",
+    "family": "costume",
+    "split": "dev",
+    "category": "unsupported",
+    "question": "Does the Lyric hall allow swimming?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "v6-69",
+    "family": "costume",
+    "split": "dev",
+    "category": "unsupported",
+    "question": "How heavy is the Lyric hall cape?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "v6-70",
+    "family": "costume",
+    "split": "dev",
+    "category": "unsupported",
+    "question": "When does the Lyric hall close?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "v6-71",
+    "family": "printing",
+    "split": "dev",
+    "category": "paraphrase",
+    "question": "Which hue is the sign at the Inkstone shop?",
+    "answerable": true,
+    "expected_answer": "orange",
+    "required_evidence": [
+      {
+        "source": "printing.txt",
+        "page": 1,
+        "phrase": "The Inkstone shop sign is orange."
+      }
+    ]
+  },
+  {
+    "id": "v6-72",
+    "family": "printing",
+    "split": "dev",
+    "category": "prose",
+    "question": "Who manages the Inkstone shop?",
+    "answerable": true,
+    "expected_answer": "Kai Moon",
+    "required_evidence": [
+      {
+        "source": "printing.txt",
+        "page": 1,
+        "phrase": "Kai Moon manages the Inkstone shop."
+      }
+    ]
+  },
+  {
+    "id": "v6-73",
+    "family": "printing",
+    "split": "dev",
+    "category": "prose",
+    "question": "Does the Inkstone shop allow skating?",
+    "answerable": true,
+    "expected_answer": "No",
+    "required_evidence": [
+      {
+        "source": "printing.txt",
+        "page": 1,
+        "phrase": "The Inkstone shop does not allow skating."
+      }
+    ]
+  },
+  {
+    "id": "v6-74",
+    "family": "printing",
+    "split": "dev",
+    "category": "prose",
+    "question": "How many boxes does the Inkstone shop hold?",
+    "answerable": true,
+    "expected_answer": "28",
+    "required_evidence": [
+      {
+        "source": "printing.txt",
+        "page": 1,
+        "phrase": "The Inkstone shop holds 28 boxes."
+      }
+    ]
+  },
+  {
+    "id": "v6-75",
+    "family": "printing",
+    "split": "dev",
+    "category": "prose",
+    "question": "What is the Inkstone shop sensor offset?",
+    "answerable": true,
+    "expected_answer": "-3 degrees Celsius",
+    "required_evidence": [
+      {
+        "source": "printing.txt",
+        "page": 1,
+        "phrase": "The Inkstone shop sensor offset is -3 degrees Celsius."
+      }
+    ]
+  },
+  {
+    "id": "v6-76",
+    "family": "printing",
+    "split": "dev",
+    "category": "unsupported",
+    "question": "Which hue is the window at the Inkstone shop?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "v6-77",
+    "family": "printing",
+    "split": "dev",
+    "category": "unsupported",
+    "question": "Who designed the Inkstone shop?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "v6-78",
+    "family": "printing",
+    "split": "dev",
+    "category": "unsupported",
+    "question": "Does the Inkstone shop allow swimming?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "v6-79",
+    "family": "printing",
+    "split": "dev",
+    "category": "unsupported",
+    "question": "How heavy is the Inkstone shop sign?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "v6-80",
+    "family": "printing",
+    "split": "dev",
+    "category": "unsupported",
+    "question": "When does the Inkstone shop close?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  }
+]

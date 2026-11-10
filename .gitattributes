@@ -6,3 +6,6 @@ data/eval/week05*.json text eol=crlf
 configs/week04.json text eol=crlf
 requirements-week04-lock.txt text eol=crlf
 data/week05*/*.docx binary
+data/week06_dev/*.docx binary
+data/week06_dev/*.txt text eol=crlf
+data/eval/week06_dev.json text eol=crlf
