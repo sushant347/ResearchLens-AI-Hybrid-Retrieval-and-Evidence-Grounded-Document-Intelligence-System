@@ -7,6 +7,20 @@ from evaluate_v6 import counts, grade
 from rag.v5.baseline import digest, read, save
 
 
+def breakdown(rows, key):
+    supported = [r for r in rows if r["answerable"]]
+    summary = counts(rows, key)
+    summary["coverage"] = sum(r[key]["coverage"] for r in supported)
+    summary["evidence_missing"] = [
+        r["id"] for r in supported if r[key]["accepted"] and not r[key]["coverage"]
+    ]
+    summary["answer_mismatch"] = [
+        r["id"] for r in supported if r[key]["coverage"] and r[key]["exact"] is False
+    ]
+    summary["exact_labels"] = sum(r[key]["exact"] is not None for r in supported)
+    return summary
+
+
 def rescore(run, labels):
     if run["metadata"]["labels"] != digest(labels):
         raise ValueError("Wrong label file")
@@ -44,7 +58,7 @@ def rescore(run, labels):
                 evidence.append(span)
             record[key] = grade(case, dict(row[key], evidence=evidence))
         rows.append(record)
-    return dict(summary={key: counts(rows, key) for key in ("E5", "E6")}, rows=rows)
+    return dict(summary={key: breakdown(rows, key) for key in ("E5", "E6")}, rows=rows)
 
 
 if __name__ == "__main__":
