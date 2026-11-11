@@ -24,8 +24,19 @@ def slots(question):
 
 
 def match(slot, record):
+    if record.status == "pdf_grid":
+        for ref in re.findall(r"\b[A-Z]{2,}\s+\d+(?:-\d+)?\b", slot):
+            if ref.lower().replace(" ", "-") + ".pdf" != record.source.lower():
+                return False
+            slot = slot.replace(ref, "")
+        for table in re.findall(r"(?i)\btable \d+\b", slot):
+            if not record.caption.lower().startswith(table.lower()+".") and not record.caption.lower().startswith(table.lower()+":"):
+                return False
+            slot = slot.replace(table, "")
+        slot = re.sub(r"(?i)\b(?:how many|does|assign|to|list)\b", "", slot)
+        slot = re.sub(r"(?i)\bnumber of\b", "", slot)
     subject = words(record.subject)
-    relation = words(record.relation)
+    relation = words(re.sub(r"(?i)^number of ", "", record.relation))
     query = words(slot)
     if not subject or not relation:
         return False
@@ -37,6 +48,8 @@ def match(slot, record):
                 break
         else:
             return False
+    if record.status == "pdf_grid" and query:
+        return all(w in words(record.caption) for w in query)
     return not query or any(query == words(section) for section in record.section)
 
 

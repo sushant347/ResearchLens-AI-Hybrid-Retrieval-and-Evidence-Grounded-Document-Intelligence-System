@@ -88,8 +88,12 @@ def records(page):
 
 
 class StructuralIndex:
-    def __init__(self, pages):
+    def __init__(self, pages, root=None):
         self.records = [r for p in pages for r in records(p)]
+        if root:
+            from .pdf import native_grids
+            self.records.extend(native_grids(root, pages))
+        self.cells = [r for r in self.records if r.block == "cell"]
         self.searcher = BM25(self.records) if self.records else None
 
     def search(self, question):
