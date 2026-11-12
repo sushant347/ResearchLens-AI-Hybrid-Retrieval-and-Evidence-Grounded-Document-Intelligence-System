@@ -1,6 +1,6 @@
-# ResearchLens AI · Weeks 1 and 2
+# ResearchLens AI · Weeks 1–6
 
-The [Week 4 stabilization report](docs/WEEK04_STABILIZATION_REPORT.md) records subsequent fixes, benchmark results and remaining work.
+The current demonstration uses BM25 and the Week 3 cosine gate at 0.375. Week 6 adds experimental table and section reasoning. [Current completion report](docs/WEEK06_COMPLETION.md)
 
 ResearchLens is a local document question-answering tool. It searches documents for passages relevant to a question and shows their citations. Week 1 established the search and evaluation baseline. Week 2 added richer document parsing, tokenizer-aware chunking, and a persistent index.
 
@@ -48,6 +48,10 @@ The Week 2 preparation command expects the Week 1 benchmark PDFs to be available
 
 Week 1 is recorded on `main`. Week 2 is recorded on `week-02-document-intelligence`, which also contains the Week 1 entry points.
 
+## Week 3 · Hybrid retrieval
+
+Week 3 introduced BM25, Qdrant and rank fusion. Historical BM25 Recall@3 reached 0.800. That result measures retrieved evidence coverage. Answer quality requires a separate verification step. [Weeks 1–3 implementation record](docs/COMPLETED_WORK.md)
+
 ## Week 4 (partial)
 
 Added weighted RRF, cross-encoder reranking, query routing (off by default), a rule-based evidence verifier, citation checks, CLI, evaluator and a 60-question synthetic benchmark.
@@ -56,6 +60,14 @@ Added weighted RRF, cross-encoder reranking, query routing (off by default), a r
 - The verifier rejected 19 of 20 answerable questions on that split, so it remains experimental.
 - BM25 is the recommended ranker. Accuracy targets were not met.
 - Config depth and c were reset to 10 after the runs, because tuning only produced ties.
-- Not evaluated: independent questions, live Ollama, an answerability model.
+- Week 4 left independent questions, live Ollama and a QA model for subsequent evaluation.
 
-Details: data/eval/RESULTS_WEEK04.md
+[Original results](data/eval/RESULTS_WEEK04.md) · [Stabilization report](docs/WEEK04_STABILIZATION_REPORT.md)
+
+## Week 5 · Answerability and recovery
+
+Pinned CPU MiniLM QA, complete-slot checking and contextual verification recovered 60/60 supported cases on the exposed synthetic set. Historical oracle performance stayed at 1/20. [Week 5 recovery](docs/WEEK05_COMPLETION.md)
+
+## Week 6 · Structured evidence
+
+The experimental branch adds table coordinates, source offsets, section scope and two-operand comparisons. Independent test custody and human review are still pending. [Evaluation protocol](docs/WEEK06_PROTOCOL.md) · [Results](docs/WEEK06_RESULTS.md)

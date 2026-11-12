@@ -1,5 +1,7 @@
 # ResearchLens AI
 
+[Week 6 structured evidence](docs/WEEK06_COMPLETION.md) · [Six-week progress](ResearchLens_AI_Progress.md) · [Validation results](docs/WEEK06_RESULTS.md)
+
 [Week 5 verification report](docs/WEEK05_COMPLETION.md) · [Benchmarks and release decision](docs/WEEK05_RESULTS.md)
 
 An AI-powered document intelligence system featuring hybrid retrieval, BM25, semantic embeddings, Qdrant, OCR, persistent indexing, evidence-grounded citations, and systematic retrieval evaluation.
