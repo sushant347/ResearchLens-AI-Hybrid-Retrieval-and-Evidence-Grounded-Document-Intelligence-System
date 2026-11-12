@@ -1,5 +1,13 @@
 # Week 6 results
 
+## Follow-up scoring checks
+
+The [legacy scorer](../score_week06.py) now rejects missing, duplicate and unknown predictions, incomplete splits and changed question metadata. It creates each report exclusively to preserve prior review work. The original predictions and archived scores remain the reference.
+
+The expanded summary reports `coverage` for required source phrases, `exact_labels` for the number of supported examples with short-answer labels, and separate ID lists for `answer_mismatch` and `evidence_missing`. The older `insufficient` field still combines both failure types for comparability. The archived Week 5 replay has 60/60 covered, 44/60 exact, 16 answer mismatches and zero accepted cases with missing source evidence. Unit-sensitive comparisons retain the currency suffix.
+
+Reproduce from the repository root with the locked environment using `python -m pytest -q tests/test_legacy_rescore.py`. The test reads the archived ZIP directly. The follow-up uses retrospective November 9–12 author dates with actual Git committer timestamps.
+
 **NO-GO for extractive promotion. Generation blocked.** The candidate performed well on small, structured development fixtures. Historical and paraphrase oracle scores missed both mandatory targets. No blind test or independent human scoring took place.
 
 [19 archived run files with SHA-256 checksums](week06_runs.zip) · [Frozen profile](../configs/week06_frozen.json) · [Diagnostic inventory](WEEK06_FAILURE_ANALYSIS.md)
