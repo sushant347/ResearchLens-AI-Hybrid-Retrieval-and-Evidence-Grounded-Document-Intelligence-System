@@ -5,7 +5,7 @@ from rag.v5.baseline import digest, read
 
 
 def test_development_inputs():
-    pages = {p.source:p.text for p in load_corpus(Path("data/week06_dev"))[0]}
+    pages = {p.source: p.text for p in load_corpus(Path("data/week06_dev"))[0]}
     for path, expected in read("data/eval/week06_dev_manifest.json").items():
         assert digest(path) == expected
     cases = read("data/eval/week06_dev.json")

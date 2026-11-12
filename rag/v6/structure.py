@@ -1,6 +1,7 @@
 """Conservative sidecar over cleaned Week 2 pages. Offsets are page-relative."""
-from dataclasses import dataclass
+
 import re
+from dataclasses import dataclass
 
 from rag.v3.sparse import BM25
 
@@ -36,7 +37,16 @@ class Record:
     @property
     def text(self):
         if self.block == "cell":
-            return " ".join((*self.section, self.caption, self.subject, self.relation, self.value, self.unit))
+            return " ".join(
+                (
+                    *self.section,
+                    self.caption,
+                    self.subject,
+                    self.relation,
+                    self.value,
+                    self.unit,
+                )
+            )
         return " ".join((*self.section, self.original))
 
 
@@ -59,32 +69,53 @@ def records(page):
             if cells == headers:
                 header_start, header = start, line
                 continue
-            ambiguous = (len(cells) != len(headers) or len(set(h.casefold() for h in headers)) != len(headers)
-                         or not all(headers + cells) or page.method == "ocr"
-                         or any(re.fullmatch(r"[+-]?\d+(?:\.\d+)?", h) for h in headers[1:]))
+            ambiguous = (
+                len(cells) != len(headers)
+                or len({h.casefold() for h in headers}) != len(headers)
+                or not all(headers + cells)
+                or page.method == "ocr"
+                or any(re.fullmatch(r"[+-]?\d+(?:\.\d+)?", h) for h in headers[1:])
+            )
             if ambiguous:
                 yield Record(*base, tuple(section), "table", "uncertain")
                 continue
             for col, (label, value) in enumerate(zip(headers[1:], cells[1:]), 1):
                 unit = UNIT.search(label) or UNIT.search(caption)
-                yield Record(*base, tuple(section), "cell", "aligned", cells[0],
-                             UNIT.sub("", label).strip(), value, unit[1] if unit else "",
-                             caption, header, header_start, col)
+                yield Record(
+                    *base,
+                    tuple(section),
+                    "cell",
+                    "aligned",
+                    cells[0],
+                    UNIT.sub("", label).strip(),
+                    value,
+                    unit[1] if unit else "",
+                    caption,
+                    header,
+                    header_start,
+                    col,
+                )
             continue
         headers = []
         caption = ""
         if heading:
             prefix, title = heading.groups()
-            level = len(prefix) if prefix.startswith("#") else prefix.rstrip(".").count(".")+1
-            section = section[:level-1] + [title]
+            level = (
+                len(prefix)
+                if prefix.startswith("#")
+                else prefix.rstrip(".").count(".") + 1
+            )
+            section = section[: level - 1] + [title]
             block = "heading"
-        elif re.match(r"^(table|figure)\s+\d+", line, re.I):
+        elif re.match(r"^(table|figure)\s+\d+", line, re.IGNORECASE):
             caption = line
             block = "caption"
         else:
             block = "list" if re.match(r"[-•*]\s", line) else "paragraph"
         uncertain = page.method == "ocr" or bool(re.search(r"(?:\s+\d+){3,}", line))
-        yield Record(*base, tuple(section), block, "uncertain" if uncertain else "native")
+        yield Record(
+            *base, tuple(section), block, "uncertain" if uncertain else "native"
+        )
 
 
 class StructuralIndex:
@@ -92,6 +123,7 @@ class StructuralIndex:
         self.records = [r for p in pages for r in records(p)]
         if root:
             from .pdf import native_grids
+
             self.records.extend(native_grids(root, pages))
         self.cells = [r for r in self.records if r.block == "cell"]
         self.searcher = BM25(self.records) if self.records else None
