@@ -1,0 +1,18 @@
+{
+  "baseline/exposed.json": "51693c525ee92d2e8f254fcc88ccbb059b8ecec7f906bbbf00d6418d26d5711b",
+  "baseline/historical.json": "5d89e6d6ac2938ce2a926c2c437b575a0dc749dd76a4449fa2b79b48ca6f7212",
+  "baseline/original.json": "82ba0a7d671c67924b4fc8198fb927d93d2664b5beae7355a90f91337f3cd47f",
+  "baseline/paraphrase.json": "5161fa35c74f2f67acdd16e2b9e89175557a1d762eb1ac1f196707992e8b9aa4",
+  "confirmatory/results.json": "a055599a3cb3c9bbc16f6709a15e71a06f21a32db0fc751a5db8f23c9b52b443",
+  "dev/256-0.json": "a9f7cfeaa29ea5d2b0f9dede074e825d919d4af0fa26c8e5d4cdf21298be0257",
+  "dev/256-3.json": "8434c3b87f284386d9b158d7804fc143697c417eb66bb463269176e9b241baf5",
+  "dev/256-6.json": "eaf6e003200e5eba802eee1659124a6702cd3b2f9209d0f92333676db934f939",
+  "dev/384-0.json": "70f970b82ae5c2b171f2f6b313459c3bc27d8265320d7ffa49933576644db3df",
+  "dev/384-3.json": "ac8343edc335b6770a971730130e0707ab52aa0f2fb5c77f3e3e7cdc62180522",
+  "dev/384-6.json": "02aadf4dbe6503a85cd2685b4b3334bd9d55ba0d4c77b1f2877491bae139421b",
+  "regression/exposed.json": "ed7651dcf2e31e4f73c08a7d967b66a0d5955bc8771551ec01217011ecdbfb64",
+  "regression/historical.json": "a3097ea71840d70fd23b6e61dc06076e7ae8e0e91c42b63fc48a609aed3803ea",
+  "regression/original.json": "f555dbae46c6932b93aec5891a40e8a886b1354811ad1736398066dc033c4e1f",
+  "regression/paraphrase.json": "adb30d3dec7db75917a18690607594b87f386ddb651d9fb2692780caa48dfd6c",
+  "selection.json": "5e5351d80df1f132df8e040d22379e8814d8e5dd5f19ee863e698052bc529680"
+}
