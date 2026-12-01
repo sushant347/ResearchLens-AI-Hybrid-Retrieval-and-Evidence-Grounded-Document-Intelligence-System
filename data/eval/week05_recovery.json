@@ -1,0 +1,422 @@
+[
+  {
+    "id": "recovery-1",
+    "family": "atlas",
+    "category": "development",
+    "question": "Which hue is the Atlas pavilion banner?",
+    "split": "dev",
+    "answerable": true,
+    "expected_answer": "burgundy",
+    "required_evidence": [
+      {
+        "source": "atlas.txt",
+        "page": 1,
+        "phrase": "burgundy"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "recovery-2",
+    "family": "atlas",
+    "category": "development",
+    "question": "Does the Atlas pavilion permit photography?",
+    "split": "dev",
+    "answerable": true,
+    "expected_answer": "Yes",
+    "required_evidence": [
+      {
+        "source": "atlas.txt",
+        "page": 1,
+        "phrase": "allows photography"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "recovery-3",
+    "family": "atlas",
+    "category": "development",
+    "question": "Does the Atlas pavilion permit skating?",
+    "split": "dev",
+    "answerable": true,
+    "expected_answer": "No",
+    "required_evidence": [
+      {
+        "source": "atlas.txt",
+        "page": 1,
+        "phrase": "does not allow skating"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "recovery-4",
+    "family": "atlas",
+    "category": "development",
+    "question": "Who looks after the trainees at the Atlas pavilion?",
+    "split": "dev",
+    "answerable": true,
+    "expected_answer": "Rana Singh",
+    "required_evidence": [
+      {
+        "source": "atlas.txt",
+        "page": 1,
+        "phrase": "Rana Singh"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "recovery-5",
+    "family": "atlas",
+    "category": "development",
+    "question": "How heavy is the Atlas pavilion generator?",
+    "split": "dev",
+    "answerable": true,
+    "expected_answer": "30 kg",
+    "required_evidence": [
+      {
+        "source": "atlas.txt",
+        "page": 1,
+        "phrase": "30 kg"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "recovery-6",
+    "family": "atlas",
+    "category": "development",
+    "question": "What color is the Atlas pavilion roof?",
+    "split": "dev",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Missing requested relation or attribute"
+  },
+  {
+    "id": "recovery-7",
+    "family": "atlas",
+    "category": "development",
+    "question": "Does the Atlas pavilion permit camping?",
+    "split": "dev",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Missing requested relation or attribute"
+  },
+  {
+    "id": "recovery-8",
+    "family": "atlas",
+    "category": "development",
+    "question": "How heavy is the Atlas pavilion banner?",
+    "split": "dev",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Missing requested relation or attribute"
+  },
+  {
+    "id": "recovery-9",
+    "family": "atlas",
+    "category": "development",
+    "question": "Who installed the Atlas pavilion generator?",
+    "split": "dev",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Missing requested relation or attribute"
+  },
+  {
+    "id": "recovery-10",
+    "family": "atlas",
+    "category": "development",
+    "question": "What does the Atlas pavilion permit cost?",
+    "split": "dev",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Missing requested relation or attribute"
+  },
+  {
+    "id": "recovery-11",
+    "family": "beacon",
+    "category": "development",
+    "question": "What shade is the Beacon bridge rail?",
+    "split": "dev",
+    "answerable": true,
+    "expected_answer": "pale green",
+    "required_evidence": [
+      {
+        "source": "beacon.txt",
+        "page": 1,
+        "phrase": "pale green"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "recovery-12",
+    "family": "beacon",
+    "category": "development",
+    "question": "Does the Beacon bridge allow cycling?",
+    "split": "dev",
+    "answerable": true,
+    "expected_answer": "No",
+    "required_evidence": [
+      {
+        "source": "beacon.txt",
+        "page": 1,
+        "phrase": "does not permit cycling"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "recovery-13",
+    "family": "beacon",
+    "category": "development",
+    "question": "How long does the Beacon bridge inspection last?",
+    "split": "dev",
+    "answerable": true,
+    "expected_answer": "two hours",
+    "required_evidence": [
+      {
+        "source": "beacon.txt",
+        "page": 1,
+        "phrase": "two hours"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "recovery-14",
+    "family": "beacon",
+    "category": "development",
+    "question": "How long does the Beacon bridge beacon run?",
+    "split": "dev",
+    "answerable": true,
+    "expected_answer": "18 minutes",
+    "required_evidence": [
+      {
+        "source": "beacon.txt",
+        "page": 1,
+        "phrase": "18 minutes"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "recovery-15",
+    "family": "beacon",
+    "category": "development",
+    "question": "What is the Beacon bridge calibration offset?",
+    "split": "dev",
+    "answerable": true,
+    "expected_answer": "-8 degrees Celsius",
+    "required_evidence": [
+      {
+        "source": "beacon.txt",
+        "page": 1,
+        "phrase": "-8 degrees Celsius"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "recovery-16",
+    "family": "beacon",
+    "category": "development",
+    "question": "What is the weight of the Beacon bridge cable?",
+    "split": "dev",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Conflicting weights"
+  },
+  {
+    "id": "recovery-17",
+    "family": "beacon",
+    "category": "development",
+    "question": "Does the Beacon bridge allow skating?",
+    "split": "dev",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Missing requested relation or attribute"
+  },
+  {
+    "id": "recovery-18",
+    "family": "beacon",
+    "category": "development",
+    "question": "What color is the Beacon bridge beacon?",
+    "split": "dev",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Missing requested relation or attribute"
+  },
+  {
+    "id": "recovery-19",
+    "family": "beacon",
+    "category": "development",
+    "question": "What is the price of the Beacon bridge rail?",
+    "split": "dev",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Missing requested relation or attribute"
+  },
+  {
+    "id": "recovery-20",
+    "family": "beacon",
+    "category": "development",
+    "question": "Who manages the Beacon bridge?",
+    "split": "dev",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Missing requested relation or attribute"
+  },
+  {
+    "id": "recovery-21",
+    "family": "dunes",
+    "category": "development",
+    "question": "What color is the Dunes ferry flag?",
+    "split": "dev",
+    "answerable": true,
+    "expected_answer": "white",
+    "required_evidence": [
+      {
+        "source": "dunes.txt",
+        "page": 1,
+        "phrase": "white"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "recovery-22",
+    "family": "dunes",
+    "category": "development",
+    "question": "Does the Dunes ferry allow cycling?",
+    "split": "dev",
+    "answerable": true,
+    "expected_answer": "Yes",
+    "required_evidence": [
+      {
+        "source": "dunes.txt",
+        "page": 1,
+        "phrase": "permits cycling"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "recovery-23",
+    "family": "dunes",
+    "category": "development",
+    "question": "How heavy is the largest anchor?",
+    "split": "dev",
+    "answerable": true,
+    "expected_answer": "15 kg",
+    "required_evidence": [
+      {
+        "source": "dunes.txt",
+        "page": 1,
+        "phrase": "15 kg"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "recovery-24",
+    "family": "dunes",
+    "category": "development",
+    "question": "When does the Dunes boat leave?",
+    "split": "dev",
+    "answerable": true,
+    "expected_answer": "13:15",
+    "required_evidence": [
+      {
+        "source": "dunes.txt",
+        "page": 1,
+        "phrase": "13:15"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "recovery-25",
+    "family": "dunes",
+    "category": "development",
+    "question": "When are equipment checks scheduled?",
+    "split": "dev",
+    "answerable": true,
+    "expected_answer": "Friday",
+    "required_evidence": [
+      {
+        "source": "dunes.txt",
+        "page": 1,
+        "phrase": "Friday"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "recovery-26",
+    "family": "dunes",
+    "category": "development",
+    "question": "Does the Dunes ferry allow swimming?",
+    "split": "dev",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Missing requested relation or attribute"
+  },
+  {
+    "id": "recovery-27",
+    "family": "dunes",
+    "category": "development",
+    "question": "How much does a Dunes ferry ticket cost?",
+    "split": "dev",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Missing requested relation or attribute"
+  },
+  {
+    "id": "recovery-28",
+    "family": "dunes",
+    "category": "development",
+    "question": "What is the weight of the Dunes ferry flag?",
+    "split": "dev",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Missing requested relation or attribute"
+  },
+  {
+    "id": "recovery-29",
+    "family": "dunes",
+    "category": "development",
+    "question": "Which hue is the Dunes ferry anchor?",
+    "split": "dev",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Missing requested relation or attribute"
+  },
+  {
+    "id": "recovery-30",
+    "family": "dunes",
+    "category": "development",
+    "question": "Who manages the Dunes ferry and when does it depart?",
+    "split": "dev",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Missing requested relation or attribute"
+  }
+]

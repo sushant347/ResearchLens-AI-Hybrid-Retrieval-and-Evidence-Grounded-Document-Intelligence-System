@@ -1,0 +1,4 @@
+The Beacon bridge rail is pale green. The Beacon bridge does not permit cycling.
+The Beacon bridge beacon runs for 18 minutes. The Beacon bridge inspection lasts two hours.
+The beacon voltage is 12 volts. The Beacon bridge calibration offset is -8 degrees Celsius.
+The Beacon bridge cable weighs 14 kg. The Beacon bridge cable weighs 17 kg.
