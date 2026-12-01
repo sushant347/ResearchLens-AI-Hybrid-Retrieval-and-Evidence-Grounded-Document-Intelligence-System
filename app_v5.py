@@ -4,7 +4,9 @@ import json
 from pathlib import Path
 
 from evaluate_v5 import FROZEN, code_hashes
+from evaluate_recovery import selected
 from rag.generation import ABSTAIN
+from rag.recovery import recover
 from rag.v5.answerability import Answerability
 from rag.v5.baseline import read, retrieve
 from rag.v5.claims import validate_response
@@ -16,6 +18,8 @@ def main():
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--question", required=True)
     parser.add_argument("--trace", action="store_true")
+    parser.add_argument("--recovery", action="store_true",
+                        help="Use the separately calibrated contextual verifier")
     args = parser.parse_args()
     config = read(FROZEN)
     if config["protocol"]["code"] != code_hashes():
@@ -25,7 +29,10 @@ def main():
         model = Answerability()
         _, row, chunks, _ = next(retrieve(args.data, [case]))
         trace = extract(model, args.question, chunks, config["budget"])
-        verdict = decide(trace, chunks, config["margin"])
+        if args.recovery:
+            verdict = recover(trace, chunks, selected()["margin"])
+        else:
+            verdict = decide(trace, chunks, config["margin"])
     except (OSError, RuntimeError, ValueError) as error:
         print(ABSTAIN)
         print(f"Unavailable: {error}")
