@@ -1,5 +1,50 @@
 # Week 5 evidence verification recovery
 
+## Updated decision after recovery
+
+**The recovery profile cleared 90% on the exposed Week 5 replay. Release remains NO-GO.** It recovered 16 answers across two recurring patterns, color descriptions and permission questions. Every supported case in this synthetic set contained the required gold evidence in the returned answer. The implementation team had already seen these question families. Their repeated structure and prior exposure limit what the scores establish about new documents.
+
+| Dataset | Previous grounded | Recovery grounded | Gold chunks supplied | Unsupported accepted |
+|---|---:|---:|---:|---:|
+| New recovery development | 3/15 | 15/15 | 15/15 | 0/15 |
+| Week 5 original development | 30/30 | 30/30 | 30/30 | 0/30 |
+| Week 5 exposed test | 44/60 | 60/60 | 60/60 | 0/60 |
+| Week 4 original development and test | 29/36 | 32/36 | 32/36 | 0/24 |
+| Week 4 paraphrase diagnostic | 3/10 | 6/10 | 7/10 | 0/6 |
+| Week 4 confirmation | 10/12 | 11/12 | 11/12 | 0/12 |
+| Historical questions | 1/20 | 1/20 | 1/20 | 0/3 |
+
+On the exposed Week 5 test, grounded acceptance rose from 73.3% to 100% (Wilson 95% interval 94.0–100%). Supported paraphrases rose from 36/48 to 48/48 (92.6–100%). Unsupported acceptance, supported rejection and insufficient-evidence acceptance each measured 0/60 (0–6.0%). The intervals assume independent trials. Related templates can make the intervals too narrow. Grounding uses gold phrases, source, page and labelled binary polarity. Independent human correctness assessment remains pending.
+
+### Implementation and verification
+
+The [contextual verifier](../rag/recovery.py) adds local checks for attribute descriptions, permission polarity, verbal durations, measurements, scheduling and nearby pronouns. It checks every required slot and returns source offsets. The original stable demonstration remains BM25 with cosine threshold 0.375.
+
+Both development margins scored 15/15 with zero unsupported accepts. The [protocol](WEEK05_RECOVERY_PROTOCOL.md) selected margin 6. Commit `bb6df2b` froze the [profile](../configs/week05_recovery.json) before regression replay. Both verifiers used identical real MiniLM predictions, 256-token windows, four CPU threads and top-three BM25 chunks.
+
+**158 tests passed in 30.19 seconds** including the real model test. Dependency checks passed. The experimental CLI correctly answered the Atlas skating question with a negative citation on page 1 at offsets 121–163. QA initialization took 18.83 seconds. On the exposed Week 5 test, median and p95 stage sums were 223.31 and 435.74 ms. Verification alone took 6.54 and 11.17 ms. Timings exclude startup and indexing.
+
+[Eight replay files and checksums](week05/recovery.zip) · [303-question human review worksheet](week05/review.csv)
+
+### What remains
+
+1. **Independent evaluation.** A second reviewer should check each worksheet answer against the listed corpus and record answerability, correctness, completeness, claim support, reviewer and date. Adjudicate disagreements. For a new release decision, a separate evaluator must also prepare and retain a fresh blind set across different document structures. The worksheet covers exposed cases.
+2. **Historical and paraphrase coverage.** The historical oracle recovered only 1/20 and the paraphrase oracle 7/10. Both require 90%. Prioritize table and section references, cross-document comparisons and relation matching. The trainee question also needs better retrieval. The lathe weight recovered, while the drip duration and tray weight remain rejected.
+3. **Live generation.** Ollama was unavailable locally. A live model digest, recorded raw responses and claim-level review remain necessary. The run assessed extractive answers only.
+
+### Replay commands
+
+Use the environment and model setup below. The review exporter requires a new filename to protect completed reviews.
+
+```powershell
+& $python -X utf8 evaluate_recovery.py calibrate
+& $python -X utf8 evaluate_recovery.py replay
+& $python -X utf8 app_v5.py --recovery --data data/week05_recovery --question "Does the Atlas pavilion permit skating?" --trace
+& $python -X utf8 review_week05.py artifacts/week05/recovery/review-copy.csv
+```
+
+## Original Week 5 run at 8ea0470
+
 **Extractive promotion is NO-GO. Generation is blocked.** Keep the stable Week 4 BM25 and 0.375 cosine profile for demonstrations. The frozen experimental verifier accepted 44/60 supported cases and rejected 60/60 unsupported cases in a provisional synthetic evaluation. A new independent evaluation is still required.
 
 [Results and uncertainty](WEEK05_RESULTS.md) · [Failure analysis](WEEK05_FAILURE_ANALYSIS.md) · [Benchmark protocol](WEEK05_PLAN.md) · [Frozen profile](../configs/week05_frozen.json)
