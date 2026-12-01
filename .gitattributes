@@ -1,1 +1,8 @@
 *.pdf binary
+# Keep byte hashes in the Week 5 protocol reproducible across checkouts.
+rag/v5/*.py text eol=lf
+evaluate_v5.py text eol=lf
+data/eval/week05*.json text eol=crlf
+configs/week04.json text eol=crlf
+requirements-week04-lock.txt text eol=crlf
+data/week05*/*.docx binary
