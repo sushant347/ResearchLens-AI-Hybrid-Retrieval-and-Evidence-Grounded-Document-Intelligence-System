@@ -9,7 +9,7 @@ def test_frozen_inputs():
         for name, sha in files.items():
             assert digest(name) == sha
         benchmark, source, *_ = files
-        pages = {p.source:p.text for p in load_corpus(Path(source).parent, False)}
+        pages = {p.source:p.text for p in load_corpus(Path(source).parent, False)[0]}
         assert not documents.intersection(pages.values())
         documents.update(pages.values())
         rows = read(benchmark)
