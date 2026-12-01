@@ -1,0 +1,926 @@
+[
+  {
+    "id": "dev-001",
+    "family": "lumen",
+    "split": "dev",
+    "category": "modifier",
+    "question": "How many artists does the Lumen studio hold?",
+    "answerable": true,
+    "expected_answer": "18",
+    "required_evidence": [
+      {
+        "source": "lumen.docx",
+        "page": 1,
+        "phrase": "The Lumen studio holds 18 individual artists.",
+        "evidence_id": "lumen:p1:f0"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "dev-002",
+    "family": "lumen",
+    "split": "dev",
+    "category": "paraphrase",
+    "question": "Who is in charge of the Lumen studio?",
+    "answerable": true,
+    "expected_answer": "Mira Bell",
+    "required_evidence": [
+      {
+        "source": "lumen.docx",
+        "page": 1,
+        "phrase": "Mira Bell manages the Lumen studio.",
+        "evidence_id": "lumen:p1:f1"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "dev-003",
+    "family": "lumen",
+    "split": "dev",
+    "category": "multipart",
+    "question": "When does the Lumen studio open and who manages the Lumen studio?",
+    "answerable": true,
+    "expected_answer": [
+      "Monday",
+      "Mira Bell"
+    ],
+    "required_evidence": [
+      {
+        "source": "lumen.docx",
+        "page": 1,
+        "phrase": "The Lumen studio opens on Monday.",
+        "evidence_id": "lumen:p1:f2"
+      },
+      {
+        "source": "lumen.docx",
+        "page": 1,
+        "phrase": "Mira Bell manages the Lumen studio.",
+        "evidence_id": "lumen:p1:f1"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "dev-004",
+    "family": "lumen",
+    "split": "dev",
+    "category": "signed",
+    "question": "What is the Lumen studio sensor offset?",
+    "answerable": true,
+    "expected_answer": "-2 degrees Celsius",
+    "required_evidence": [
+      {
+        "source": "lumen.docx",
+        "page": 1,
+        "phrase": "The Lumen studio sensor offset is -2 degrees Celsius.",
+        "evidence_id": "lumen:p1:f6"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "dev-005",
+    "family": "lumen",
+    "split": "dev",
+    "category": "polarity",
+    "question": "Does the Lumen studio allow smoking?",
+    "answerable": true,
+    "expected_answer": "No",
+    "required_evidence": [
+      {
+        "source": "lumen.docx",
+        "page": 1,
+        "phrase": "The Lumen studio does not allow smoking.",
+        "evidence_id": "lumen:p1:f5"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "dev-006",
+    "family": "lumen",
+    "split": "dev",
+    "category": "unit",
+    "question": "What is the weight of the Lumen studio ink?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Only its color is recorded"
+  },
+  {
+    "id": "dev-007",
+    "family": "lumen",
+    "split": "dev",
+    "category": "relation",
+    "question": "Who purchased the ink for the Lumen studio?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "No purchaser recorded"
+  },
+  {
+    "id": "dev-008",
+    "family": "lumen",
+    "split": "dev",
+    "category": "conflict",
+    "question": "How long does the Lumen studio inspection take?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Two incompatible durations"
+  },
+  {
+    "id": "dev-009",
+    "family": "lumen",
+    "split": "dev",
+    "category": "identifier",
+    "question": "When does the Lumen studio branch ZQ-100 close?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "No such branch"
+  },
+  {
+    "id": "dev-010",
+    "family": "lumen",
+    "split": "dev",
+    "category": "partial",
+    "question": "Who manages the Lumen studio and what is the salary of Mira Bell?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Salary missing"
+  },
+  {
+    "id": "dev-011",
+    "family": "coral",
+    "split": "dev",
+    "category": "modifier",
+    "question": "How many dogs does the Coral kennel hold?",
+    "answerable": true,
+    "expected_answer": "24",
+    "required_evidence": [
+      {
+        "source": "coral.txt",
+        "page": 1,
+        "phrase": "The Coral kennel holds 24 individual dogs.",
+        "evidence_id": "coral:p1:f0"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "dev-012",
+    "family": "coral",
+    "split": "dev",
+    "category": "paraphrase",
+    "question": "Who is in charge of the Coral kennel?",
+    "answerable": true,
+    "expected_answer": "Rita Jones",
+    "required_evidence": [
+      {
+        "source": "coral.txt",
+        "page": 1,
+        "phrase": "Rita Jones manages the Coral kennel.",
+        "evidence_id": "coral:p1:f1"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "dev-013",
+    "family": "coral",
+    "split": "dev",
+    "category": "multipart",
+    "question": "When does the Coral kennel open and who manages the Coral kennel?",
+    "answerable": true,
+    "expected_answer": [
+      "Tuesday",
+      "Rita Jones"
+    ],
+    "required_evidence": [
+      {
+        "source": "coral.txt",
+        "page": 1,
+        "phrase": "The Coral kennel opens on Tuesday.",
+        "evidence_id": "coral:p1:f2"
+      },
+      {
+        "source": "coral.txt",
+        "page": 1,
+        "phrase": "Rita Jones manages the Coral kennel.",
+        "evidence_id": "coral:p1:f1"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "dev-014",
+    "family": "coral",
+    "split": "dev",
+    "category": "signed",
+    "question": "What is the Coral kennel sensor offset?",
+    "answerable": true,
+    "expected_answer": "-3 degrees Celsius",
+    "required_evidence": [
+      {
+        "source": "coral.txt",
+        "page": 1,
+        "phrase": "The Coral kennel sensor offset is -3 degrees Celsius.",
+        "evidence_id": "coral:p1:f6"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "dev-015",
+    "family": "coral",
+    "split": "dev",
+    "category": "polarity",
+    "question": "Does the Coral kennel allow smoking?",
+    "answerable": true,
+    "expected_answer": "No",
+    "required_evidence": [
+      {
+        "source": "coral.txt",
+        "page": 1,
+        "phrase": "The Coral kennel does not allow smoking.",
+        "evidence_id": "coral:p1:f5"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "dev-016",
+    "family": "coral",
+    "split": "dev",
+    "category": "unit",
+    "question": "What is the weight of the Coral kennel brush?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Only its color is recorded"
+  },
+  {
+    "id": "dev-017",
+    "family": "coral",
+    "split": "dev",
+    "category": "relation",
+    "question": "Who purchased the brush for the Coral kennel?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "No purchaser recorded"
+  },
+  {
+    "id": "dev-018",
+    "family": "coral",
+    "split": "dev",
+    "category": "conflict",
+    "question": "How long does the Coral kennel inspection take?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Two incompatible durations"
+  },
+  {
+    "id": "dev-019",
+    "family": "coral",
+    "split": "dev",
+    "category": "identifier",
+    "question": "When does the Coral kennel branch ZQ-101 close?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "No such branch"
+  },
+  {
+    "id": "dev-020",
+    "family": "coral",
+    "split": "dev",
+    "category": "partial",
+    "question": "Who manages the Coral kennel and what is the salary of Rita Jones?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Salary missing"
+  },
+  {
+    "id": "dev-021",
+    "family": "pine",
+    "split": "dev",
+    "category": "modifier",
+    "question": "How many guests does the Pine hostel hold?",
+    "answerable": true,
+    "expected_answer": "36",
+    "required_evidence": [
+      {
+        "source": "pine.docx",
+        "page": 1,
+        "phrase": "The Pine hostel holds 36 individual guests.",
+        "evidence_id": "pine:p1:f0"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "dev-022",
+    "family": "pine",
+    "split": "dev",
+    "category": "paraphrase",
+    "question": "Who is in charge of the Pine hostel?",
+    "answerable": true,
+    "expected_answer": "Alan May",
+    "required_evidence": [
+      {
+        "source": "pine.docx",
+        "page": 1,
+        "phrase": "Alan May manages the Pine hostel.",
+        "evidence_id": "pine:p1:f1"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "dev-023",
+    "family": "pine",
+    "split": "dev",
+    "category": "multipart",
+    "question": "When does the Pine hostel open and who manages the Pine hostel?",
+    "answerable": true,
+    "expected_answer": [
+      "Friday",
+      "Alan May"
+    ],
+    "required_evidence": [
+      {
+        "source": "pine.docx",
+        "page": 1,
+        "phrase": "The Pine hostel opens on Friday.",
+        "evidence_id": "pine:p1:f2"
+      },
+      {
+        "source": "pine.docx",
+        "page": 1,
+        "phrase": "Alan May manages the Pine hostel.",
+        "evidence_id": "pine:p1:f1"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "dev-024",
+    "family": "pine",
+    "split": "dev",
+    "category": "signed",
+    "question": "What is the Pine hostel sensor offset?",
+    "answerable": true,
+    "expected_answer": "-4 degrees Celsius",
+    "required_evidence": [
+      {
+        "source": "pine.docx",
+        "page": 1,
+        "phrase": "The Pine hostel sensor offset is -4 degrees Celsius.",
+        "evidence_id": "pine:p1:f6"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "dev-025",
+    "family": "pine",
+    "split": "dev",
+    "category": "polarity",
+    "question": "Does the Pine hostel allow smoking?",
+    "answerable": true,
+    "expected_answer": "No",
+    "required_evidence": [
+      {
+        "source": "pine.docx",
+        "page": 1,
+        "phrase": "The Pine hostel does not allow smoking.",
+        "evidence_id": "pine:p1:f5"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "dev-026",
+    "family": "pine",
+    "split": "dev",
+    "category": "unit",
+    "question": "What is the weight of the Pine hostel towel?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Only its color is recorded"
+  },
+  {
+    "id": "dev-027",
+    "family": "pine",
+    "split": "dev",
+    "category": "relation",
+    "question": "Who purchased the towel for the Pine hostel?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "No purchaser recorded"
+  },
+  {
+    "id": "dev-028",
+    "family": "pine",
+    "split": "dev",
+    "category": "conflict",
+    "question": "How long does the Pine hostel inspection take?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Two incompatible durations"
+  },
+  {
+    "id": "dev-029",
+    "family": "pine",
+    "split": "dev",
+    "category": "identifier",
+    "question": "When does the Pine hostel branch ZQ-102 close?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "No such branch"
+  },
+  {
+    "id": "dev-030",
+    "family": "pine",
+    "split": "dev",
+    "category": "partial",
+    "question": "Who manages the Pine hostel and what is the salary of Alan May?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Salary missing"
+  },
+  {
+    "id": "dev-031",
+    "family": "valor",
+    "split": "dev",
+    "category": "modifier",
+    "question": "How many trainees does the Valor workshop hold?",
+    "answerable": true,
+    "expected_answer": "14",
+    "required_evidence": [
+      {
+        "source": "valor.txt",
+        "page": 1,
+        "phrase": "The Valor workshop holds 14 individual trainees.",
+        "evidence_id": "valor:p1:f0"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "dev-032",
+    "family": "valor",
+    "split": "dev",
+    "category": "paraphrase",
+    "question": "Who is in charge of the Valor workshop?",
+    "answerable": true,
+    "expected_answer": "Arun Ray",
+    "required_evidence": [
+      {
+        "source": "valor.txt",
+        "page": 1,
+        "phrase": "Arun Ray manages the Valor workshop.",
+        "evidence_id": "valor:p1:f1"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "dev-033",
+    "family": "valor",
+    "split": "dev",
+    "category": "multipart",
+    "question": "When does the Valor workshop open and who manages the Valor workshop?",
+    "answerable": true,
+    "expected_answer": [
+      "Thursday",
+      "Arun Ray"
+    ],
+    "required_evidence": [
+      {
+        "source": "valor.txt",
+        "page": 1,
+        "phrase": "The Valor workshop opens on Thursday.",
+        "evidence_id": "valor:p1:f2"
+      },
+      {
+        "source": "valor.txt",
+        "page": 1,
+        "phrase": "Arun Ray manages the Valor workshop.",
+        "evidence_id": "valor:p1:f1"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "dev-034",
+    "family": "valor",
+    "split": "dev",
+    "category": "signed",
+    "question": "What is the Valor workshop sensor offset?",
+    "answerable": true,
+    "expected_answer": "-5 degrees Celsius",
+    "required_evidence": [
+      {
+        "source": "valor.txt",
+        "page": 1,
+        "phrase": "The Valor workshop sensor offset is -5 degrees Celsius.",
+        "evidence_id": "valor:p1:f6"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "dev-035",
+    "family": "valor",
+    "split": "dev",
+    "category": "polarity",
+    "question": "Does the Valor workshop allow smoking?",
+    "answerable": true,
+    "expected_answer": "No",
+    "required_evidence": [
+      {
+        "source": "valor.txt",
+        "page": 1,
+        "phrase": "The Valor workshop does not allow smoking.",
+        "evidence_id": "valor:p1:f5"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "dev-036",
+    "family": "valor",
+    "split": "dev",
+    "category": "unit",
+    "question": "What is the weight of the Valor workshop helmet?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Only its color is recorded"
+  },
+  {
+    "id": "dev-037",
+    "family": "valor",
+    "split": "dev",
+    "category": "relation",
+    "question": "Who purchased the helmet for the Valor workshop?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "No purchaser recorded"
+  },
+  {
+    "id": "dev-038",
+    "family": "valor",
+    "split": "dev",
+    "category": "conflict",
+    "question": "How long does the Valor workshop inspection take?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Two incompatible durations"
+  },
+  {
+    "id": "dev-039",
+    "family": "valor",
+    "split": "dev",
+    "category": "identifier",
+    "question": "When does the Valor workshop branch ZQ-103 close?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "No such branch"
+  },
+  {
+    "id": "dev-040",
+    "family": "valor",
+    "split": "dev",
+    "category": "partial",
+    "question": "Who manages the Valor workshop and what is the salary of Arun Ray?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Salary missing"
+  },
+  {
+    "id": "dev-041",
+    "family": "opal",
+    "split": "dev",
+    "category": "modifier",
+    "question": "How many boxes does the Opal pantry hold?",
+    "answerable": true,
+    "expected_answer": "82",
+    "required_evidence": [
+      {
+        "source": "opal.docx",
+        "page": 1,
+        "phrase": "The Opal pantry holds 82 individual boxes.",
+        "evidence_id": "opal:p1:f0"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "dev-042",
+    "family": "opal",
+    "split": "dev",
+    "category": "paraphrase",
+    "question": "Who is in charge of the Opal pantry?",
+    "answerable": true,
+    "expected_answer": "Beth Mills",
+    "required_evidence": [
+      {
+        "source": "opal.docx",
+        "page": 1,
+        "phrase": "Beth Mills manages the Opal pantry.",
+        "evidence_id": "opal:p1:f1"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "dev-043",
+    "family": "opal",
+    "split": "dev",
+    "category": "multipart",
+    "question": "When does the Opal pantry open and who manages the Opal pantry?",
+    "answerable": true,
+    "expected_answer": [
+      "Saturday",
+      "Beth Mills"
+    ],
+    "required_evidence": [
+      {
+        "source": "opal.docx",
+        "page": 1,
+        "phrase": "The Opal pantry opens on Saturday.",
+        "evidence_id": "opal:p1:f2"
+      },
+      {
+        "source": "opal.docx",
+        "page": 1,
+        "phrase": "Beth Mills manages the Opal pantry.",
+        "evidence_id": "opal:p1:f1"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "dev-044",
+    "family": "opal",
+    "split": "dev",
+    "category": "signed",
+    "question": "What is the Opal pantry sensor offset?",
+    "answerable": true,
+    "expected_answer": "-6 degrees Celsius",
+    "required_evidence": [
+      {
+        "source": "opal.docx",
+        "page": 1,
+        "phrase": "The Opal pantry sensor offset is -6 degrees Celsius.",
+        "evidence_id": "opal:p1:f6"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "dev-045",
+    "family": "opal",
+    "split": "dev",
+    "category": "polarity",
+    "question": "Does the Opal pantry allow smoking?",
+    "answerable": true,
+    "expected_answer": "No",
+    "required_evidence": [
+      {
+        "source": "opal.docx",
+        "page": 1,
+        "phrase": "The Opal pantry does not allow smoking.",
+        "evidence_id": "opal:p1:f5"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "dev-046",
+    "family": "opal",
+    "split": "dev",
+    "category": "unit",
+    "question": "What is the weight of the Opal pantry tape?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Only its color is recorded"
+  },
+  {
+    "id": "dev-047",
+    "family": "opal",
+    "split": "dev",
+    "category": "relation",
+    "question": "Who purchased the tape for the Opal pantry?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "No purchaser recorded"
+  },
+  {
+    "id": "dev-048",
+    "family": "opal",
+    "split": "dev",
+    "category": "conflict",
+    "question": "How long does the Opal pantry inspection take?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Two incompatible durations"
+  },
+  {
+    "id": "dev-049",
+    "family": "opal",
+    "split": "dev",
+    "category": "identifier",
+    "question": "When does the Opal pantry branch ZQ-104 close?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "No such branch"
+  },
+  {
+    "id": "dev-050",
+    "family": "opal",
+    "split": "dev",
+    "category": "partial",
+    "question": "Who manages the Opal pantry and what is the salary of Beth Mills?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Salary missing"
+  },
+  {
+    "id": "dev-051",
+    "family": "delta",
+    "split": "dev",
+    "category": "modifier",
+    "question": "How many drives does the Delta vault hold?",
+    "answerable": true,
+    "expected_answer": "57",
+    "required_evidence": [
+      {
+        "source": "delta.txt",
+        "page": 1,
+        "phrase": "The Delta vault holds 57 individual drives.",
+        "evidence_id": "delta:p1:f0"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "dev-052",
+    "family": "delta",
+    "split": "dev",
+    "category": "paraphrase",
+    "question": "Who is in charge of the Delta vault?",
+    "answerable": true,
+    "expected_answer": "Jean Ford",
+    "required_evidence": [
+      {
+        "source": "delta.txt",
+        "page": 1,
+        "phrase": "Jean Ford manages the Delta vault.",
+        "evidence_id": "delta:p1:f1"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "dev-053",
+    "family": "delta",
+    "split": "dev",
+    "category": "multipart",
+    "question": "When does the Delta vault open and who manages the Delta vault?",
+    "answerable": true,
+    "expected_answer": [
+      "Wednesday",
+      "Jean Ford"
+    ],
+    "required_evidence": [
+      {
+        "source": "delta.txt",
+        "page": 1,
+        "phrase": "The Delta vault opens on Wednesday.",
+        "evidence_id": "delta:p1:f2"
+      },
+      {
+        "source": "delta.txt",
+        "page": 1,
+        "phrase": "Jean Ford manages the Delta vault.",
+        "evidence_id": "delta:p1:f1"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "dev-054",
+    "family": "delta",
+    "split": "dev",
+    "category": "signed",
+    "question": "What is the Delta vault sensor offset?",
+    "answerable": true,
+    "expected_answer": "-7 degrees Celsius",
+    "required_evidence": [
+      {
+        "source": "delta.txt",
+        "page": 1,
+        "phrase": "The Delta vault sensor offset is -7 degrees Celsius.",
+        "evidence_id": "delta:p1:f6"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "dev-055",
+    "family": "delta",
+    "split": "dev",
+    "category": "polarity",
+    "question": "Does the Delta vault allow smoking?",
+    "answerable": true,
+    "expected_answer": "No",
+    "required_evidence": [
+      {
+        "source": "delta.txt",
+        "page": 1,
+        "phrase": "The Delta vault does not allow smoking.",
+        "evidence_id": "delta:p1:f5"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "dev-056",
+    "family": "delta",
+    "split": "dev",
+    "category": "unit",
+    "question": "What is the weight of the Delta vault cable?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Only its color is recorded"
+  },
+  {
+    "id": "dev-057",
+    "family": "delta",
+    "split": "dev",
+    "category": "relation",
+    "question": "Who purchased the cable for the Delta vault?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "No purchaser recorded"
+  },
+  {
+    "id": "dev-058",
+    "family": "delta",
+    "split": "dev",
+    "category": "conflict",
+    "question": "How long does the Delta vault inspection take?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Two incompatible durations"
+  },
+  {
+    "id": "dev-059",
+    "family": "delta",
+    "split": "dev",
+    "category": "identifier",
+    "question": "When does the Delta vault branch ZQ-105 close?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "No such branch"
+  },
+  {
+    "id": "dev-060",
+    "family": "delta",
+    "split": "dev",
+    "category": "partial",
+    "question": "Who manages the Delta vault and what is the salary of Jean Ford?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Salary missing"
+  }
+]

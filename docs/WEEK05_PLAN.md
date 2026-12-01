@@ -1,0 +1,7 @@
+# Week 5 protocol
+
+The SHA-256 manifest fixes 60 development and 120 provisional test questions across six and twelve distinct named sites. TXT and DOCX memos use related templates. Site separation leaves structural near duplicates, so treat both splits as synthetic diagnostics. The implementation agent authored both, including labels. Independent reviewer, date, disagreements and adjudication are pending. A teammate should author a fresh blind set with different structures and domains, document review and retain exclusive access until freeze.
+
+Each record has a stable id, split, site family, category, question, answerability, expected value or ordered values, and either a missing-evidence reason or complete gold sentences keyed by source, one-based page and fact ID. Conflict requires abstention. Report complete gold coverage and explicit polarity for binary answers as proxies.
+
+Use BM25 top three for all controls. Compare stable cosine, strict rules, model only, rules plus QA, contextual checks and complete verification. Sweep raw span minus null margins 0, 3 and 6 with 256 and 384 token budgets. Require every slot for safety. Select the full verifier by highest grounded count among candidates with at most 5% unsupported acceptance, then fewer unsupported answers, then smaller window and higher margin. Freeze before test inference. Publish Wilson 95% intervals. Require 90% grounded and paraphrase coverage, at most 10% rejection, zero insufficient answers and independent review before promotion.
