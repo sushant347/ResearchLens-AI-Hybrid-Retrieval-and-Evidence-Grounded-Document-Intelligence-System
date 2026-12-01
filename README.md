@@ -1,5 +1,7 @@
 # ResearchLens AI
 
+[Week 5 verification report](docs/WEEK05_COMPLETION.md) · [Benchmarks and release decision](docs/WEEK05_RESULTS.md)
+
 An AI-powered document intelligence system featuring hybrid retrieval, BM25, semantic embeddings, Qdrant, OCR, persistent indexing, evidence-grounded citations, and systematic retrieval evaluation.
 
 [Week 1 branch](https://github.com/sushant347/ResearchLens-AI-Hybrid-Retrieval-and-Evidence-Grounded-Document-Intelligence-System/tree/week-01-baseline) · [Week 2 branch](https://github.com/sushant347/ResearchLens-AI-Hybrid-Retrieval-and-Evidence-Grounded-Document-Intelligence-System/tree/week-02-document-intelligence) · [Week 3 branch](https://github.com/sushant347/ResearchLens-AI-Hybrid-Retrieval-and-Evidence-Grounded-Document-Intelligence-System/tree/week-03-hybrid-retrieval) · [Week 4 branch](https://github.com/sushant347/ResearchLens-AI-Hybrid-Retrieval-and-Evidence-Grounded-Document-Intelligence-System/tree/week-04-retrieval-optimization)
