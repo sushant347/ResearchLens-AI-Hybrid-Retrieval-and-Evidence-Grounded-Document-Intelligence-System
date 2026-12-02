@@ -4,6 +4,8 @@ import json
 from hashlib import sha256
 from pathlib import Path
 
+import pymupdf
+
 ROOT = Path(__file__).resolve().parents[1]
 SIZES = {
     "questions": 30,
@@ -23,6 +25,22 @@ SIZES = {
 
 def read(name):
     return json.loads((ROOT / "data/eval" / f"{name}.json").read_text(encoding="utf8"))
+
+
+def page_counts(folders):
+    limits = {}
+    for folder in folders:
+        for path in (ROOT / "data" / folder).iterdir():
+            if path.suffix.lower() not in {".pdf", ".txt", ".docx"}:
+                continue
+            if path.name in limits:
+                raise ValueError(f"Ambiguous source: {path.name}")
+            if path.suffix.lower() == ".pdf":
+                with pymupdf.open(path) as pdf:
+                    limits[path.name] = len(pdf)
+            else:
+                limits[path.name] = 1
+    return limits
 
 
 def validate_rows(name, rows, files):
@@ -48,7 +66,12 @@ def validate_rows(name, rows, files):
                 raise ValueError(f"{key}: empty evidence")
             locations = [(g["source"], g["page"]) for g in gold]
         for source, page in locations:
-            if source not in files or type(page) is not int or page < 1:
+            if (
+                source not in files
+                or type(page) is not int
+                or page < 1
+                or (isinstance(files, dict) and page > files[source])
+            ):
                 raise ValueError(f"{key}: invalid source locator {source}, page {page}")
 
 
@@ -76,16 +99,7 @@ def main():
             "week02": ["raw", "week02"],
             "week04_paraphrase": ["week04"],
         }.get(name, [name])
-        files = (
-            {
-                p.name
-                for folder in folders
-                for p in (ROOT / "data" / folder).iterdir()
-                if p.is_file()
-            }
-            if name != "week03_near_misses"
-            else set()
-        )
+        files = page_counts(folders) if name != "week03_near_misses" else {}
         validate_rows(name, read(name), files)
     shared = {r["id"]: r["question"] for r in read("week02")}
     for r in read("questions"):
