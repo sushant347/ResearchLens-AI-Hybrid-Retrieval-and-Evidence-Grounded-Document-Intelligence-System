@@ -2,6 +2,8 @@
 
 Continue with [Week 2 document intelligence](#week-2-document-intelligence) for DOCX, OCR, token-aware chunking and persistent indexing.
 
+See [Week 3 hybrid retrieval](#week-3-hybrid-retrieval) for BM25, Qdrant, rank fusion and the calibrated evidence gate.
+
 ResearchLens searches local UTF-8 text and text-based PDFs. It returns evidence excerpts with source names, physical page numbers, similarity scores and chunk IDs. The default runs locally on CPU. An optional Ollama model can synthesize an answer with citations.
 
 ```mermaid
@@ -107,3 +109,23 @@ The app applies `--source`, `--kind` and `--page` before ranking. Use `--thresho
 The Week 2 shared comparison uses the original six files and the same 30 questions, scored by source, page and phrase. On those questions, 220-token windows matched the Week 1 Recall@3 of **0.620** and kept all chunks within the model budget. With English OCR enabled, the 35-question expanded suite reached **0.650 Recall@3**. [Week 2 results, reproduction commands and failure analysis](data/eval/RESULTS_WEEK02.md)
 
 PDF text sorting can read across two columns and flatten tables. DOCX logical pages exclude layout-dependent structure such as rendered pagination. OCR uses a short-native-text heuristic and can overlook raster text on pages with longer native passages. Semantic boundaries rely on a simple sentence splitter, and a long sentence can be truncated during boundary scoring. Scores can be high for passages that share vocabulary with an unsupported question.
+
+## Week 3 hybrid retrieval
+
+`app_v3.py` reuses Week 2’s cached MiniLM vectors. It supports NumPy exact search, embedded Qdrant exact search, BM25 keyword search and reciprocal rank fusion of Qdrant and BM25 rankings. Qdrant uses the same source, kind and page filters as the other modes. The local Qdrant path should be open in one process at a time. [Qdrant local client](https://github.com/qdrant/qdrant-client#local-mode)
+
+Run in PowerShell from the project root using the same OCR setup as Week 2.
+
+```powershell
+$python = '.\.venv\Scripts\python.exe'
+$env:HF_HOME = Join-Path (Get-Location) '.cache/huggingface'
+& $python -m pip install -r requirements-week03-lock.txt
+& $python data/eval/fetch_corpus.py
+& $python data/eval/prepare_week02.py
+& $python -X utf8 app_v3.py --data artifacts/week02/corpus --mode sparse --profile tables --kind docx --question "How many samples can the Quartz shelf hold?"
+& $python -m pytest -q
+```
+
+The default profile reproduces the Week 2 token configuration. Use `--profile columns` for the verified two-column PDF profile, `--profile tables` for the DOCX row representation, or `--profile repaired` for both. These repairs target the benchmark fixtures. Untuned searches display unverified excerpts. Pass the matching `--calibration artifacts/week03/calibration.json` from the evaluator to apply the cosine gate to unfiltered queries. Use the same search mode, profile, top-k, and RRF settings as the saved calibration.
+
+On the frozen set of 23 held-out questions, **BM25 led with 0.800 Recall@3**. Hybrid RRF reached **0.650** and the two dense implementations reached **0.625**. The cosine gate still accepted an unsupported hardware benchmark question. [Week 3 benchmark, setup commands and failure analysis](data/eval/RESULTS_WEEK03.md)
