@@ -1,0 +1,3 @@
+Prompt injection occurs when untrusted content attempts to override system instructions.
+Retrieved documents should be treated as data rather than instructions.
+An evidence-aware assistant should abstain when the supplied sources cannot support an answer.
