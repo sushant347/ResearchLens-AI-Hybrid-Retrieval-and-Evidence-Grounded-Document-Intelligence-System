@@ -1,0 +1,12 @@
+[
+  {"id": "n01", "question": "What temperature range is the Rainbird logger’s nickel backup battery rated for?", "gold": []},
+  {"id": "n02", "question": "What is the Quartz shelf’s weight limit in kilograms?", "gold": []},
+  {"id": "n03", "question": "What was the Cedar gauge reading on the following morning?", "gold": []},
+  {"id": "n04", "question": "Who calibrated the Rainbird logger during the last scheduled service?", "gold": []},
+  {"id": "n05", "question": "Which organization manufactured the amber buoy at the East pier?", "gold": []},
+  {"id": "n06", "question": "What was the exact date and year when the cobalt buoy was anchored?", "gold": []},
+  {"id": "n07", "question": "How many herons did the wetland intake crew record at sunrise?", "gold": []},
+  {"id": "n08", "question": "What temperature was the North Marsh sample when the violet seal was applied?", "gold": []},
+  {"id": "n09", "question": "How many bytes per second did the sample implementation achieve when hashing files with SHA3-256?", "gold": []},
+  {"id": "n10", "question": "What exact timestamp did field staff enter for the North Marsh sample?", "gold": []}
+]
