@@ -3,6 +3,7 @@ __pycache__/
 .pytest_cache/
 .env
 .cache/
+artifacts/
 *.pyc
 data/raw/*
 !data/raw/.gitkeep
