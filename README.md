@@ -1,5 +1,7 @@
 # ResearchLens AI · Week 1
 
+Continue with [Week 2 document intelligence](#week-2-document-intelligence) for DOCX, OCR, token-aware chunking and persistent indexing.
+
 ResearchLens searches local UTF-8 text and text-based PDFs. It returns evidence excerpts with source names, physical page numbers, similarity scores and chunk IDs. The default runs locally on CPU. An optional Ollama model can synthesize an answer with citations.
 
 ```mermaid
@@ -64,3 +66,44 @@ On the 20 held-out questions, the 180-word baseline achieved **0.824 Hit@3**, **
 Similarity scores rank passages. A question that shares vocabulary with the corpus can get a high score even when the answer is absent. Citation IDs locate retrieved chunks. Verifying claim support still requires reading the passages. PDFs can lose table structure or distort mathematical glyphs during extraction. Word-based chunks can exceed MiniLM’s 256-token limit, and page-by-page chunking can split evidence across page boundaries.
 
 Week 2 can add richer parsing, token-aware chunking, metadata filtering and persistent storage. Keep this benchmark as a common comparison when changing retrieval.
+
+## Week 2 document intelligence
+
+`app_v2.py` adds PDF, UTF-8 text and DOCX ingestion, optional OCR on PDF pages with little selectable text, and exact cosine search with source, file-type and page filters. A source version is the SHA-256 of the original file bytes. PDF citations use physical page numbers. DOCX and TXT citations use logical page 1. Chunk offsets refer to the cleaned page text.
+
+```mermaid
+flowchart LR
+    A[PDF TXT DOCX] --> B[Extract pages and record file hashes]
+    B --> C[Word token or semantic chunks]
+    C --> D[MiniLM embeddings]
+    D --> E[Local JSON and NumPy index]
+    E --> F[Metadata-filtered cosine search]
+    Q[Question] --> F
+    F --> G[Cited excerpts or abstention]
+```
+
+In PowerShell, use the existing project virtual environment from the repository root.
+
+```powershell
+$python = '.\.venv\Scripts\python.exe'
+& $python -m pip install -r requirements-week02-lock.txt
+$env:HF_HOME = Join-Path (Get-Location) '.cache/huggingface'
+& $python data/eval/fetch_corpus.py
+& $python data/eval/prepare_week02.py
+& $python -X utf8 app_v2.py --data artifacts/week02/corpus --kind docx --question "What backup battery does the Rainbird logger use, and how often is it calibrated?"
+& $python -m pytest -q
+```
+
+The three Week 2 examples are synthetic files under `data/week02`. The preparation command copies the benchmark documents into the ignored `artifacts/week02/corpus` directory so `data/raw` stays available for the original benchmark. Use `app_v2.py --data <folder>` for another corpus.
+
+To enable OCR, install Tesseract, make its executable available on PATH, and check the language with `tesseract --list-langs`. If the executable is unavailable, set `TESSDATA_PREFIX` to the folder containing the language files for PyMuPDF’s bundled OCR engine. Then add `--ocr` to `app_v2.py` or `evaluate_v2.py`. English is the default, and `--lang` selects other installed language data. [Tesseract installation](https://tesseract-ocr.github.io/tessdoc/Installation.html) · [PyMuPDF OCR guide](https://pymupdf.readthedocs.io/en/latest/recipes-ocr.html)
+
+- `--strategy word` defaults to 180 words and 30 words of overlap. It can truncate at the embedding step and serves as a comparison baseline.
+- `--strategy token` defaults to 160 tokens and 24 tokens of overlap. It checks the actual model budget and retains character offsets.
+- `--strategy semantic` uses adjacent sentence similarity and the same token cap. Tune the boundary cutoff with `--semantic-threshold`. Long single sentences use overlapping token windows.
+
+The app applies `--source`, `--kind` and `--page` before ranking. Use `--threshold` to control evidence display. The default 0.30 is intended for initial exploration. The index is keyed by source bytes, extracted page text, the pinned model revision and the parsing and chunk settings. Startup still parses the source files. A matching index skips document embedding. Index directories use JSON and NumPy with checksums and atomic publication. Treat them as local artifacts from a trusted workspace.
+
+The Week 2 shared comparison uses the original six files and the same 30 questions, scored by source, page and phrase. On those questions, 220-token windows matched the Week 1 Recall@3 of **0.620** and kept all chunks within the model budget. With English OCR enabled, the 35-question expanded suite reached **0.650 Recall@3**. [Week 2 results, reproduction commands and failure analysis](data/eval/RESULTS_WEEK02.md)
+
+PDF text sorting can read across two columns and flatten tables. DOCX logical pages exclude layout-dependent structure such as rendered pagination. OCR uses a short-native-text heuristic and can overlook raster text on pages with longer native passages. Semantic boundaries rely on a simple sentence splitter, and a long sentence can be truncated during boundary scoring. Scores can be high for passages that share vocabulary with an unsupported question.
