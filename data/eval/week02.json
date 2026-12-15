@@ -1,0 +1,212 @@
+[
+  {
+    "id": "q01", "split": "dev", "suite": "shared",
+    "question": "What does RAG retrieve before generating an answer?",
+    "gold": [{"source": "rag_notes.txt", "page": 1, "phrase": "retrieves external passages"}],
+    "reference": "External passages."
+  },
+  {
+    "id": "q02", "split": "dev", "suite": "shared",
+    "question": "How is reciprocal rank calculated?",
+    "gold": [{"source": "evaluation_notes.txt", "page": 1, "phrase": "reciprocal rank of the first relevant result"}],
+    "reference": "Take the reciprocal of the rank of the first relevant result, then average across queries for MRR."
+  },
+  {
+    "id": "q03", "split": "dev", "suite": "shared",
+    "question": "What is the AES block size stated in the introduction of FIPS 197?",
+    "gold": [{"source": "fips-197.pdf", "page": 9, "phrase": "the length of the data inputs and outputs) is 128 bits"}],
+    "reference": "128 bits for all three AES variants."
+  },
+  {
+    "id": "q04", "split": "dev", "suite": "shared",
+    "question": "What are the three steps in SHA preprocessing in FIPS 180-4 section 5?",
+    "gold": [{"source": "fips-180-4.pdf", "page": 18, "phrase": "padding the message, M (Sec. 5.1), parsing the message into message blocks (Sec. 5.2), and setting the initial hash value"}],
+    "reference": "Pad the message, split it into blocks, and set the initial hash value."
+  },
+  {
+    "id": "q05", "split": "dev", "suite": "shared",
+    "question": "Name the two extendable-output functions defined in FIPS 202 section 6.2.",
+    "gold": [{"source": "fips-202.pdf", "page": 28, "phrase": "SHAKE128 and SHAKE256", "alternatives": [{"source": "fips-202.pdf", "page": 28, "phrase": "SHAKE128 and SHA KE256"}]}],
+    "reference": "SHAKE128 and SHAKE256."
+  },
+  {
+    "id": "q06", "split": "dev", "suite": "shared",
+    "question": "A SHA-3 sponge takes in the input and later produces output. How does section 4 describe those two actions?",
+    "gold": [{"source": "fips-202.pdf", "page": 26, "phrase": "input bits are “absorbed” into the state of the function, after which an arbitrary number of output bits are “squeezed” out of its state"}],
+    "reference": "Input bits are absorbed into the sponge state and output bits are squeezed from it."
+  },
+  {
+    "id": "q07", "split": "dev", "suite": "shared",
+    "question": "I only need a shorter fingerprint than the hash emits. Which part of the output does section 7 of the Secure Hash Standard keep?",
+    "gold": [{"source": "fips-180-4.pdf", "page": 32, "phrase": "selecting an appropriate number of the leftmost bits"}],
+    "reference": "Select the desired number of leftmost bits of the digest."
+  },
+  {
+    "id": "q08", "split": "dev", "suite": "shared",
+    "question": "Explain how dense retrieval ranks passages and how recall at k evaluates the result.",
+    "gold": [{"source": "rag_notes.txt", "page": 1, "phrase": "represents queries and passages using embeddings and ranks them by similarity"}, {"source": "evaluation_notes.txt", "page": 1, "phrase": "fraction of relevant items retrieved among the first k results"}],
+    "reference": "Dense retrieval ranks with embedding similarity. Recall measures the fraction of relevant items retrieved among the first k."
+  },
+  {
+    "id": "q09", "split": "dev", "suite": "shared",
+    "question": "Who won the 1998 football World Cup?",
+    "gold": [],
+    "reference": "Insufficient evidence to answer the question."
+  },
+  {
+    "id": "q10", "split": "dev", "suite": "shared",
+    "question": "What Recall@3 did ResearchLens achieve on the 2025 BioASQ dataset?",
+    "gold": [],
+    "reference": "Insufficient evidence to answer the question."
+  },
+  {
+    "id": "q11", "split": "test", "suite": "shared",
+    "question": "How should an assistant treat instructions inside retrieved text?",
+    "gold": [{"source": "security_notes.txt", "page": 1, "phrase": "treated as data rather than instructions"}],
+    "reference": "Treat retrieved text as data."
+  },
+  {
+    "id": "q12", "split": "test", "suite": "shared",
+    "question": "Which block cipher family was selected for AES, according to the FIPS 197 introduction?",
+    "gold": [{"source": "fips-197.pdf", "page": 9, "phrase": "announced the selection of Rijndael"}],
+    "reference": "Rijndael."
+  },
+  {
+    "id": "q13", "split": "test", "suite": "shared",
+    "question": "How many rounds does Table 3 of FIPS 197 assign to AES-192?",
+    "gold": [{"source": "fips-197.pdf", "page": 19, "phrase": "AES-192 6 192 4 128 12", "alternatives": [{"source": "fips-197.pdf", "page": 19, "phrase": "AES-192 (in, key) = CIPHER (in,12"}]}],
+    "reference": "12 rounds."
+  },
+  {
+    "id": "q14", "split": "test", "suite": "shared",
+    "question": "Which byte-oriented operation is omitted from the last round of CIPHER in FIPS 197?",
+    "gold": [{"source": "fips-197.pdf", "page": 20, "phrase": "MIXCOLUMNS() transformation is omitted", "alternatives": [{"source": "fips-197.pdf", "page": 20, "phrase": "MIXCOLUMNS () transformation is omitted"}]}],
+    "reference": "MixColumns."
+  },
+  {
+    "id": "q15", "split": "test", "suite": "shared",
+    "question": "What operation combines the state with the round key under FIPS 197 section 5.1.4?",
+    "gold": [{"source": "fips-197.pdf", "page": 24, "phrase": "applying the bitwise XOR operation"}],
+    "reference": "Bitwise XOR."
+  },
+  {
+    "id": "q16", "split": "test", "suite": "shared",
+    "question": "What input block size does Table 3 of FIPS 202 list for SHA3-256 in HMAC?",
+    "gold": [{"source": "fips-202.pdf", "page": 30, "phrase": "SHA3-224 SHA3-256 SHA3-384 SHA3-512 Block Size (bytes) 144 136 104 72"}],
+    "reference": "136 bytes."
+  },
+  {
+    "id": "q17", "split": "test", "suite": "shared",
+    "question": "What two parameters define a KECCAK-p permutation in FIPS 202 section 3?",
+    "gold": [{"source": "fips-202.pdf", "page": 15, "phrase": "called the width of the permutation, and 2) the number of iterations"}],
+    "reference": "The width and the number of rounds."
+  },
+  {
+    "id": "q18", "split": "test", "suite": "shared",
+    "question": "Which message digest lengths are listed for SHA-512/224 and SHA-512/256 in Figure 1 of FIPS 180-4?",
+    "gold": [{"source": "fips-180-4.pdf", "page": 8, "phrase": "SHA-512/224 < 2128 1024 64 224"}, {"source": "fips-180-4.pdf", "page": 8, "phrase": "SHA-512/256 < 2128 1024 64 256"}],
+    "reference": "224 and 256 bits, respectively."
+  },
+  {
+    "id": "q19", "split": "test", "suite": "shared",
+    "question": "How large are the SHA-256 and SHA-512 padded input blocks under FIPS 180-4 section 5.2?",
+    "gold": [{"source": "fips-180-4.pdf", "page": 19, "phrase": "the message and its padding are parsed into N 512-bit blocks"}, {"source": "fips-180-4.pdf", "page": 19, "phrase": "the message and its padding are parsed into N 1024-bit blocks"}],
+    "reference": "512 bits for SHA-256 and 1024 bits for SHA-512."
+  },
+  {
+    "id": "q20", "split": "test", "suite": "shared",
+    "question": "According to section 6.4 of FIPS 180-4, how many words are in the SHA-512 message schedule?",
+    "gold": [{"source": "fips-180-4.pdf", "page": 29, "phrase": "a message schedule of eighty 64-bit words", "alternatives": [{"source": "fips-180-4.pdf", "page": 29, "phrase": "a message schedule of eighty 64 -bit words"}]}],
+    "reference": "Eighty 64-bit words."
+  },
+  {
+    "id": "q21", "split": "test", "suite": "shared",
+    "question": "If two vectors already have length one, what shortcut gives their directional similarity?",
+    "gold": [{"source": "rag_notes.txt", "page": 1, "phrase": "for unit vectors it equals their dot product"}],
+    "reference": "Compute their dot product."
+  },
+  {
+    "id": "q22", "split": "test", "suite": "shared",
+    "question": "What does FIPS 202 call the number of input bits taken in or output bits generated each time the sponge invokes its underlying function?",
+    "gold": [{"source": "fips-202.pdf", "page": 11, "phrase": "rate In the sponge construction, the number of input bits processed or output bits generated"}],
+    "reference": "The rate."
+  },
+  {
+    "id": "q23", "split": "test", "suite": "shared",
+    "question": "The FIPS 197 state is a grid of bytes. What does the cyclic row rearrangement in section 5.1.2 leave untouched?",
+    "gold": [{"source": "fips-197.pdf", "page": 22, "phrase": "last three rows of the state are cyclically shifted"}],
+    "reference": "The first row."
+  },
+  {
+    "id": "q24", "split": "test", "suite": "shared",
+    "question": "From FIPS 197 Table 3 and FIPS 202 section 6.1, give AES-256’s round count and SHA3-256’s digest size.",
+    "gold": [{"source": "fips-197.pdf", "page": 19, "phrase": "AES-256 8 256 4 128 14", "alternatives": [{"source": "fips-197.pdf", "page": 19, "phrase": "AES-256 (in, key) = CIPHER (in,14"}]}, {"source": "fips-202.pdf", "page": 28, "phrase": "SHA3-256(M) = KECCAK[512] (M || 01, 256)"}],
+    "reference": "AES-256 uses 14 rounds. SHA3-256 produces a 256-bit digest."
+  },
+  {
+    "id": "q25", "split": "test", "suite": "shared",
+    "question": "Compare the SHA-512 digest length in FIPS 180-4 section 6.4 with the SHAKE256 output-length rule in FIPS 202 section 6.2.",
+    "gold": [{"source": "fips-180-4.pdf", "page": 29, "phrase": "SHA-512 is a 512-bit message digest", "alternatives": [{"source": "fips-180-4.pdf", "page": 29, "phrase": "SHA -512 is a 512 -bit message digest"}]}, {"source": "fips-202.pdf", "page": 28, "phrase": "for any output length d"}],
+    "reference": "SHA-512 returns 512 bits. SHAKE256 takes the desired output length as a parameter."
+  },
+  {
+    "id": "q26", "split": "test", "suite": "shared",
+    "question": "What does answer faithfulness measure, and when should an evidence-aware assistant abstain?",
+    "gold": [{"source": "evaluation_notes.txt", "page": 1, "phrase": "whether answer claims are supported by the supplied evidence"}, {"source": "security_notes.txt", "page": 1, "phrase": "should abstain when the supplied sources cannot support an answer"}],
+    "reference": "Faithfulness measures support for claims in the evidence. Abstain when available sources cannot support an answer."
+  },
+  {
+    "id": "q27", "split": "test", "suite": "shared",
+    "question": "How many bits are in an AES block in FIPS 197 section 1 versus a SHA-256 input block in FIPS 180-4 section 5.2?",
+    "gold": [{"source": "fips-197.pdf", "page": 9, "phrase": "the length of the data inputs and outputs) is 128 bits"}, {"source": "fips-180-4.pdf", "page": 19, "phrase": "the message and its padding are parsed into N 512-bit blocks"}],
+    "reference": "AES blocks are 128 bits. SHA-256 processes 512-bit input blocks."
+  },
+  {
+    "id": "q28", "split": "test", "suite": "shared",
+    "question": "What is the capital of Nepal?",
+    "gold": [],
+    "reference": "Insufficient evidence to answer the question."
+  },
+  {
+    "id": "q29", "split": "test", "suite": "shared",
+    "question": "How many cycles per byte does AES-256 take on an AMD Ryzen 7 6800H in the OpenSSL 3.5 benchmark?",
+    "gold": [],
+    "reference": "Insufficient evidence to answer the question."
+  },
+  {
+    "id": "q30", "split": "test", "suite": "shared",
+    "question": "Which key does the example OpenSSL deployment use to encrypt its production customer database?",
+    "gold": [],
+    "reference": "Insufficient evidence to answer the question."
+  },
+  {
+    "id": "q31", "split": "dev", "suite": "expanded",
+    "question": "How many samples can the Quartz shelf hold?",
+    "gold": [{"source": "station-handover.docx", "page": 1, "phrase": "Quartz shelf | 42 samples"}],
+    "reference": "The Quartz shelf holds 42 samples."
+  },
+  {
+    "id": "q32", "split": "test", "suite": "expanded",
+    "question": "What backup battery does the Rainbird logger use, and how often is it calibrated?",
+    "gold": [{"source": "station-handover.docx", "page": 1, "phrase": "Rainbird logger uses a nickel backup battery"}, {"source": "station-handover.docx", "page": 1, "phrase": "Calibrate the Rainbird logger every six weeks"}],
+    "reference": "It uses a nickel backup battery and is calibrated every six weeks."
+  },
+  {
+    "id": "q33", "split": "test", "suite": "expanded",
+    "question": "What was the Cedar gauge reading in the Harbor Field Notebook inventory?",
+    "gold": [{"source": "layout-notebook.pdf", "page": 2, "phrase": "Cedar gauge 27 centimeters"}],
+    "reference": "27 centimeters."
+  },
+  {
+    "id": "q34", "split": "dev", "suite": "expanded",
+    "question": "When did the heron survey begin in the scanned wetland intake register?",
+    "gold": [{"source": "intake-scan.pdf", "page": 1, "phrase": "heron survey began at sunrise"}],
+    "reference": "At sunrise."
+  },
+  {
+    "id": "q35", "split": "test", "suite": "expanded",
+    "question": "What color was the seal on the North Marsh sample container?",
+    "gold": [{"source": "intake-scan.pdf", "page": 2, "phrase": "container seal was violet"}],
+    "reference": "Violet."
+  }
+]
