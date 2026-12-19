@@ -1,6 +1,5 @@
 """Per-collection manifests. All mutations run under the service lock."""
 
-import json
 import shutil
 import time
 from hashlib import sha256
@@ -8,7 +7,7 @@ from pathlib import Path
 from uuid import uuid4
 
 from .files import Problem, atomic, child, tree_path, validate
-from .manifest import check
+from .manifest import check, decode_metadata
 
 
 def find(rows, key):
@@ -41,7 +40,7 @@ class Library:
                 continue
             try:
                 file = child(self.root, folder.name, "collection.json")
-                c = check(json.loads(file.read_text(encoding="utf8")), folder.name)
+                c = check(decode_metadata(file.read_text(encoding="utf8")), folder.name)
                 self.collections[c["id"]] = c
             except (Problem, ValueError, OSError, RecursionError):
                 self.unavailable.append(folder.name)

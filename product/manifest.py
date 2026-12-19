@@ -1,10 +1,11 @@
 """Validate saved collection structure before looking up any files."""
 
+import json
 from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from .files import LIMIT
+from .files import LIMIT, Problem
 from .search import Query
 
 Identifier = Annotated[str, Field(pattern="^[a-f0-9]{32}$")]
@@ -64,6 +65,20 @@ class Manifest(Record):
     cached: bool = False
     seconds: float = 0
     error: str | None = None
+
+
+def decode_metadata(raw):
+    """Refuse ambiguous fields at every nesting level before schema validation."""
+
+    def unique_object(pairs):
+        fields = {}
+        for key, value in pairs:
+            if key in fields:
+                raise Problem("Ambiguous metadata. A field appears more than once.")
+            fields[key] = value
+        return fields
+
+    return json.loads(raw, object_pairs_hook=unique_object)
 
 
 def check(data, folder):
