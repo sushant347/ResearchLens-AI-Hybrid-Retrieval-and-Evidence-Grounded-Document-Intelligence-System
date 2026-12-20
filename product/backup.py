@@ -10,7 +10,7 @@ from zipfile import ZIP_STORED, BadZipFile, ZipFile
 from .evidence import Name, Save, Workspace
 from .files import LIMIT, Problem, atomic, child, validate
 from .library import Library, editable
-from .manifest import check
+from .manifest import check, decode_metadata
 
 META = "manifest.json"
 MAX_META = 8 * 1024 * 1024
@@ -70,10 +70,11 @@ def restore(lib, source, name, model=None):
                 raise Problem("Invalid entry type or size.")
         if META not in z.namelist():
             raise Problem("Missing metadata.")
-        data = json.loads(z.read(META))
+        data = decode_metadata(z.read(META))
         if (
             not isinstance(data, dict)
             or set(data) != {"version", "collection"}
+            or type(data["version"]) is not int
             or data["version"] != 1
         ):
             raise Problem("Unsupported archive.")
