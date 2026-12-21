@@ -35,6 +35,13 @@ def check_times(samples, reported):
         raise ValueError("Inconsistent latency percentiles")
 
 
+def check_burst(samples):
+    if len(samples) != 6 or any(
+        type(ms) not in (float, int) or not np.isfinite(ms) or ms <= 0 for ms in samples
+    ):
+        raise ValueError("Expected six finite positive burst timings")
+
+
 def check_capacity():
     for cached in (False, True):
         d = load(DOCS / f"week09/local-{cached}.json")
@@ -54,12 +61,9 @@ def check_capacity():
             if a[field] != b[field]:
                 raise ValueError(f"{name}: changed {field} after restart")
         for cached, run in ((False, a), (True, b)):
-            if (
-                run["cached"] is not cached
-                or run["status"] != "ready"
-                or len(run["burst_ms"]) != 6
-            ):
+            if run["cached"] is not cached or run["status"] != "ready":
                 raise ValueError(f"{name}: incomplete capacity run")
+            check_burst(run["burst_ms"])
             check_times(run["samples_ms"], run["percentiles_ms"])
     for n in (5, 15, 30):
         for step in ("initial", "restart"):
