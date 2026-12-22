@@ -5,6 +5,7 @@ from dataclasses import replace
 import json
 from pathlib import Path
 import re
+from time import perf_counter
 
 from rag.v2.chunks import token_windows
 from rag.v2.documents import load_corpus
@@ -96,6 +97,8 @@ def main():
                 if not q:
                     break
                 hits, verdict, trace = pipe.run(q, gate=a.gate, **filters)
+                response_started = perf_counter()
+                response_mode = 'excerpts'
                 if a.gate and cosine is not None:
                     from rag.v3.hybrid import Result
                     from rag.generation import ABSTAIN
@@ -106,8 +109,10 @@ def main():
                     if not accepted:
                         print(ABSTAIN)
                         hits = []
+                        response_mode = 'abstain'
                     elif a.answer_mode == 'ollama':
                         text, how = answer(q, hits, verdict, a.model)
+                        response_mode = how
                         print(f'[{how}: {verdict.reason}]\n{text}')
                         hits = [c for c in hits if c.id in verdict.evidence_ids]
                     else:
@@ -116,6 +121,7 @@ def main():
                             print(f'[S{i}] {c.text}')
                 elif a.gate:
                     text, how = answer(q, hits, verdict, a.model if a.answer_mode == 'ollama' else None)
+                    response_mode = how
                     print(f'[{how}: {verdict.reason}]\n{text}')
                     hits = [c for c in hits if c.id in verdict.evidence_ids]
                 else:
@@ -125,6 +131,8 @@ def main():
                 for i, c in enumerate(hits, 1):
                     print(f'  S{i}: {c.source}, page {c.page}, chars {c.start}-{c.end}')
                 if a.trace:
+                    trace['answer_mode'] = response_mode
+                    trace['answer_output_ms'] = (perf_counter() - response_started) * 1000
                     print(json.dumps(trace, indent=2))
                 if a.question is not None:
                     break

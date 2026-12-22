@@ -14,7 +14,9 @@ class Pipeline:
     def run(self, question, gate=True, **filters):
         cfg, timing, start = self.config, {}, perf_counter()
         depth = max(cfg.depth, cfg.top_k)
+        mark = perf_counter()
         prefetched = self.sparse.search(question, depth, **filters) if cfg.mode == 'auto' else None
+        prefetch_ms = (perf_counter() - mark) * 1000 if prefetched is not None else 0.
         features = analyze(question, prefetched[0][0].text if prefetched else None)
         weight, why = {'sparse': (1., 'fixed'), 'dense': (0., 'fixed'),
                        'hybrid': (cfg.sparse_weight, 'fixed')}.get(cfg.mode) or route(question, features=features)
@@ -27,7 +29,8 @@ class Pipeline:
             ranked_ids.append([c.id for c, _ in rows])
             branches.append([dict(id=c.id, source=c.source, page=c.page, start=c.start, end=c.end,
                                   score=s, rank=i) for i, (c, s) in enumerate(rows, 1)])
-            timing['sparse_ms' if branch == 0 else 'dense_ms'] = (perf_counter() - mark) * 1000
+            timing['sparse_ms' if branch == 0 else 'dense_ms'] = (
+                (perf_counter() - mark) * 1000 + (prefetch_ms if branch == 0 else 0.))
         mark = perf_counter()
         fused = weighted_rrf(*ranked_ids, sparse_weight=weight, c=cfg.constant)[:depth]
         timing['fusion_ms'] = (perf_counter() - mark) * 1000

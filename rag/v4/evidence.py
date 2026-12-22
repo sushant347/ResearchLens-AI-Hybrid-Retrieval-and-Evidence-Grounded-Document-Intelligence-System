@@ -132,6 +132,17 @@ def _quantity(question, sentence):
     return 'Yes' if equal else 'No'
 
 
+def _same_proposition(question, sentence):
+    def words(text):
+        return [stem(word) for word in tokenize(text)
+                if word not in STOP and word not in {'no', 'not', 'never'}
+                and not re.fullmatch(NUMBER, word)]
+
+    requested, observed = words(question), words(sentence)
+    return bool(requested) and any(observed[i:i + len(requested)] == requested
+                                   for i in range(len(observed) - len(requested) + 1))
+
+
 def _count_unit(part, sentence):
     target = re.match(r'^how many\s+(.+?)(?:\s+(?:do|does|did|is|are|can|will|were|was)\b|\?)',
                       part, re.I)
@@ -188,7 +199,7 @@ def verify(question, hits, threshold=.8):
                     continue
                 if not _count_unit(part, sentence):
                     continue
-                polarity = _quantity(part, sentence) if yes_no else None
+                polarity = _quantity(part, sentence) if yes_no and _same_proposition(part, sentence) else None
                 if yes_no and polarity is None:
                     continue
                 if not yes_no and NEGATION.search(sentence) and not NEGATION.search(part):

@@ -20,6 +20,7 @@ from test_week04 import chunk
     ('Who repaired the generator?', 'The generator was repaired on Sunday.', False),
     ('How many samples does the tray hold?', 'The tray holds samples and weighs 42 kg.', False),
     ('Does the tray hold 42 samples?', 'The tray holds samples and weighs 42 kg.', False),
+    ('Is the tube red?', 'The blue tube has a red label.', False),
     ('When was the scanner installed?', 'The scanner was installed in March 2024.', True),
     ('How many beds does the clinic have and who manages it?', 'The clinic has 9 beds.', False),
 ])

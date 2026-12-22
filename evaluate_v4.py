@@ -66,7 +66,7 @@ def evaluate(pipe, cases, detailed=True):
                     row[label + '_recall'] = score([by_id[i] for i in ids], gold)['recall']
                 oracle = all(any(found(c, g) for c in by_id.values()) for g in gold)
                 if not oracle:
-                    row['failure_stage'] = 'extraction_or_chunking'
+                    row['failure_stage'] = 'chunking'
                 elif row['union_recall'] < 1:
                     row['failure_stage'] = 'candidate'
                 elif row['fused_recall'] < 1:
@@ -179,6 +179,7 @@ def main():
     if not a.freeze and a.split == 'test' and not a.offline and cfg.cosine_threshold is None:
         p.error('run --split dev --freeze with real models first')
     dense = reranker = None
+    reranker_error = None
     start = perf_counter()
     if a.offline:
         from rag.v2.documents import load_corpus
@@ -194,7 +195,11 @@ def main():
         corpus = load_corpus(a.data, True, 'eng', 200)
         index = prepare(a.data, corpus, Embedder()).index
         chunks, dense = index.chunks, QdrantDense(index)
-        reranker = PairReranker.load(cfg.reranker_revision)
+        try:
+            reranker = PairReranker.load(cfg.reranker_revision)
+        except (ImportError, OSError, RuntimeError, ValueError) as exc:
+            reranker_error = type(exc).__name__
+            print(f'Reranker unavailable ({reranker_error}); reranked variants use retrieval-order fallback.')
         base = replace(cfg, rerank=False)
         runs = {'E0_bm25': replace(base, mode='sparse'), 'E1_dense': replace(base, mode='dense'),
                 'E2_equal_rrf': replace(base, mode='hybrid', sparse_weight=.5),
@@ -227,12 +232,15 @@ def main():
                   corpus_manifest=manifest, corpus_sha256=hashlib.sha256(json.dumps(manifest).encode()).hexdigest(),
                   reranker_revision=reranker and reranker.revision,
                   reranker_load_seconds=reranker and reranker.load_seconds,
-                  cold_initialization_seconds=cold_seconds, generation='extractive', dataset_audit=audit,
+                  reranker_error=reranker_error,
+                  cold_initialization_seconds=cold_seconds, generation='extractive',
+                  generated_claim_validation_failures=None, dataset_audit=audit,
                   dependencies={name: version(name) for name in ('numpy', 'sentence-transformers', 'qdrant-client')},
                   git=subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True,
                                               cwd=Path(__file__).resolve().parent).strip())
     for name, config in runs.items():
         pipe = Pipeline(config, sparse, dense, reranker)
+        pipe.run(cases[0]['question'], **cases[0].get('filters', {}))
         rows = evaluate(pipe, cases)
         timed = [evaluate(pipe, cases, detailed=False) for _ in range(a.repeats - 1)]
         for i, row in enumerate(rows):
