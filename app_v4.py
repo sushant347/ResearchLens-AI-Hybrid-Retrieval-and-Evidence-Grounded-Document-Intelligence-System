@@ -31,7 +31,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--data', type=Path, required=True)
     p.add_argument('--question', help='omit for an interactive session')
-    p.add_argument('--config', type=Path, default=Path('configs/week04.json'))
+    p.add_argument('--config', type=Path)
+    p.add_argument('--profile', choices=('stable', 'experimental'))
     p.add_argument('--mode', choices=('sparse', 'dense', 'hybrid', 'auto'))
     p.add_argument('--candidate-depth', type=int)
     p.add_argument('--top-k', type=int)
@@ -48,39 +49,72 @@ def main():
     if a.answer_mode == 'ollama' and not (a.model and a.gate):
         p.error('ollama needs --model and the gate enabled')
     try:
-        cfg = Config(**json.loads(a.config.read_text(encoding='utf-8')))
+        profile = a.profile or ('experimental' if a.offline or a.rerank or a.mode in ('dense', 'hybrid', 'auto')
+                                else 'stable')
+        path = a.config or Path('configs/week04.json' if profile == 'stable'
+                                else 'configs/week04_experimental.json')
+        cfg = Config.load(path)
         changes = dict(mode='sparse' if a.offline else a.mode, depth=a.candidate_depth,
                        top_k=a.top_k, rerank=a.rerank or None)
         cfg = replace(cfg, **{k: v for k, v in changes.items() if v is not None})
         if a.offline and cfg.rerank:
             p.error('--offline cannot rerank')
+        if a.offline and cfg.gate_profile == 'cosine' and a.gate:
+            p.error('the stable cosine gate requires embeddings; use --profile experimental or --no-gate')
+        if a.page is not None and a.page < 1:
+            p.error('page must be positive')
         with ExitStack() as stack:
-            dense = None
+            dense = cosine = None
             if a.offline:
                 chunks = offline_chunks(a.data)
             else:
                 from rag.embeddings import Embedder
                 from rag.v3.dense import QdrantDense
                 from rag.v3.pipeline import prepare
+                from rag.v3.gate import EvidenceGate
                 index = prepare(a.data, load_corpus(a.data, True, 'eng', 200), Embedder()).index
                 chunks = index.chunks
+                if cfg.gate_profile == 'cosine':
+                    cosine = EvidenceGate(index)
                 if cfg.mode != 'sparse':
                     dense = stack.enter_context(QdrantDense(index))
             reranker = None
             if cfg.rerank:
                 try:
                     reranker = PairReranker.load(cfg.reranker_revision)
-                except (ImportError, OSError) as exc:
+                except (ImportError, OSError, RuntimeError, ValueError) as exc:
                     print(f'Reranker unavailable, using retrieval order: {exc}')
             pipe = Pipeline(cfg, BM25(chunks), dense, reranker)
             filters = {k: v for k, v in dict(source=a.source, kind=a.kind, page=a.page).items()
                        if v is not None}
+            print(f'Profile: {cfg.gate_profile}; retrieval: {cfg.mode}')
             while True:
-                q = a.question or input('Question (blank to exit): ').strip()
+                try:
+                    q = a.question.strip() if a.question is not None else input('Question (blank to exit): ').strip()
+                except (EOFError, KeyboardInterrupt):
+                    break
                 if not q:
                     break
                 hits, verdict, trace = pipe.run(q, gate=a.gate, **filters)
-                if a.gate:
+                if a.gate and cosine is not None:
+                    from rag.v3.hybrid import Result
+                    from rag.generation import ABSTAIN
+
+                    score = cosine.score(q, [Result(c, 0.) for c in hits])
+                    accepted = score is not None and score >= cfg.cosine_threshold
+                    trace['cosine_gate'] = {'score': score, 'accepted': accepted}
+                    if not accepted:
+                        print(ABSTAIN)
+                        hits = []
+                    elif a.answer_mode == 'ollama':
+                        text, how = answer(q, hits, verdict, a.model)
+                        print(f'[{how}: {verdict.reason}]\n{text}')
+                        hits = [c for c in hits if c.id in verdict.evidence_ids]
+                    else:
+                        print('Retrieved excerpts passing the Week 3 cosine gate (unverified claims)')
+                        for i, c in enumerate(hits, 1):
+                            print(f'[S{i}] {c.text}')
+                elif a.gate:
                     text, how = answer(q, hits, verdict, a.model if a.answer_mode == 'ollama' else None)
                     print(f'[{how}: {verdict.reason}]\n{text}')
                     hits = [c for c in hits if c.id in verdict.evidence_ids]
@@ -92,7 +126,7 @@ def main():
                     print(f'  S{i}: {c.source}, page {c.page}, chars {c.start}-{c.end}')
                 if a.trace:
                     print(json.dumps(trace, indent=2))
-                if a.question:
+                if a.question is not None:
                     break
     except (ValueError, OSError, RuntimeError, ImportError) as exc:
         p.exit(1, f'Could not run: {exc}\n')
