@@ -2,9 +2,11 @@
 
 An AI-powered document intelligence system featuring hybrid retrieval, BM25, semantic embeddings, Qdrant, OCR, persistent indexing, evidence-grounded citations, and systematic retrieval evaluation.
 
-[Week 1 branch](https://github.com/sushant347/ResearchLens-AI-Hybrid-Retrieval-and-Evidence-Grounded-Document-Intelligence-System/tree/week-01-baseline) · [Week 2 branch](https://github.com/sushant347/ResearchLens-AI-Hybrid-Retrieval-and-Evidence-Grounded-Document-Intelligence-System/tree/week-02-document-intelligence) · [Week 3 branch](https://github.com/sushant347/ResearchLens-AI-Hybrid-Retrieval-and-Evidence-Grounded-Document-Intelligence-System/tree/week-03-hybrid-retrieval)
+[Week 1 branch](https://github.com/sushant347/ResearchLens-AI-Hybrid-Retrieval-and-Evidence-Grounded-Document-Intelligence-System/tree/week-01-baseline) · [Week 2 branch](https://github.com/sushant347/ResearchLens-AI-Hybrid-Retrieval-and-Evidence-Grounded-Document-Intelligence-System/tree/week-02-document-intelligence) · [Week 3 branch](https://github.com/sushant347/ResearchLens-AI-Hybrid-Retrieval-and-Evidence-Grounded-Document-Intelligence-System/tree/week-03-hybrid-retrieval) · [Week 4 branch](https://github.com/sushant347/ResearchLens-AI-Hybrid-Retrieval-and-Evidence-Grounded-Document-Intelligence-System/tree/week-04-retrieval-optimization)
 
 [Completed work across all three weeks](docs/COMPLETED_WORK.md)
+
+[Week 4 completion audit](docs/WEEK04_COMPLETION.md)
 
 The weekly branches contain labeled retrospective milestone commits.
 
