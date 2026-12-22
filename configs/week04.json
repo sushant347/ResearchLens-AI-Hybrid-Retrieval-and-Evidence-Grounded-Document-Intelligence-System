@@ -1,0 +1,11 @@
+{
+  "mode": "hybrid",
+  "depth": 10,
+  "constant": 10,
+  "sparse_weight": 0.5,
+  "top_k": 3,
+  "rerank": false,
+  "threshold": 0.8,
+  "reranker_revision": null,
+  "cosine_threshold": 0.575
+}

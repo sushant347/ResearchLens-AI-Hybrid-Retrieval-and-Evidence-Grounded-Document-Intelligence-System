@@ -139,3 +139,18 @@ $env:HF_HOME = Join-Path (Get-Location) '.cache/huggingface'
 The default profile reproduces the Week 2 token configuration. Use `--profile columns` for the verified two-column PDF profile, `--profile tables` for the DOCX row representation, or `--profile repaired` for both. These repairs target the benchmark fixtures. Untuned searches display unverified excerpts. Pass the matching `--calibration artifacts/week03/calibration.json` from the evaluator to apply the cosine gate to unfiltered queries. Use the same search mode, profile, top-k, and RRF settings as the saved calibration.
 
 On the frozen set of 23 held-out questions, **BM25 led with 0.800 Recall@3**. Hybrid RRF reached **0.650** and the two dense implementations reached **0.625**. The cosine gate still accepted an unsupported hardware benchmark question. [Week 3 benchmark, setup commands and failure analysis](data/eval/RESULTS_WEEK03.md)
+
+## Week 4: reranking and evidence verification (experimental)
+
+Flow: BM25 / Qdrant candidates, weighted RRF, optional cross-encoder, rule-based evidence gate, cited excerpts or abstention.
+
+```powershell
+& $python -X utf8 app_v4.py --offline --data data/week04 --question "What does a child ticket cost?"
+& $python -X utf8 app_v4.py --data artifacts/week02/corpus --rerank --question "What is the price of the Quartz shelf?"
+& $python -X utf8 evaluate_v4.py --offline --split dev --freeze --output artifacts/week04/dev.json
+& $python -X utf8 evaluate_v4.py --offline --split test --output artifacts/week04/test.json
+```
+
+Settings are in `configs/week04.json`. Limitation: the gate rejects many valid answers; see [results](data/eval/RESULTS_WEEK04.md). Use `--no-gate` to inspect unverified excerpts.
+
+All real-model steps: `.\run_week04.ps1`

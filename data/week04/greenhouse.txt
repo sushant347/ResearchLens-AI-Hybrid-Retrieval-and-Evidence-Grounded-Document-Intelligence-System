@@ -1,0 +1,4 @@
+Greenhouse GH-7 grows 48 tomato plants. Its drip system runs twice daily for 12 minutes.
+Bikash Rai calibrates the GH-7 humidity sensor every Friday.
+The night temperature in GH-7 is kept at 18 degrees Celsius.
+The seed cabinet weighs 40 kg.

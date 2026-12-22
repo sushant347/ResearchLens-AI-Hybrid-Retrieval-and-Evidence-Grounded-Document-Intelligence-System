@@ -1,0 +1,211 @@
+[
+ {
+  "id": "w4h-01",
+  "split": "test",
+  "family": "library",
+  "category": "paraphrase",
+  "question": "How many people can sit in the Juniper reading room?",
+  "answerable": true,
+  "required_evidence": [
+   {
+    "source": "library.txt",
+    "page": 1,
+    "phrase": "36 visitors"
+   }
+  ]
+ },
+ {
+  "id": "w4h-02",
+  "split": "test",
+  "family": "library",
+  "category": "paraphrase",
+  "question": "How long is the loan period for books?",
+  "answerable": true,
+  "required_evidence": [
+   {
+    "source": "library.txt",
+    "page": 1,
+    "phrase": "14 days"
+   }
+  ]
+ },
+ {
+  "id": "w4h-03",
+  "split": "test",
+  "family": "library",
+  "category": "paraphrase",
+  "question": "How much must I pay to replace a lost card?",
+  "answerable": true,
+  "required_evidence": [
+   {
+    "source": "library.txt",
+    "page": 1,
+    "phrase": "Rs 150"
+   }
+  ]
+ },
+ {
+  "id": "w4h-04",
+  "split": "test",
+  "family": "greenhouse",
+  "category": "paraphrase",
+  "question": "How often is watering done by the drip system?",
+  "answerable": true,
+  "required_evidence": [
+   {
+    "source": "greenhouse.txt",
+    "page": 1,
+    "phrase": "twice daily"
+   }
+  ]
+ },
+ {
+  "id": "w4h-05",
+  "split": "test",
+  "family": "greenhouse",
+  "category": "paraphrase",
+  "question": "Which person checks the humidity sensor?",
+  "answerable": true,
+  "required_evidence": [
+   {
+    "source": "greenhouse.txt",
+    "page": 1,
+    "phrase": "Bikash Rai"
+   }
+  ]
+ },
+ {
+  "id": "w4h-06",
+  "split": "test",
+  "family": "clinic",
+  "category": "paraphrase",
+  "question": "Who is in charge at night?",
+  "answerable": true,
+  "required_evidence": [
+   {
+    "source": "clinic.txt",
+    "page": 1,
+    "phrase": "Anita Karki"
+   }
+  ]
+ },
+ {
+  "id": "w4h-07",
+  "split": "test",
+  "family": "workshop",
+  "category": "paraphrase",
+  "question": "Who looks after the trainees?",
+  "answerable": true,
+  "required_evidence": [
+   {
+    "source": "workshop.txt",
+    "page": 1,
+    "phrase": "Ramesh Thapa"
+   }
+  ]
+ },
+ {
+  "id": "w4h-08",
+  "split": "test",
+  "family": "ferry",
+  "category": "paraphrase",
+  "question": "When does the boat leave?",
+  "answerable": true,
+  "required_evidence": [
+   {
+    "source": "ferry.txt",
+    "page": 1,
+    "phrase": "06:45"
+   }
+  ]
+ },
+ {
+  "id": "w4h-09",
+  "split": "test",
+  "family": "ferry",
+  "category": "paraphrase",
+  "question": "Who is the skipper of the Kestrel and how much is a child fare?",
+  "answerable": true,
+  "required_evidence": [
+   {
+    "source": "ferry.txt",
+    "page": 1,
+    "phrase": "Sunita Gurung"
+   },
+   {
+    "source": "ferry.txt",
+    "page": 1,
+    "phrase": "Rs 40"
+   }
+  ]
+ },
+ {
+  "id": "w4h-10",
+  "split": "test",
+  "family": "observatory",
+  "category": "paraphrase",
+  "question": "How big is the mirror of the telescope?",
+  "answerable": true,
+  "required_evidence": [
+   {
+    "source": "observatory.txt",
+    "page": 1,
+    "phrase": "60 cm"
+   }
+  ]
+ },
+ {
+  "id": "w4h-11",
+  "split": "test",
+  "family": "library",
+  "category": "unsupported",
+  "question": "Which floor is the Juniper reading room on?",
+  "answerable": false,
+  "required_evidence": []
+ },
+ {
+  "id": "w4h-12",
+  "split": "test",
+  "family": "greenhouse",
+  "category": "unsupported",
+  "question": "How much water does the drip system use?",
+  "answerable": false,
+  "required_evidence": []
+ },
+ {
+  "id": "w4h-13",
+  "split": "test",
+  "family": "clinic",
+  "category": "unsupported",
+  "question": "Which day is the clinic closed?",
+  "answerable": false,
+  "required_evidence": []
+ },
+ {
+  "id": "w4h-14",
+  "split": "test",
+  "family": "workshop",
+  "category": "unsupported",
+  "question": "How much does safety training cost?",
+  "answerable": false,
+  "required_evidence": []
+ },
+ {
+  "id": "w4h-15",
+  "split": "test",
+  "family": "ferry",
+  "category": "unsupported",
+  "question": "What is the top speed of the Kestrel?",
+  "answerable": false,
+  "required_evidence": []
+ },
+ {
+  "id": "w4h-16",
+  "split": "test",
+  "family": "observatory",
+  "category": "unsupported",
+  "question": "Who built the telescope?",
+  "answerable": false,
+  "required_evidence": []
+ }
+]

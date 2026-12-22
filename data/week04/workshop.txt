@@ -1,0 +1,4 @@
+The Falcon workshop owns 5 lathes. Its largest lathe weighs 900 kg.
+Ramesh Thapa supervises apprentices in the Falcon workshop.
+Safety training lasts three hours. A locker rental costs Rs 300 per month.
+The dust filter is replaced monthly.
