@@ -1,0 +1,3 @@
+The Willow cabinet holds 30 records. The Willow cabinet holds 45 records.
+The Birch cabinet holds 12 records.
+The Birch cabinet does not store chemicals.
