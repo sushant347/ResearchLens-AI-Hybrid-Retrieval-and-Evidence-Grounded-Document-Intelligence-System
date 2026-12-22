@@ -39,7 +39,7 @@ RELATIONS = {'capacity', 'cost', 'weight', 'manage', 'lead', 'calibrate', 'insta
              'operate', 'open', 'close', 'grow', 'store', 'test'}
 MONTH = r'(January|February|March|April|May|June|July|August|September|October|November|December)'
 DATE = rf'\b(?:19|20)\d\d\b|\b{MONTH}\b|\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b'
-NUMBER = r'(?<![\w-])\d+(?:\.\d+)?(?![\w-])'
+NUMBER = r'(?<![\w-])[-+]?\d+(?:\.\d+)?(?![\w-])'
 NEGATION = re.compile(r"\b(?:not|never|no|cannot|without)\b|n't\b", re.I)
 PERSON = re.compile(r'\b(?:Dr\.\s+)?[A-Z][a-z]+\s+[A-Z][a-z]+\b')
 YES_NO = re.compile(r'^(is|are|does|do|did|can|has|was|will)\b', re.I)

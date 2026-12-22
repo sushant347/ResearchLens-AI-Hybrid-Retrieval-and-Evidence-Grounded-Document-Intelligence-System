@@ -6,12 +6,17 @@ import requests
 from rag.generation import ABSTAIN, ollama_answer, valid_citation_ids
 from rag.v2.store import RichHit
 from rag.v3.sparse import tokenize
-from .evidence import NEGATION, STOP, sentences, stem
+from .evidence import NEGATION, NUMBER, STOP, sentences, stem
 
 
 def canonical_words(text):
-    return [stem(word) for word in tokenize(text.replace('’', "'").replace("'s", ''))
-            if word not in STOP]
+    words = []
+    for fragment in re.split(f'({NUMBER})', text.replace('’', "'").replace("'s", '')):
+        if re.fullmatch(NUMBER, fragment):
+            words.append(fragment.lstrip('+'))
+        else:
+            words.extend(stem(word) for word in tokenize(fragment) if word not in STOP)
+    return words
 
 
 def supports_claim(claim, evidence):

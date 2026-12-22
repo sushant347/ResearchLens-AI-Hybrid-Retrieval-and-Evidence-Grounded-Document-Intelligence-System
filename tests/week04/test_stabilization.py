@@ -60,6 +60,13 @@ def test_claim_rejects_number_from_unrelated_citation():
                        ['The tray holds 9 samples.', 'The tray holds 12 samples.'])
 
 
+def test_signed_temperatures_are_distinct_facts():
+    passage = 'The freezer is held at -18 degrees Celsius.'
+    assert checked('The freezer is held at -18 degrees Celsius [S1].', [passage])
+    assert not checked('The freezer is held at 18 degrees Celsius [S1].', [passage])
+    assert verify('Is the freezer held at 18 degrees Celsius?', [('a', passage)]).yes_no == 'No'
+
+
 @pytest.mark.parametrize('changes', [
     {'threshold': -1}, {'threshold': float('nan')}, {'threshold': 1.01},
     {'constant': float('inf')}, {'constant': 0}, {'depth': True}, {'top_k': 0},
