@@ -1,22 +1,57 @@
-"""Rule-based evidence sufficiency. Relevance scores are never treated as support."""
+"""Conservative sentence-level support with explicit answer-type and content checks."""
 from dataclasses import dataclass
 import math
 import re
 
 from rag.v3.sparse import tokenize
 
+
 STOP = set('a an the is are was were be been do does did of in on at to for from by with and or '
            'what which who whom when where how many much long often it its this that there any '
-           'has have had can could will would per as s used use get gets'.split())
+           'can could will would per as s used use get gets actual exactly about please'.split())
+ALIASES = {
+    'capacity': ('hold', 'holds', 'holding', 'accommodate', 'accommodates', 'seat', 'seats', 'sit', 'fit', 'fits', 'capacity'),
+    'person': ('visitor', 'visitors', 'people', 'persons', 'customer', 'customers', 'passenger', 'passengers'),
+    'cost': ('cost', 'costs', 'price', 'priced', 'fee', 'fees', 'charge', 'charges'),
+    'weight': ('weight', 'weigh', 'weighs', 'heavy', 'weighed'),
+    'manage': ('manage', 'manages', 'managed', 'management', 'supervise', 'supervises'),
+    'lead': ('lead', 'leads', 'led', 'heads'),
+    'calibrate': ('calibrate', 'calibrates', 'calibrated', 'calibration'),
+    'install': ('install', 'installs', 'installed', 'installation'),
+    'repair': ('repair', 'repairs', 'repaired', 'repairing', 'fix', 'fixed'),
+    'operate': ('run', 'runs', 'running', 'operate', 'operates', 'operating'),
+    'open': ('open', 'opens', 'opening', 'opened'),
+    'close': ('close', 'closes', 'closing', 'closed'),
+    'grow': ('grow', 'grows', 'growing', 'grown', 'cultivate', 'cultivates'),
+    'store': ('store', 'stores', 'stored', 'contain', 'contains', 'containment'),
+    'have': ('have', 'has', 'had'),
+    'test': ('test', 'tests', 'tested', 'testing'),
+    'minute': ('minute', 'minutes', 'min', 'mins'),
+    'hour': ('hour', 'hours', 'hr', 'hrs'),
+    'kilogram': ('kilogram', 'kilograms', 'kg', 'kgs'),
+    'gram': ('gram', 'grams', 'g'),
+    'rupee': ('rupee', 'rupees', 'npr', 'rs'),
+    'dollar': ('dollar', 'dollars', 'usd'),
+    'weekday': ('weekday', 'weekdays'),
+}
+CANONICAL = {alias: key for key, aliases in ALIASES.items() for alias in aliases}
+RELATIONS = {'capacity', 'cost', 'weight', 'manage', 'lead', 'calibrate', 'install', 'repair',
+             'operate', 'open', 'close', 'grow', 'store', 'test'}
 MONTH = r'(January|February|March|April|May|June|July|August|September|October|November|December)'
-NEEDS = (  # (question pattern, pattern the evidence sentence must contain)
-    (r'\b(price|cost|fee|salary)\b', r'(\$|€|£|\bRs\.?|\bNPR\b|\bUSD\b|rupees|dollars)'),
-    (r'\btemperature\b', r'-?\d+(\.\d+)?\s*(°|degrees|celsius|fahrenheit)'),
-    (r'\b(weight|heavy)\b', r'\d+(\.\d+)?\s*(kg|kilograms?|grams?|tonnes?|pounds?)\b'),
-    (r'^when\b|\b(date|year)\b', rf'\b(19|20)\d\d\b|{MONTH}|\b(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day'),
-    (r'\bwhat time\b|\btimestamp\b', r'\b\d{1,2}:\d\d\b'),
-    (r'\bhow (many|much|long|often)\b|\bcapacity\b',
-     r'\d|\b(one|two|three|four|five|six|seven|eight|nine|ten|daily|weekly|monthly|yearly)\b'),
+DATE = rf'\b(?:19|20)\d\d\b|\b{MONTH}\b|\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b'
+NUMBER = r'(?<![\w-])\d+(?:\.\d+)?(?![\w-])'
+NEGATION = re.compile(r"\b(?:not|never|no|cannot|without)\b|n't\b", re.I)
+PERSON = re.compile(r'\b(?:Dr\.\s+)?[A-Z][a-z]+\s+[A-Z][a-z]+\b')
+YES_NO = re.compile(r'^(is|are|does|do|did|can|has|was|will)\b', re.I)
+MARKERS = (
+    (r'\b(price|cost|fee|salary|charge)\b', r'(\$|€|£|\bRs\.?|\bNPR\b|\bUSD\b|rupees|dollars)'),
+    (r'\btemperature\b', r'-?\d+(?:\.\d+)?\s*(?:°|degrees|celsius|fahrenheit)'),
+    (r'\b(weight|weigh|heavy)\b', r'\d+(?:\.\d+)?\s*(?:kg|kilograms?|grams?|tonnes?|pounds?)\b'),
+    (r'\b(what time|timestamp)\b', r'\b\d{1,2}:\d\d\b'),
+    (r'^when\b|\b(date|year)\b', DATE),
+    (r'\bhow long\b', r'\b\d+(?:\.\d+)?\s*(?:seconds?|minutes?|hours?|days?|weeks?|months?|years?)\b'),
+    (r'\bhow often\b', r'\b(?:every|twice|once|daily|weekly|monthly|yearly)\b'),
+    (r'\bhow (many|much)\b|\bcapacity\b', NUMBER),
 )
 
 
@@ -27,73 +62,129 @@ class Verdict:
     score: float
     evidence_ids: tuple = ()
     spans: tuple = ()
+    span_ids: tuple = ()
+    yes_no: str | None = None
 
 
 def stem(word):
-    for suffix in ('ing', 'ed', 'es', 's', 'e'):
-        if word.endswith(suffix) and len(word) - len(suffix) >= 3:
-            return word[:-len(suffix)]
+    if word in CANONICAL:
+        return CANONICAL[word]
+    if word.endswith('ies') and len(word) > 4:
+        return word[:-3] + 'y'
+    if word.endswith('s') and not word.endswith('ss') and len(word) > 3:
+        return word[:-1]
     return word
 
 
 def terms(text):
-    return {stem(t) for t in tokenize(text.replace('’', "'").replace("'s", '')) if t not in STOP}
+    text = text.replace('’', "'").replace("'s", '')
+    return {stem(token) for token in tokenize(text) if token not in STOP}
+
+
+def sentences(text):
+    return [sentence.strip() for sentence in re.split(
+        r'(?<!Dr\.)(?<!Mr\.)(?<!Ms\.)(?<=[.!?])\s+|\n+', text) if sentence.strip()]
 
 
 def parts(question):
-    split = re.split(r',?\s+and\s+(?=(?:what|who|when|where|how|which)\b)', question, flags=re.I)
-    return [p.strip() for p in split if p.strip()]
+    return [part.strip() for part in re.split(
+        r',?\s+and\s+(?=(?:what|who|when|where|how|which)\b)', question, flags=re.I)
+            if part.strip()]
 
 
 def anchors(question):
-    """Names, identifiers and numbers that must appear in the supporting chunk."""
     words = re.findall(r'[\w-]+', question)
-    return {stem(w.casefold()) for i, w in enumerate(words)
-            if (i and w[0].isupper()) or any(c.isdigit() for c in w)} - STOP
+    return {stem(word.casefold()) for i, word in enumerate(words)
+            if (i > 0 and word[0].isupper() and word.casefold() not in STOP)
+            or (any(ch.isdigit() for ch in word) and not word.isdigit())}
 
 
-def best_span(part, names, hits):
-    wanted = terms(part)
-    pattern = next((p for q, p in NEEDS if re.search(q, part, re.I)), None)
-    found, lacked_attribute = [], False
-    yes_no = re.match(r'(is|are|does|do|did|can|has|was)\b', part, re.I)
-    for cid, text in hits:
-        context = terms(text)
-        # A yes/no question may be answered by a different value ("42", not "100").
-        required = {n for n in names if not (yes_no and n.isdigit())}
-        if not required <= context:
-            continue
-        for sentence in re.split(r'(?<=[.!?])\s+|\n+', text):
-            here = terms(sentence)
-            if not wanted or not wanted & here:
-                continue
-            # Names may come from the surrounding chunk; other terms must be in the sentence.
-            score = len(wanted & (here | (names & context))) / len(wanted)
-            if pattern and not re.search(pattern, sentence, re.I):
-                lacked_attribute = True
-                continue
-            found.append((score, cid, sentence.strip()))
-    found.sort(key=lambda row: (-row[0], str(row[1]), row[2]))
-    return found, lacked_attribute, pattern
+def _has_person(sentence):
+    return any(match.group().split()[0] not in {'The', 'A', 'An', 'This', 'Its'}
+               for match in PERSON.finditer(sentence))
 
 
-def verify(question, hits, threshold=.75):
-    """hits: (evidence_id, text) pairs, already ranked."""
+def _context_terms(sentence, preceding):
+    current = terms(sentence)
+    if preceding and re.match(r'^(?:it|its|they|their)\b', sentence, re.I):
+        subject = re.split(r'\b(?:is|are|has|have|holds?|seats?|grows?|opens?|closes?|costs?|runs?)\b',
+                           preceding, maxsplit=1, flags=re.I)[0]
+        current |= terms(subject)
+    return current
+
+
+def _quantity(question, sentence):
+    values = re.findall(NUMBER, question)
+    actual = re.findall(NUMBER, sentence)
+    if not values:
+        return 'No' if bool(NEGATION.search(question)) != bool(NEGATION.search(sentence)) else 'Yes'
+    if len(set(values)) != 1 or len(set(actual)) != 1:
+        return None
+    equal = values[0] == actual[0]
+    if NEGATION.search(question):
+        equal = not equal
+    if NEGATION.search(sentence):
+        equal = not equal
+    return 'Yes' if equal else 'No'
+
+
+def verify(question, hits, threshold=.8):
+    if not math.isfinite(threshold) or not 0 <= threshold <= 1:
+        raise ValueError('Evidence threshold must be between zero and one')
     if not hits:
         return Verdict(False, 'no_candidates', 0.)
-    names, scores, ids, spans = anchors(question), [], [], []
     pieces = parts(question)
+    scores, ids, spans = [], [], []
+    yes_no_answer = None
     for part in pieces:
-        found, lacked, pattern = best_span(part, names & terms(part) or names, hits)
-        score = found[0][0] if found else 0.
-        scores.append(score)
-        if not found or score < threshold:
-            reason = ('missing_part' if len(pieces) > 1 else
-                      'missing_attribute' if lacked else 'below_threshold')
-            return Verdict(False, reason, min(scores))
-        ties = {s for sc, _, s in found if sc == score}
-        if pattern and len({tuple(re.findall(r'\d+(?:\.\d+)?', s)) for s in ties}) > 1:
-            return Verdict(False, 'conflicting_evidence', score)
-        ids.append(found[0][1])
-        spans.append(found[0][2])
-    return Verdict(True, 'supported', min(scores), tuple(dict.fromkeys(ids)), tuple(spans))
+        yes_no = bool(YES_NO.match(part))
+        wanted = terms(part)
+        if yes_no:
+            wanted = {term for term in wanted if not re.fullmatch(NUMBER, term)
+                      and term not in {'not', 'no', 'never'}}
+        names = anchors(part)
+        relations = wanted & RELATIONS
+        pattern = next((p for q, p in MARKERS if re.search(q, part, re.I)), None)
+        asks_person = bool(re.match(r'^who\b', part, re.I))
+        # A typed value can establish the requested attribute without repeating its name.
+        if pattern:
+            wanted -= {'time', 'temperature', 'date', 'year'}
+        candidates = []
+        saw_missing_type = False
+        for cid, text in hits:
+            previous = None
+            for sentence in sentences(text):
+                here = _context_terms(sentence, previous)
+                previous = sentence
+                if not names <= here or not relations <= here or not wanted or not wanted & here:
+                    continue
+                if (pattern and not re.search(pattern, sentence, re.I)
+                        or asks_person and not _has_person(sentence)):
+                    saw_missing_type = True
+                    continue
+                # Every remaining content slot must occur in the relevant span.
+                if not wanted <= here:
+                    continue
+                polarity = _quantity(part, sentence) if yes_no else None
+                if yes_no and polarity is None:
+                    continue
+                if not yes_no and NEGATION.search(sentence) and not NEGATION.search(part):
+                    continue
+                candidates.append((1., cid, sentence, polarity))
+        candidates.sort(key=lambda row: (-row[0], str(row[1]), row[2]))
+        if not candidates:
+            reason = 'missing_part' if len(pieces) > 1 else (
+                'missing_attribute' if saw_missing_type or pattern and not asks_person else 'below_threshold')
+            return Verdict(False, reason, 0.)
+        top = candidates[0]
+        if (pattern or yes_no) and len({tuple(re.findall(NUMBER, row[2])) for row in candidates}) > 1:
+            return Verdict(False, 'conflicting_evidence', top[0])
+        scores.append(top[0])
+        ids.append(top[1])
+        spans.append(top[2])
+        if yes_no:
+            yes_no_answer = top[3]
+    if not scores or min(scores) < threshold:
+        return Verdict(False, 'below_threshold', min(scores, default=0.))
+    return Verdict(True, 'supported', min(scores), tuple(dict.fromkeys(ids)),
+                   tuple(spans), tuple(ids), yes_no_answer)
