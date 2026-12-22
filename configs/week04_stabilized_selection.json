@@ -1,0 +1,12 @@
+{
+  "mode": "hybrid",
+  "depth": 5,
+  "constant": 5,
+  "sparse_weight": 0.5,
+  "top_k": 3,
+  "rerank": false,
+  "threshold": 1.0,
+  "reranker_revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+  "cosine_threshold": 0.575,
+  "gate_profile": "verifier"
+}
