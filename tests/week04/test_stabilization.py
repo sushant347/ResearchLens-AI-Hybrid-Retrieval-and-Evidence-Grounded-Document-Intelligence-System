@@ -1,6 +1,11 @@
 import pytest
 
 from rag.v4.citations import checked, answer
+from rag.v4.contracts import Config, RERANKER_REVISION
+from rag.v4.query_analysis import analyze, route
+from rag.v4.pipeline import Pipeline
+from rag.v4.reranker import PairReranker
+from rag.v3.sparse import BM25
 from rag.v4.evidence import verify
 from test_week04 import chunk
 
@@ -13,6 +18,8 @@ from test_week04 import chunk
     ('How many beds does the West clinic have?', 'The East clinic has 9 beds.', False),
     ('How many beds does the West clinic have?', 'The West clinic opened. The East clinic has 9 beds.', False),
     ('Who repaired the generator?', 'The generator was repaired on Sunday.', False),
+    ('How many samples does the tray hold?', 'The tray holds samples and weighs 42 kg.', False),
+    ('Does the tray hold 42 samples?', 'The tray holds samples and weighs 42 kg.', False),
     ('When was the scanner installed?', 'The scanner was installed in March 2024.', True),
     ('How many beds does the clinic have and who manages it?', 'The clinic has 9 beds.', False),
 ])
@@ -48,3 +55,61 @@ def test_claim_rejects_number_from_unrelated_citation():
     evidence = ['The tray holds 9 samples.', 'The tank holds 12 liters.']
     assert not checked('The tray holds 12 liters [S1][S2].', evidence)
     assert checked('The tray holds 9 samples [S1]. The tank holds 12 liters [S2].', evidence)
+    assert not checked('The tray holds 9 samples [S1][S2].', evidence)
+    assert not checked('The tray holds 9 samples [S1][S2].',
+                       ['The tray holds 9 samples.', 'The tray holds 12 samples.'])
+
+
+@pytest.mark.parametrize('changes', [
+    {'threshold': -1}, {'threshold': float('nan')}, {'threshold': 1.01},
+    {'constant': float('inf')}, {'constant': 0}, {'depth': True}, {'top_k': 0},
+    {'sparse_weight': -.1}, {'reranker_revision': 'main'}, {'cosine_threshold': 1.1},
+    {'gate_profile': 'cosine'}, {'rerank': 'yes'},
+])
+def test_invalid_configuration(changes):
+    with pytest.raises(ValueError):
+        Config(**changes)
+
+
+def test_profiles_and_pinned_model():
+    stable = Config.load('configs/week04.json')
+    assert stable.mode == 'sparse' and stable.gate_profile == 'cosine'
+    assert stable.cosine_threshold == .375
+    experiment = Config.load('configs/week04_experimental.json')
+    assert experiment.gate_profile == 'verifier'
+    assert experiment.reranker_revision == RERANKER_REVISION
+
+
+@pytest.mark.parametrize('question, reason', [
+    ('What is Rainbird-42?', 'identifier_or_quote'),
+    ('What does "source code" mean?', 'identifier_or_quote'),
+    ('How many trays hold 12 kg?', 'numeric_or_date'),
+    ('When was it installed?', 'numeric_or_date'),
+    ('What changed in 2025?', 'numeric_or_date'),
+    ('Who installed it and when was it checked?', 'multipart'),
+    ('What is the procedure?', 'default'),
+    ('How does the device operate?', 'default'),
+    ('How long does it run?', 'default'),
+    ('Who manages the archive?', 'default'),
+])
+def test_query_routing_features(question, reason):
+    assert route(question)[1] == reason
+    assert analyze(question)['question_type']
+
+
+def test_reranking_truncation_preserves_candidate_order():
+    class Model:
+        max_length = 2
+        tokenizer = staticmethod(lambda *args, **kwargs: {'input_ids': [1, 2, 3]})
+
+        @staticmethod
+        def predict(*args, **kwargs):
+            raise AssertionError('oversized pair must not be silently truncated')
+
+    candidate = chunk('a', 'The Aspen room seats 32 visitors.')
+    pipe = Pipeline(Config(mode='sparse', rerank=True), BM25([candidate]), reranker=PairReranker(Model()))
+    hits, _, trace = pipe.run('How many visitors does Aspen seat?')
+    assert hits[0].id == 'a'
+    assert trace['truncation'] == {'a': True}
+    assert trace['fallback'] and trace['branches']['sparse'][0]['rank'] == 1
+    assert trace['union'] == ['a']
