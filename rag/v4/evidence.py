@@ -120,12 +120,26 @@ def _quantity(question, sentence):
         return 'No' if bool(NEGATION.search(question)) != bool(NEGATION.search(sentence)) else 'Yes'
     if len(set(values)) != 1 or len(set(actual)) != 1:
         return None
+    requested = re.search(NUMBER + r'\s+([\w-]+)', question)
+    observed = re.search(NUMBER + r'\s+([\w-]+)', sentence)
+    if requested and (not observed or stem(requested[1].casefold()) != stem(observed[1].casefold())):
+        return None
     equal = values[0] == actual[0]
     if NEGATION.search(question):
         equal = not equal
     if NEGATION.search(sentence):
         equal = not equal
     return 'Yes' if equal else 'No'
+
+
+def _count_unit(part, sentence):
+    target = re.match(r'^how many\s+(.+?)(?:\s+(?:do|does|did|is|are|can|will|were|was)\b|\?)',
+                      part, re.I)
+    if not target:
+        return True
+    expected = [stem(word) for word in tokenize(target[1]) if word not in STOP]
+    return any([stem(word) for word in tokenize(sentence[m.end():])][:len(expected)] == expected
+               for m in re.finditer(NUMBER, sentence))
 
 
 def verify(question, hits, threshold=.8):
@@ -151,12 +165,19 @@ def verify(question, hits, threshold=.8):
             wanted -= {'time', 'temperature', 'date', 'year'}
         candidates = []
         saw_missing_type = False
+        saw_entity = not names
         for cid, text in hits:
             previous = None
             for sentence in sentences(text):
                 here = _context_terms(sentence, previous)
+                span = (previous + ' ' + sentence
+                        if previous and not wanted <= terms(sentence) and wanted <= here
+                        else sentence)
                 previous = sentence
-                if not names <= here or not relations <= here or not wanted or not wanted & here:
+                if not names <= here:
+                    continue
+                saw_entity = True
+                if not relations <= here or not wanted or not wanted & here:
                     continue
                 if (pattern and not re.search(pattern, sentence, re.I)
                         or asks_person and not _has_person(sentence)):
@@ -165,19 +186,24 @@ def verify(question, hits, threshold=.8):
                 # Every remaining content slot must occur in the relevant span.
                 if not wanted <= here:
                     continue
+                if not _count_unit(part, sentence):
+                    continue
                 polarity = _quantity(part, sentence) if yes_no else None
                 if yes_no and polarity is None:
                     continue
                 if not yes_no and NEGATION.search(sentence) and not NEGATION.search(part):
                     continue
-                candidates.append((1., cid, sentence, polarity))
+                candidates.append((1., cid, span, polarity))
         candidates.sort(key=lambda row: (-row[0], str(row[1]), row[2]))
         if not candidates:
             reason = 'missing_part' if len(pieces) > 1 else (
+                'missing_entity' if not saw_entity else
                 'missing_attribute' if saw_missing_type or pattern and not asks_person else 'below_threshold')
             return Verdict(False, reason, 0.)
         top = candidates[0]
         if (pattern or yes_no) and len({tuple(re.findall(NUMBER, row[2])) for row in candidates}) > 1:
+            return Verdict(False, 'conflicting_evidence', top[0])
+        if asks_person and len({tuple(PERSON.findall(row[2])) for row in candidates}) > 1:
             return Verdict(False, 'conflicting_evidence', top[0])
         scores.append(top[0])
         ids.append(top[1])

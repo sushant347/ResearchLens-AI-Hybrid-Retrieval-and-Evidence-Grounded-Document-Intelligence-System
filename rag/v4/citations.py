@@ -39,7 +39,7 @@ def checked(answer, texts):
     for claim in claims:
         ids = [int(n) - 1 for n in re.findall(r'\[S(\d+)\]', claim)]
         factual = re.sub(r'\[S\d+\]', '', claim).strip(' .')
-        if not ids or not factual or not any(supports_claim(factual, texts[i]) for i in ids):
+        if not ids or not factual or not all(supports_claim(factual, texts[i]) for i in ids):
             return False
     return True
 
