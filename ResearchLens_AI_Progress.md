@@ -1,5 +1,7 @@
 # ResearchLens AI · Weeks 1 and 2
 
+The [Week 4 stabilization report](docs/WEEK04_STABILIZATION_REPORT.md) records subsequent fixes, benchmark results and remaining work.
+
 ResearchLens is a local document question-answering tool. It searches documents for passages relevant to a question and shows their citations. Week 1 established the search and evaluation baseline. Week 2 added richer document parsing, tokenizer-aware chunking, and a persistent index.
 
 ## Week 1 · Local retrieval and cited answers

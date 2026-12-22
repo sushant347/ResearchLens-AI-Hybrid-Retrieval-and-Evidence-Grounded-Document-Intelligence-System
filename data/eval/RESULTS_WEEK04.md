@@ -1,5 +1,7 @@
 # Week 4 results
 
+This file preserves the incoming Week 4 results. The later [stabilization report](../../docs/WEEK04_STABILIZATION_REPORT.md) records the new implementation, before/after experiments and outstanding requirements.
+
 Status: **partial**. Real models ran on Windows 11, Python 3.12.10. The evidence verifier is not ready to promote.
 
 ## Week 3 reproduction

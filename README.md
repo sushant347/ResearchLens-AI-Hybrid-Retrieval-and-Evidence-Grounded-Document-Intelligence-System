@@ -142,17 +142,18 @@ The default profile reproduces the Week 2 token configuration. Use `--profile co
 
 On the frozen set of 23 held-out questions, **BM25 led with 0.800 Recall@3**. Hybrid RRF reached **0.650** and the two dense implementations reached **0.625**. The cosine gate still accepted an unsupported hardware benchmark question. [Week 3 benchmark, setup commands and failure analysis](data/eval/RESULTS_WEEK03.md)
 
-## Week 4: reranking and evidence verification (experimental)
+## Week 4: stabilized retrieval and experimental evidence verification
 
-Flow: BM25 / Qdrant candidates, weighted RRF, optional cross-encoder, rule-based evidence gate, cited excerpts or abstention.
+BM25 remains the default retrieval mode with the Week 3 cosine gate. The experimental profile adds weighted RRF, a pinned CPU cross-encoder, query routing and a conservative sentence-level evidence verifier. Optional generated answers must pass the claim-specific citation check.
 
 ```powershell
-& $python -X utf8 app_v4.py --offline --data data/week04 --question "What does a child ticket cost?"
-& $python -X utf8 app_v4.py --data artifacts/week02/corpus --rerank --question "What is the price of the Quartz shelf?"
-& $python -X utf8 evaluate_v4.py --offline --split dev --freeze --output artifacts/week04/dev.json
-& $python -X utf8 evaluate_v4.py --offline --split test --output artifacts/week04/test.json
+& $python -X utf8 app_v4.py --data artifacts/week02/corpus --profile stable --question "What backup battery does the Rainbird logger use?"
+& $python -X utf8 app_v4.py --offline --profile experimental --data data/week04 --question "What does a child ticket cost?"
+& $python -X utf8 app_v4.py --profile experimental --data artifacts/week02/corpus --rerank --question "What is the price of the Quartz shelf?"
+& $python -X utf8 evaluate_v4.py --offline --split dev --config configs/week04_stabilized_selection.json --output artifacts/week04/dev.json
+& $python -X utf8 evaluate_v4.py --split test --config configs/week04_stabilized_selection.json --output artifacts/week04/test.json
 ```
 
-Settings are in `configs/week04.json`. Limitation: the gate rejects many valid answers; see [results](data/eval/RESULTS_WEEK04.md). Use `--no-gate` to inspect unverified excerpts.
+Stable settings are in `configs/week04.json`. Experimental defaults are in `configs/week04_experimental.json`, and the development-selected settings are in `configs/week04_stabilized_selection.json`. The cross-encoder model is pinned at revision `233902d25c440f23af6f7d6e94d2946bac0bee0a`. Use `--no-gate` for unverified search excerpts, or `--trace` for candidate and gate diagnostics. Offline mode uses word-based chunks and BM25. For controlled real-model comparisons, configure the original embedding cache and English OCR data.
 
-All real-model steps: `.\run_week04.ps1`
+See the [stabilization report](docs/WEEK04_STABILIZATION_REPORT.md) for verified results and remaining limitations. The [incoming branch results](data/eval/RESULTS_WEEK04.md) and [original audit](docs/WEEK04_COMPLETION.md) preserve the earlier measurements.
