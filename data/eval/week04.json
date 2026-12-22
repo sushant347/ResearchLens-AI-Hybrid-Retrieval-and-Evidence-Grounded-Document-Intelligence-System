@@ -1,0 +1,703 @@
+[
+ {
+  "id": "w4-library-01",
+  "split": "dev",
+  "family": "library",
+  "question": "How many visitors does the Juniper reading room seat?",
+  "answerable": true,
+  "required_evidence": [
+   {
+    "source": "library.txt",
+    "page": 1,
+    "phrase": "36 visitors"
+   }
+  ]
+ },
+ {
+  "id": "w4-library-02",
+  "split": "dev",
+  "family": "library",
+  "question": "What time does the Juniper reading room open on weekdays?",
+  "answerable": true,
+  "required_evidence": [
+   {
+    "source": "library.txt",
+    "page": 1,
+    "phrase": "08:30"
+   }
+  ]
+ },
+ {
+  "id": "w4-library-03",
+  "split": "dev",
+  "family": "library",
+  "question": "Who manages the Juniper archive?",
+  "answerable": true,
+  "required_evidence": [
+   {
+    "source": "library.txt",
+    "page": 1,
+    "phrase": "Mira Shahi"
+   }
+  ]
+ },
+ {
+  "id": "w4-library-04",
+  "split": "dev",
+  "family": "library",
+  "question": "What does a replacement library card cost?",
+  "answerable": true,
+  "required_evidence": [
+   {
+    "source": "library.txt",
+    "page": 1,
+    "phrase": "Rs 150"
+   }
+  ]
+ },
+ {
+  "id": "w4-library-05",
+  "split": "dev",
+  "family": "library",
+  "question": "When was the Juniper scanner installed?",
+  "answerable": true,
+  "required_evidence": [
+   {
+    "source": "library.txt",
+    "page": 1,
+    "phrase": "March 2024"
+   }
+  ]
+ },
+ {
+  "id": "w4-library-06",
+  "split": "dev",
+  "family": "library",
+  "question": "How many bound volumes does the archive hold and who manages the Juniper archive?",
+  "answerable": true,
+  "required_evidence": [
+   {
+    "source": "library.txt",
+    "page": 1,
+    "phrase": "1200 bound"
+   },
+   {
+    "source": "library.txt",
+    "page": 1,
+    "phrase": "Mira Shahi"
+   }
+  ]
+ },
+ {
+  "id": "w4-library-07",
+  "split": "dev",
+  "family": "library",
+  "question": "What is the price of the Juniper scanner?",
+  "answerable": false,
+  "required_evidence": []
+ },
+ {
+  "id": "w4-library-08",
+  "split": "dev",
+  "family": "library",
+  "question": "Who repaired the Juniper scanner?",
+  "answerable": false,
+  "required_evidence": []
+ },
+ {
+  "id": "w4-library-09",
+  "split": "dev",
+  "family": "library",
+  "question": "How many computers are in the Juniper reading room?",
+  "answerable": false,
+  "required_evidence": []
+ },
+ {
+  "id": "w4-library-10",
+  "split": "dev",
+  "family": "library",
+  "question": "What temperature is the Juniper archive kept at?",
+  "answerable": false,
+  "required_evidence": []
+ },
+ {
+  "id": "w4-greenhouse-01",
+  "split": "dev",
+  "family": "greenhouse",
+  "question": "How many tomato plants does GH-7 grow?",
+  "answerable": true,
+  "required_evidence": [
+   {
+    "source": "greenhouse.txt",
+    "page": 1,
+    "phrase": "48 tomato"
+   }
+  ]
+ },
+ {
+  "id": "w4-greenhouse-02",
+  "split": "dev",
+  "family": "greenhouse",
+  "question": "How long does the GH-7 drip system run?",
+  "answerable": true,
+  "required_evidence": [
+   {
+    "source": "greenhouse.txt",
+    "page": 1,
+    "phrase": "12 minutes"
+   }
+  ]
+ },
+ {
+  "id": "w4-greenhouse-03",
+  "split": "dev",
+  "family": "greenhouse",
+  "question": "Who calibrates the GH-7 humidity sensor?",
+  "answerable": true,
+  "required_evidence": [
+   {
+    "source": "greenhouse.txt",
+    "page": 1,
+    "phrase": "Bikash Rai"
+   }
+  ]
+ },
+ {
+  "id": "w4-greenhouse-04",
+  "split": "dev",
+  "family": "greenhouse",
+  "question": "What night temperature is GH-7 kept at?",
+  "answerable": true,
+  "required_evidence": [
+   {
+    "source": "greenhouse.txt",
+    "page": 1,
+    "phrase": "18 degrees"
+   }
+  ]
+ },
+ {
+  "id": "w4-greenhouse-05",
+  "split": "dev",
+  "family": "greenhouse",
+  "question": "What is the weight of the seed cabinet?",
+  "answerable": true,
+  "required_evidence": [
+   {
+    "source": "greenhouse.txt",
+    "page": 1,
+    "phrase": "40 kg"
+   }
+  ]
+ },
+ {
+  "id": "w4-greenhouse-06",
+  "split": "dev",
+  "family": "greenhouse",
+  "question": "Does GH-7 grow 100 tomato plants?",
+  "answerable": true,
+  "required_evidence": [
+   {
+    "source": "greenhouse.txt",
+    "page": 1,
+    "phrase": "48 tomato"
+   }
+  ]
+ },
+ {
+  "id": "w4-greenhouse-07",
+  "split": "dev",
+  "family": "greenhouse",
+  "question": "What is the price of the GH-7 drip system?",
+  "answerable": false,
+  "required_evidence": []
+ },
+ {
+  "id": "w4-greenhouse-08",
+  "split": "dev",
+  "family": "greenhouse",
+  "question": "How many pepper plants does GH-7 grow?",
+  "answerable": false,
+  "required_evidence": []
+ },
+ {
+  "id": "w4-greenhouse-09",
+  "split": "dev",
+  "family": "greenhouse",
+  "question": "Who installed the GH-7 humidity sensor?",
+  "answerable": false,
+  "required_evidence": []
+ },
+ {
+  "id": "w4-greenhouse-10",
+  "split": "dev",
+  "family": "greenhouse",
+  "question": "What is the weight of the drip system?",
+  "answerable": false,
+  "required_evidence": []
+ },
+ {
+  "id": "w4-clinic-01",
+  "split": "dev",
+  "family": "clinic",
+  "question": "How many beds does the Sunrise clinic have?",
+  "answerable": true,
+  "required_evidence": [
+   {
+    "source": "clinic.txt",
+    "page": 1,
+    "phrase": "9 beds"
+   }
+  ]
+ },
+ {
+  "id": "w4-clinic-02",
+  "split": "dev",
+  "family": "clinic",
+  "question": "Who leads the night team?",
+  "answerable": true,
+  "required_evidence": [
+   {
+    "source": "clinic.txt",
+    "page": 1,
+    "phrase": "Anita Karki"
+   }
+  ]
+ },
+ {
+  "id": "w4-clinic-03",
+  "split": "dev",
+  "family": "clinic",
+  "question": "What temperature is the vaccine refrigerator held at?",
+  "answerable": true,
+  "required_evidence": [
+   {
+    "source": "clinic.txt",
+    "page": 1,
+    "phrase": "4 degrees"
+   }
+  ]
+ },
+ {
+  "id": "w4-clinic-04",
+  "split": "dev",
+  "family": "clinic",
+  "question": "What is the consultation fee?",
+  "answerable": true,
+  "required_evidence": [
+   {
+    "source": "clinic.txt",
+    "page": 1,
+    "phrase": "NPR 500"
+   }
+  ]
+ },
+ {
+  "id": "w4-clinic-05",
+  "split": "dev",
+  "family": "clinic",
+  "question": "When is the generator tested?",
+  "answerable": true,
+  "required_evidence": [
+   {
+    "source": "clinic.txt",
+    "page": 1,
+    "phrase": "Sunday"
+   }
+  ]
+ },
+ {
+  "id": "w4-clinic-06",
+  "split": "dev",
+  "family": "clinic",
+  "question": "What is the fee for a consultation at the clinic?",
+  "answerable": true,
+  "required_evidence": [
+   {
+    "source": "clinic.txt",
+    "page": 1,
+    "phrase": "NPR 500"
+   }
+  ]
+ },
+ {
+  "id": "w4-clinic-07",
+  "split": "dev",
+  "family": "clinic",
+  "question": "How many nurses does the Sunrise clinic have?",
+  "answerable": false,
+  "required_evidence": []
+ },
+ {
+  "id": "w4-clinic-08",
+  "split": "dev",
+  "family": "clinic",
+  "question": "What is the price of the generator?",
+  "answerable": false,
+  "required_evidence": []
+ },
+ {
+  "id": "w4-clinic-09",
+  "split": "dev",
+  "family": "clinic",
+  "question": "Who tests the generator?",
+  "answerable": false,
+  "required_evidence": []
+ },
+ {
+  "id": "w4-clinic-10",
+  "split": "dev",
+  "family": "clinic",
+  "question": "What is the weight of the vaccine refrigerator?",
+  "answerable": false,
+  "required_evidence": []
+ },
+ {
+  "id": "w4-workshop-01",
+  "split": "test",
+  "family": "workshop",
+  "question": "How many lathes does the Falcon workshop own?",
+  "answerable": true,
+  "required_evidence": [
+   {
+    "source": "workshop.txt",
+    "page": 1,
+    "phrase": "5 lathes"
+   }
+  ]
+ },
+ {
+  "id": "w4-workshop-02",
+  "split": "test",
+  "family": "workshop",
+  "question": "What is the weight of the largest lathe?",
+  "answerable": true,
+  "required_evidence": [
+   {
+    "source": "workshop.txt",
+    "page": 1,
+    "phrase": "900 kg"
+   }
+  ]
+ },
+ {
+  "id": "w4-workshop-03",
+  "split": "test",
+  "family": "workshop",
+  "question": "Who supervises apprentices in the Falcon workshop?",
+  "answerable": true,
+  "required_evidence": [
+   {
+    "source": "workshop.txt",
+    "page": 1,
+    "phrase": "Ramesh Thapa"
+   }
+  ]
+ },
+ {
+  "id": "w4-workshop-04",
+  "split": "test",
+  "family": "workshop",
+  "question": "How long does safety training last?",
+  "answerable": true,
+  "required_evidence": [
+   {
+    "source": "workshop.txt",
+    "page": 1,
+    "phrase": "three hours"
+   }
+  ]
+ },
+ {
+  "id": "w4-workshop-05",
+  "split": "test",
+  "family": "workshop",
+  "question": "What does a locker rental cost?",
+  "answerable": true,
+  "required_evidence": [
+   {
+    "source": "workshop.txt",
+    "page": 1,
+    "phrase": "Rs 300"
+   }
+  ]
+ },
+ {
+  "id": "w4-workshop-06",
+  "split": "test",
+  "family": "workshop",
+  "question": "How often is the dust filter replaced?",
+  "answerable": true,
+  "required_evidence": [
+   {
+    "source": "workshop.txt",
+    "page": 1,
+    "phrase": "replaced monthly"
+   }
+  ]
+ },
+ {
+  "id": "w4-workshop-07",
+  "split": "test",
+  "family": "workshop",
+  "question": "How many drills does the Falcon workshop own?",
+  "answerable": false,
+  "required_evidence": []
+ },
+ {
+  "id": "w4-workshop-08",
+  "split": "test",
+  "family": "workshop",
+  "question": "What is the price of the largest lathe?",
+  "answerable": false,
+  "required_evidence": []
+ },
+ {
+  "id": "w4-workshop-09",
+  "split": "test",
+  "family": "workshop",
+  "question": "Who manufactured the dust filter?",
+  "answerable": false,
+  "required_evidence": []
+ },
+ {
+  "id": "w4-workshop-10",
+  "split": "test",
+  "family": "workshop",
+  "question": "When was the Falcon workshop opened?",
+  "answerable": false,
+  "required_evidence": []
+ },
+ {
+  "id": "w4-ferry-01",
+  "split": "test",
+  "family": "ferry",
+  "question": "How many passengers can the Kestrel carry?",
+  "answerable": true,
+  "required_evidence": [
+   {
+    "source": "ferry.txt",
+    "page": 1,
+    "phrase": "80 passengers"
+   }
+  ]
+ },
+ {
+  "id": "w4-ferry-02",
+  "split": "test",
+  "family": "ferry",
+  "question": "What time does the Kestrel depart the north dock?",
+  "answerable": true,
+  "required_evidence": [
+   {
+    "source": "ferry.txt",
+    "page": 1,
+    "phrase": "06:45"
+   }
+  ]
+ },
+ {
+  "id": "w4-ferry-03",
+  "split": "test",
+  "family": "ferry",
+  "question": "Who commands the Kestrel?",
+  "answerable": true,
+  "required_evidence": [
+   {
+    "source": "ferry.txt",
+    "page": 1,
+    "phrase": "Sunita Gurung"
+   }
+  ]
+ },
+ {
+  "id": "w4-ferry-04",
+  "split": "test",
+  "family": "ferry",
+  "question": "What does a child ticket cost?",
+  "answerable": true,
+  "required_evidence": [
+   {
+    "source": "ferry.txt",
+    "page": 1,
+    "phrase": "Rs 40"
+   }
+  ]
+ },
+ {
+  "id": "w4-ferry-05",
+  "split": "test",
+  "family": "ferry",
+  "question": "How long does the crossing take?",
+  "answerable": true,
+  "required_evidence": [
+   {
+    "source": "ferry.txt",
+    "page": 1,
+    "phrase": "25 minutes"
+   }
+  ]
+ },
+ {
+  "id": "w4-ferry-06",
+  "split": "test",
+  "family": "ferry",
+  "question": "When was the hull repainted?",
+  "answerable": true,
+  "required_evidence": [
+   {
+    "source": "ferry.txt",
+    "page": 1,
+    "phrase": "June 2023"
+   }
+  ]
+ },
+ {
+  "id": "w4-ferry-07",
+  "split": "test",
+  "family": "ferry",
+  "question": "How many vehicles can the Kestrel carry?",
+  "answerable": false,
+  "required_evidence": []
+ },
+ {
+  "id": "w4-ferry-08",
+  "split": "test",
+  "family": "ferry",
+  "question": "What does an adult ticket cost?",
+  "answerable": false,
+  "required_evidence": []
+ },
+ {
+  "id": "w4-ferry-09",
+  "split": "test",
+  "family": "ferry",
+  "question": "What time does the Kestrel depart the south dock?",
+  "answerable": false,
+  "required_evidence": []
+ },
+ {
+  "id": "w4-ferry-10",
+  "split": "test",
+  "family": "ferry",
+  "question": "Who repainted the hull?",
+  "answerable": false,
+  "required_evidence": []
+ },
+ {
+  "id": "w4-observatory-01",
+  "split": "test",
+  "family": "observatory",
+  "question": "How many guests can the Orion dome admit?",
+  "answerable": true,
+  "required_evidence": [
+   {
+    "source": "observatory.txt",
+    "page": 1,
+    "phrase": "20 guests"
+   }
+  ]
+ },
+ {
+  "id": "w4-observatory-02",
+  "split": "test",
+  "family": "observatory",
+  "question": "Who schedules public viewing?",
+  "answerable": true,
+  "required_evidence": [
+   {
+    "source": "observatory.txt",
+    "page": 1,
+    "phrase": "Deepak Joshi"
+   }
+  ]
+ },
+ {
+  "id": "w4-observatory-03",
+  "split": "test",
+  "family": "observatory",
+  "question": "When was the mirror recoated?",
+  "answerable": true,
+  "required_evidence": [
+   {
+    "source": "observatory.txt",
+    "page": 1,
+    "phrase": "2022"
+   }
+  ]
+ },
+ {
+  "id": "w4-observatory-04",
+  "split": "test",
+  "family": "observatory",
+  "question": "When is public viewing scheduled?",
+  "answerable": true,
+  "required_evidence": [
+   {
+    "source": "observatory.txt",
+    "page": 1,
+    "phrase": "Saturday"
+   }
+  ]
+ },
+ {
+  "id": "w4-observatory-05",
+  "split": "test",
+  "family": "observatory",
+  "question": "Which telescope mirror does the Orion dome house?",
+  "answerable": true,
+  "required_evidence": [
+   {
+    "source": "observatory.txt",
+    "page": 1,
+    "phrase": "60 cm mirror"
+   }
+  ]
+ },
+ {
+  "id": "w4-observatory-06",
+  "split": "test",
+  "family": "observatory",
+  "question": "Can the Orion dome admit 50 guests?",
+  "answerable": true,
+  "required_evidence": [
+   {
+    "source": "observatory.txt",
+    "page": 1,
+    "phrase": "20 guests"
+   }
+  ]
+ },
+ {
+  "id": "w4-observatory-07",
+  "split": "test",
+  "family": "observatory",
+  "question": "What is the weight of the telescope mirror?",
+  "answerable": false,
+  "required_evidence": []
+ },
+ {
+  "id": "w4-observatory-08",
+  "split": "test",
+  "family": "observatory",
+  "question": "What is the ticket price for public viewing?",
+  "answerable": false,
+  "required_evidence": []
+ },
+ {
+  "id": "w4-observatory-09",
+  "split": "test",
+  "family": "observatory",
+  "question": "Who recoated the mirror?",
+  "answerable": false,
+  "required_evidence": []
+ },
+ {
+  "id": "w4-observatory-10",
+  "split": "test",
+  "family": "observatory",
+  "question": "What temperature is the Orion dome kept at?",
+  "answerable": false,
+  "required_evidence": []
+ }
+]

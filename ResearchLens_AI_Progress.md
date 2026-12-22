@@ -45,3 +45,15 @@ $env:HF_HOME = Join-Path (Get-Location) '.cache/huggingface'
 The Week 2 preparation command expects the Week 1 benchmark PDFs to be available locally. The setup guide includes the corpus download, dependency installation, and OCR configuration. [Setup and usage](README.md)
 
 Week 1 is recorded on `main`. Week 2 is recorded on `week-02-document-intelligence`, which also contains the Week 1 entry points.
+
+## Week 4 (partial)
+
+Added weighted RRF, cross-encoder reranking, query routing (off by default), a rule-based evidence verifier, citation checks, CLI, evaluator and a 60-question synthetic benchmark.
+
+- Real models ran. Week 3 split: BM25 Recall@3 0.800 and MRR@3 0.683, reranked 0.725, equal hybrid 0.650.
+- The verifier rejected 19 of 20 answerable questions on that split, so it remains experimental.
+- BM25 is the recommended ranker. Accuracy targets were not met.
+- Config depth and c were reset to 10 after the runs, because tuning only produced ties.
+- Not evaluated: independent questions, live Ollama, an answerability model.
+
+Details: data/eval/RESULTS_WEEK04.md
