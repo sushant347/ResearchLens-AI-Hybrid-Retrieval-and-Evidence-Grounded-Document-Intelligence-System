@@ -1,7 +1,7 @@
 """Developer-only HTTP validation. Input files stay under artifacts."""
 
+import argparse
 import json
-import sys
 from pathlib import Path
 from threading import Event, Thread
 from time import perf_counter as clock
@@ -16,15 +16,8 @@ from product.library import Library
 from product.search import Query
 from product.server import LocalServer, Workspace
 from rag.embeddings import Embedder
-from scripts.week11_sources import NUMBERS
-from scripts.week11_sources import ROOT as SOURCES
+from scripts.benchmark_inputs import SIZES, snapshot
 
-FILES = [
-    SOURCES / "rfc9111.pdf",
-    SOURCES / "rfc9112.pdf",
-    *[SOURCES / f"rfc{i}.txt" for i in NUMBERS],
-    Path("data/week02/intake-scan.pdf"),
-]
 QUERIES = [
     {"query": "Cache-Control header field", "source": "rfc9111.pdf"},
     {"query": "HTTP message framing", "kind": "pdf"},
@@ -65,16 +58,25 @@ class Encoder(Embedder):
 
 
 def trial(root, n, cached):
+    location = root / str(n)
+    target = location / ("restart.json" if cached else "initial.json")
+    if target.exists():
+        raise FileExistsError(target)
+    if cached:
+        if (
+            not (location / "store").is_dir()
+            or not (location / "initial.json").is_file()
+        ):
+            raise ValueError(
+                "Restart needs an initial report and its stored collection"
+            )
+    else:
+        inputs = snapshot(n)
+        location.mkdir(parents=True, exist_ok=False)
     start = clock()
     peak = {"parent": 0, "child": 0}
     stop = Event()
     Thread(target=observe, args=(stop, peak), daemon=True).start()
-    location = root / str(n)
-    if not cached:
-        location.mkdir(parents=True, exist_ok=False)
-    target = location / ("restart.json" if cached else "initial.json")
-    if target.exists():
-        raise FileExistsError(target)
     encoder = Encoder()
     model_s = clock() - start
     TimedWorkspace.parse_s = 0
@@ -84,8 +86,8 @@ def trial(root, n, cached):
         c = next(iter(w.collections.values()))
     else:
         c = w.create("Public standards")
-        for p in FILES[:n]:
-            w.upload(c, p.name, p.read_bytes())
+        for name, raw in inputs:
+            w.upload(c, name, raw)
     base = "/api/collections/" + c["id"]
     with LocalServer(w, 0) as server:
         Thread(target=server.serve_forever, daemon=True).start()
@@ -104,7 +106,8 @@ def trial(root, n, cached):
 
             if not cached:
                 job = w.queue(c)
-                assert request(QUERIES[0])[0]["status"] == "index_not_ready"
+                if request(QUERIES[0])[0]["status"] != "index_not_ready":
+                    raise RuntimeError("Unexpected search response during indexing")
                 job.result()
             ready = clock() - start
             search, pages = w.active(c)
@@ -155,9 +158,11 @@ def trial(root, n, cached):
                 for r, _ in samples
             )
             raw["counts"] = [len(h) for h in hits]
+            if not hits[0]:
+                raise RuntimeError("No PDF result available for preview")
             hit = hits[0][0]
             t = clock()
-            assert (
+            if not (
                 h.get(
                     base
                     + "/preview/"
@@ -165,7 +170,8 @@ def trial(root, n, cached):
                 )
                 .raise_for_status()
                 .content.startswith(b"\x89PNG")
-            )
+            ):
+                raise RuntimeError("Preview response was not a PNG")
             raw["preview_ms"] = (clock() - t) * 1000
             if not cached:
                 w.bookmark(
@@ -193,10 +199,16 @@ def trial(root, n, cached):
         lib = Library(location / "restored")
         restored = lib.get(restore(lib, archive, "Restored", encoder))
         raw["restore_s"] = clock() - t
-        assert restored["bookmarks"] == c["bookmarks"]
+        if restored["bookmarks"] != c["bookmarks"]:
+            raise RuntimeError("Restored bookmarks differ from the original")
         raw["matched"] = True
         target.write_text(json.dumps(raw, indent=2))
 
 
 if __name__ == "__main__":
-    trial(Path(sys.argv[1]), int(sys.argv[2]), "--restart" in sys.argv)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("root", type=Path)
+    parser.add_argument("size", type=int, choices=SIZES)
+    parser.add_argument("--restart", action="store_true")
+    args = parser.parse_args()
+    trial(args.root, args.size, args.restart)
