@@ -1,55 +1,59 @@
 """Cross-check the published timing samples and nested source manifests."""
 
 import json
-from pathlib import Path
 
-import numpy as np
+from scripts.check_release_history import check_times, verify_counts
+from scripts.check_run_archives import DOCS, verify
 
 
 def read(name):
-    return json.loads((Path("docs/week11") / f"{name}.json").read_text())
+    return json.loads((DOCS / "week11" / f"{name}.json").read_text(encoding="utf8"))
+
+
+def compare(n, initial, restart, previous):
+    if (
+        initial["matched"] is not True
+        or initial["cached"] is not False
+        or restart["cached"] is not True
+    ):
+        raise ValueError(f"{n} files: restore or cache verification failed")
+    sources = initial["sources"]
+    if len(sources) != n or sources[: len(previous)] != previous:
+        raise ValueError(f"{n} files: unexpected source sequence")
+    if len({d["sha256"] for d in sources}) != n:
+        raise ValueError(f"{n} files: duplicate sources")
+    if sum(d["pages"] for d in sources) != initial["pages"]:
+        raise ValueError(f"{n} files: page count mismatch")
+    for key in (
+        "sources",
+        "chunks",
+        "pages",
+        "words",
+        "vector_bytes",
+        "queries",
+        "counts",
+        "ocr_pages",
+    ):
+        if initial[key] != restart[key]:
+            raise ValueError(f"{n} files: {key} changed after restart")
+    for phase, run in (("initial", initial), ("restart", restart)):
+        if run["errors"] != 0 or run["status"] != "ready":
+            raise ValueError(f"{n} files: incomplete {phase} trial")
+        try:
+            check_times(run["samples_ms"], run["latency_ms"])
+        except ValueError as error:
+            raise ValueError(f"{n} files, {phase}: {error}") from error
+    return sources
 
 
 def main():
-    before = read("parity")
-    after = read("parity-after")
-    for data in (before, after):
-        assert (
-            np.sum([s["counts"] for s in data["suites"].values()], axis=0).tolist()
-            == data["totals"]
-            == [353, 184, 166, 138]
-        )
-    assert {k: v["counts"] for k, v in before["suites"].items()} == {
-        k: v["counts"] for k, v in after["suites"].items()
-    }
+    expected = verify()
+    for name in ("parity", "parity-after"):
+        verify_counts(read(name), expected)
     previous = []
     for n in (5, 15, 30):
         a, b = (read(f"{n}-{step}") for step in ("initial", "restart"))
-        assert a["matched"] and not a["cached"] and b["cached"]
-        assert len(a["sources"]) == n and a["sources"][: len(previous)] == previous
-        previous = a["sources"]
-        assert len({d["sha256"] for d in previous}) == n
-        assert sum(d["pages"] for d in previous) == a["pages"]
-        for key in (
-            "sources",
-            "chunks",
-            "pages",
-            "words",
-            "vector_bytes",
-            "queries",
-            "counts",
-            "ocr_pages",
-        ):
-            assert a[key] == b[key], key
-        for run in (a, b):
-            assert (
-                len(run["samples_ms"]) == 30
-                and run["errors"] == 0
-                and run["status"] == "ready"
-            )
-            np.testing.assert_allclose(
-                np.percentile(run["samples_ms"], [50, 95, 100]), run["latency_ms"]
-            )
+        previous = compare(n, a, b, previous)
         print(n, a["chunks"], "chunks, 60 samples verified")
 
 
