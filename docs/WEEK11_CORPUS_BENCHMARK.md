@@ -36,6 +36,8 @@ The Ryzen 7 7435HS laptop had about 15.8 GiB RAM, four OpenMP threads, pinned CP
 
 ## Repeat
 
+The updated runner checks the selected files before loading MiniLM and indexes the same bytes it checked. To check all 30 inputs without starting the model, run `& $py -m scripts.benchmark_inputs` after downloading the RFCs. A failure identifies a missing or changed input. The published timings above include the original file reads. New runs exclude the input check and file reads from time to ready. Use a fresh directory for each comparison and keep its initial and restart records together.
+
 Use the environment from [the validation plan](WEEK11_PLAN.md). The source downloader verifies the size and SHA-256 of each of the 29 RFC files against the published 30-file trial. Rerun it to fetch missing files after interruption. For a network-free check, run `& $py -m scripts.week11_sources --offline`. A mismatch leaves the cached file intact. Investigate it and move it aside before retrying. The scan comes from the repository. The extra monitoring dependency stays outside the project environment.
 
 ```powershell
