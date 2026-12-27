@@ -1,26 +1,25 @@
 # Checking the research and release history
 
-From the repository root, use the existing [Python environment](WEEK09_PRODUCT_GUIDE.md). The first two commands read committed evidence offline. They do not download models or change reports.
+From the repository root, use the existing [Python environment](WEEK09_PRODUCT_GUIDE.md). The combined audit reads committed evidence offline without downloading models or changing reports.
 
 ```powershell
 $py = '.venv/Scripts/python.exe'
-& $py -m scripts.check_release_history
-& $py -m scripts.check_week11_metrics
+& $py -m scripts.check_research_history
 ```
 
 ## What the checks establish
 
 | Weeks | Evidence | Failure examples |
 |---|---|---|
-| 1–3 | Shared question IDs and wording, source names, positive page numbers and empty near-miss labels | A duplicate replaces another row, or a referenced source disappears |
-| 4–5 | Evidence and answerability agree. The frozen Week 5 development and confirmatory source lists match disk | A positive case has no evidence or a listed file changes |
-| 6–8 | Three development manifests and 87 entries in four research archives | A member is missing, repeated or has a different digest |
+| 1–3 | Shared question IDs and wording, page bounds for physical PDFs and logical text, empty near-miss labels | A label points past the final page |
+| 4–5 | Evidence, answerability and frozen inventories. Week 5 development and recovery cases are checked against the exposed confirmatory split | A family, identifier or normalized question crosses splits |
+| 6–8 | Three development manifests, 137 structural evidence phrases, 87 archive entries and reader decisions | A header is on the wrong page, a digest key repeats or a recorded abstention is actually an acceptance |
 | 8–11 | Seven suite counts reconstructed from Week 8 rows and compared with four product reports | Two suites drift in opposite directions while the totals stay the same |
 | 9–11 | Week 9 summaries, Week 10 restart pairs and 420 sequential timings from Weeks 10–11 | A cache flag is wrong, a sample is nonfinite or a percentile disagrees with the raw data |
 
 There are 585 fixture rows in 12 suites. Repeated questions across weeks count in each suite. The separate 353-case comparison counts labelled retrieval, gated retrieval and related results on unsupported queries. The historical suite illustrates why a passing gate alone cannot establish complete evidence.
 
-The checks verify consistency with committed records. They cannot establish independent authorship, human review, actual page contents or machine portability. The Week 9 summaries lack individual timing samples. The [Week 11 checker](../scripts/check_week11_metrics.py) adds nested source, restart and backup checks. Run it with normal Python settings because it uses assertions.
+The checks verify consistency with committed records. They cannot establish independent authorship, human review or machine portability. Structural phrase checks use native text from the Week 6 and 7 fixtures. The Week 9 summaries lack individual timing samples. The [Week 11 checker](../scripts/check_week11_metrics.py) adds nested source, restart and backup checks, including when Python runs with optimizations enabled.
 
 ## Compare a fresh local run
 
@@ -30,7 +29,7 @@ Prepare the pinned model and English OCR using the [validation guide](WEEK11_PLA
 $report = "artifacts/cross-week/parity-$(Get-Date -Format yyyyMMdd-HHmmss).json"
 & $py -X utf8 -m product.parity --output $report
 if ($LASTEXITCODE) { throw 'Parity run failed' }
-& $py -m scripts.check_release_history --compare $report
+& $py -m scripts.check_research_history --compare $report
 ```
 
 If a check fails, inspect the identified fixture, suite or run before replacing any evidence. Compare exact source bytes and checkout line endings against the frozen manifests. Keep the original files for investigation.
