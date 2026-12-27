@@ -29,6 +29,10 @@ The archive contains originals, saved passages and versioned metadata. Keep it p
 
 ## Troubleshooting
 
+If a collection disappears after an interrupted edit, stop the server before inspecting it. A repeated JSON field can give a collection two different names or saved locations. ResearchLens now skips the entire affected manifest and leaves it on disk. Other valid collections remain available. Preserve a copy of the affected directory before attempting recovery.
+
+If restore reports ambiguous metadata or an unsupported archive, keep the original ZIP. The current backup format requires a single integer version field equal to 1. Avoid editing the ZIP or guessing which repeated field is correct. If you still have the working source collection, create another backup under a fresh filename. Otherwise use a verified earlier backup. Restore into a new collection and compare saved excerpts and pages before retiring any copies.
+
 - If the launcher cannot find Python or weights, rerun the matching setup step. Override paths with -PythonPath and -ModelCache. npm is required for a new build. For missing OCR supply English Tesseract or .cache/week02/ocr-data/eng.traineddata.
 - For a busy port use -Port 8767 and the printed address. The default .researchlens directory is local and unencrypted. Choose a writable, unlinked directory with -DataRoot. Keep room for originals, indexes and a temporary restore copy.
 - For missing collections, stop the app and inspect the printed folder. A broken manifest stays on disk. Preserve it before restoring from a known good backup. Reindex retries failed extraction. Removed documents lose their saved excerpts and old revisions can become stale.
