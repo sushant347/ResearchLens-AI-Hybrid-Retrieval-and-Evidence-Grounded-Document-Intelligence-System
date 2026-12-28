@@ -1,6 +1,6 @@
-# ResearchLens reliability work over 24 days
+# Archived 24-day plan · cancelled
 
-The series starts December 30, 2026 and ends January 22, 2027 in Nepal. Each row describes planned work. Check the branch history for delivered changes. Keep frozen data and search settings intact. Reproduce a problem before changing product behavior. When the behavior is correct, fill a gap in its regression coverage instead.
+The December 30–January 22 schedule was cancelled on December 30, 2026. This table records the original proposals. See the [December reliability report](DECEMBER_RELIABILITY.md) for completed work and the Git date convention. No January sessions were scheduled after cancellation.
 
 | Day | Local date | Focus |
 |---|---|---|
