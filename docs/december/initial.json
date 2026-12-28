@@ -1,0 +1,131 @@
+{
+  "cached": false,
+  "status": "ready",
+  "ready_s": 116.84261059999699,
+  "model_s": 72.38433349999832,
+  "parse_s": 8.939309699999285,
+  "encode_s": 31.999192700001004,
+  "index_s": 42.369469299999764,
+  "chunks": 740,
+  "vector_bytes": 1136640,
+  "pages": 84,
+  "words": 84006,
+  "disk_bytes": 4158648,
+  "sources": [
+    {
+      "name": "rfc9111.pdf",
+      "sha256": "2663227a94ec8a81892a02f5697fc15c578571cdee96407adb5c60a60236c76f",
+      "size": 566083,
+      "pages": 35,
+      "status": "ready",
+      "warnings": []
+    },
+    {
+      "name": "rfc9112.pdf",
+      "sha256": "b260bba790c2da55a7e0795f356fcd9b70743686c55250f0ef1cc993c4d1abac",
+      "size": 649012,
+      "pages": 46,
+      "status": "ready",
+      "warnings": []
+    },
+    {
+      "name": "rfc3986.txt",
+      "sha256": "3102dae4b68cebe40337730312fcb612297b8928547267e8b3d1ee6002b2d683",
+      "size": 141811,
+      "pages": 1,
+      "status": "ready",
+      "warnings": []
+    },
+    {
+      "name": "rfc5322.txt",
+      "sha256": "cb459acca15a2aa895863eaeff6f1d5b9c4ca15578ae3e3706f757787a385969",
+      "size": 122322,
+      "pages": 1,
+      "status": "ready",
+      "warnings": []
+    },
+    {
+      "name": "rfc6350.txt",
+      "sha256": "763c63b28fb9050111ee4878ea605e9e61ba2cb9f3c316bbbba936eda0dd1980",
+      "size": 139895,
+      "pages": 1,
+      "status": "ready",
+      "warnings": []
+    }
+  ],
+  "ocr_pages": 0,
+  "queries": [
+    {
+      "query": "Cache-Control header field",
+      "source": "rfc9111.pdf"
+    },
+    {
+      "query": "HTTP message framing",
+      "kind": "pdf"
+    },
+    {
+      "query": "What is the syntax of a URI reference?"
+    },
+    {
+      "query": "mailbox address",
+      "kind": "txt"
+    },
+    {
+      "query": "cache validation and freshness lifetime"
+    }
+  ],
+  "samples_ms": [
+    26.37900000263471,
+    19.731699998374097,
+    23.354699995252304,
+    22.531099995831028,
+    19.574199999624398,
+    19.158000002789777,
+    18.80920000257902,
+    23.639400002139155,
+    18.344199997955002,
+    23.72319999994943,
+    22.87860000069486,
+    24.678399997355882,
+    22.492199997941498,
+    19.93949999450706,
+    21.686600004613865,
+    24.248800000350457,
+    22.52500000031432,
+    23.30179999989923,
+    22.700500005157664,
+    24.389700003666803,
+    20.281999997678213,
+    21.11720000539208,
+    22.967599994444754,
+    19.12639999500243,
+    20.96029999665916,
+    22.187299997312948,
+    22.132999998575542,
+    21.431399996799883,
+    19.666799998958595,
+    25.82070000062231
+  ],
+  "latency_ms": [
+    22.339749997627223,
+    25.306664999152414,
+    26.37900000263471
+  ],
+  "errors": 0,
+  "counts": [
+    3,
+    3,
+    3,
+    3,
+    3
+  ],
+  "preview_ms": 659.1002000059234,
+  "peak_rss_bytes": {
+    "parent": 663457792,
+    "child": 65540096
+  },
+  "backup_s": 0.02658569999766769,
+  "archive_bytes": 1623395,
+  "restore_s": 41.2193258000043,
+  "matched": true
+}
