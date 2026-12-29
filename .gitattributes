@@ -9,3 +9,6 @@ data/week05*/*.docx binary
 data/week06_dev/*.docx binary
 data/week06_dev/*.txt text eol=crlf
 data/eval/week06_dev.json text eol=crlf
+data/week07_dev/*.docx binary
+data/week07_dev/*.txt text eol=crlf
+data/eval/week07_dev.json text eol=crlf

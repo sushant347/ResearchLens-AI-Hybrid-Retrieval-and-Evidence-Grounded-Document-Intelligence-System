@@ -1,0 +1,7 @@
+Selvage means the woven edge of cloth.
+Flax-34 (also called Reed).
+Its Warmup time is 75 seconds.
+# Flax-34
+Access: permitted unless the needle is moving.
+# Frame-7
+Material: oak.

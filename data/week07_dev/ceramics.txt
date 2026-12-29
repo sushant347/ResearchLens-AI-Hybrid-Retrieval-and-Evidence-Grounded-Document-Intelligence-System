@@ -1,0 +1,7 @@
+Slip means a liquid clay mixture.
+Tern-22 (also called Kilnmaster).
+Its Cycle time is 9 hours.
+# Tern-22
+Access: not permitted during firing.
+# Rack-3
+Material: steel.
