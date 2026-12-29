@@ -1,16 +1,19 @@
 """Complete two-slot answers. All subject inheritance stays inside a section."""
 
-from dataclasses import asdict, replace
 import re
+from dataclasses import asdict, replace
+
 from rag.v6.links import reject, resolve, slots, words
 from rag.v6.pipeline import ids_in, predict
 from rag.v6.structure import Record
 
 LIMIT = 480
-VERSION = re.compile(r"\b(?:edition|version|revision)\s+[\w.-]+", re.I)
-DEFINITION = re.compile(r"(.{1,64}?) (?:means|refers to|is defined as) (.+)", re.I)
-ALIAS = re.compile(r"([\w -]+) \(also called ([\w -]+)\)", re.I)
-FIELD = re.compile(r"(?:Its )?([\w -]{1,48}?)(?: is |: )(.+)", re.I)
+VERSION = re.compile(r"\b(?:edition|version|revision)\s+[\w.-]+", re.IGNORECASE)
+DEFINITION = re.compile(
+    r"(.{1,64}?) (?:means|refers to|is defined as) (.+)", re.IGNORECASE
+)
+ALIAS = re.compile(r"([\w -]+) \(also called ([\w -]+)\)", re.IGNORECASE)
+FIELD = re.compile(r"(?:Its )?([\w -]{1,48}?)(?: is |: )(.+)", re.IGNORECASE)
 
 
 def narrative(records):
@@ -23,7 +26,7 @@ def narrative(records):
             subject = None
             continue
         line = r.original.rstrip(".")
-        if re.fullmatch(r"[\w -]{1,48} \(also called [\w -]+\)", line, re.I):
+        if re.fullmatch(r"[\w -]{1,48} \(also called [\w -]+\)", line, re.IGNORECASE):
             subject = r
             continue
         if match := DEFINITION.fullmatch(line):
@@ -82,13 +85,13 @@ def contextual(slot, facts, chunks):
     evidence = dict(asdict(fact), id=fact.id, slot=slot)
     if parent:
         evidence["parent"] = dict(asdict(parent), id=parent.id)
-    return dict(
-        accepted=True,
-        answer=fact.value,
-        reason="EXPLICIT_SCOPE",
-        evidence=[evidence],
-        derived=False,
-    )
+    return {
+        "accepted": True,
+        "answer": fact.value,
+        "reason": "EXPLICIT_SCOPE",
+        "evidence": [evidence],
+        "derived": False,
+    }
 
 
 def version(evidence):
@@ -142,13 +145,13 @@ def answer(question, index, chunks, trace, margin, level=5):
             evidence = [r["evidence"][0] for r in results]
             if len({version(e) for e in evidence}) > 1:
                 return reject("VERSION_MISMATCH")
-            return dict(
-                accepted=True,
-                answer=" | ".join(r["answer"] for r in results),
-                evidence=evidence,
-                reason="SUPPORTED",
-                derived=False,
-            )
+            return {
+                "accepted": True,
+                "answer": " | ".join(r["answer"] for r in results),
+                "evidence": evidence,
+                "reason": "SUPPORTED",
+                "derived": False,
+            }
     verdict = predict(
         question, index, chunks, trace, margin, ids_in(chunks, index.cells)
     )
@@ -156,7 +159,7 @@ def answer(question, index, chunks, trace, margin, level=5):
         re.search(
             r"\b(?:only if|only when|unless|except|excluding)\b",
             e.get("text", ""),
-            re.I,
+            re.IGNORECASE,
         )
         for e in verdict["evidence"]
     ):

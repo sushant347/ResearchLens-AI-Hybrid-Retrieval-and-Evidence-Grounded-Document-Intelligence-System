@@ -1,5 +1,7 @@
 from types import SimpleNamespace
+
 import pytest
+
 from rag.v2.documents import load_corpus
 from rag.v7.bundle import answer
 from rag.v7.hierarchy import ContextIndex

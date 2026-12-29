@@ -1,4 +1,5 @@
 from docx import Document
+
 from rag.v2.documents import load_corpus
 from rag.v7.hierarchy import ContextIndex
 

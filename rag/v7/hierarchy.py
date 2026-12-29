@@ -1,13 +1,14 @@
 """Map repeated group headers to source rows using cleaned page coordinates."""
 
+import re
 from dataclasses import dataclass
 from pathlib import Path
-import re
 
 from docx import Document
+
 from rag.v2.documents import clean_text
 from rag.v5.baseline import digest
-from rag.v6.structure import Record, StructuralIndex, UNIT, records
+from rag.v6.structure import UNIT, Record, StructuralIndex, records
 
 
 @dataclass(frozen=True)
@@ -64,7 +65,7 @@ def hierarchy(page, root):
                 )
             )
             or not caption
-            and re.search(r"continued", page.text, re.I)
+            and re.search(r"continued", page.text, re.IGNORECASE)
         )
         if uncertain:
             yield block.span(), []
@@ -120,6 +121,7 @@ class ContextIndex(StructuralIndex):
     def __init__(self, pages, root):
         super().__init__(pages, root)
         from .bundle import narrative
+
         self.facts = list(narrative(self.records))
         self.flat_cells = self.cells.copy()
         self.uncertain = []
