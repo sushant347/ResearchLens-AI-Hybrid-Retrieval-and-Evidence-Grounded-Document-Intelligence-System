@@ -119,6 +119,8 @@ def hierarchy(page, root):
 class ContextIndex(StructuralIndex):
     def __init__(self, pages, root):
         super().__init__(pages, root)
+        from .bundle import narrative
+        self.facts = list(narrative(self.records))
         self.flat_cells = self.cells.copy()
         self.uncertain = []
         for page in pages:
