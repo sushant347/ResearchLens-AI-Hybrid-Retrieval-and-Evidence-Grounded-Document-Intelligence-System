@@ -5,7 +5,6 @@ from dataclasses import asdict, replace
 
 from rag.v6.links import reject, resolve, slots, words
 from rag.v6.pipeline import ids_in, predict
-from rag.v6.structure import Record
 
 LIMIT = 480
 VERSION = re.compile(r"\b(?:edition|version|revision)\s+[\w.-]+", re.IGNORECASE)
@@ -72,7 +71,12 @@ def contextual(slot, facts, chunks):
             continue
         related = True
         relation = words(fact.relation)
-        if wanted not in (name + relation, relation + name):
+        bare_definition = (
+            fact.relation == "definition"
+            and wanted == name
+            and re.match(r"^what is\b", slot, re.IGNORECASE)
+        )
+        if not bare_definition and wanted not in (name + relation, relation + name):
             continue
         options.append((fact, parent))
     if not options:

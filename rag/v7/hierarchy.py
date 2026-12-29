@@ -55,13 +55,15 @@ def hierarchy(page, root):
         section = parent.section if parent else ()
         uncertain = (
             page.method == "ocr"
+            or page.kind == "pdf"
             or len(matrix) < 3
             or not all(top + sub)
             or any(len(row) != len(top) for row in matrix)
             or (page.kind == "docx" and groups.get(lines[0][0]) != merged)
             or bool(
                 re.search(
-                    r"(?i)\b(?:except|excluding|unless)\b|[*†]", block[0] + caption
+                    r"(?i)\b(?:except|excluding|unless)\b|[*†]",
+                    block[0] + caption + page.text[block.end() : block.end() + 160],
                 )
             )
             or not caption
@@ -126,6 +128,18 @@ class ContextIndex(StructuralIndex):
         self.flat_cells = self.cells.copy()
         self.uncertain = []
         for page in pages:
+            # A continuation without independently recoverable scope cannot
+            # borrow column names or units from a preceding page.
+            if page.page > 1 and re.search(
+                r"\bcontinued\b", page.text[:160], re.IGNORECASE
+            ):
+                self.uncertain.append((page.source, page.page, 0, len(page.text)))
+                self.cells = [
+                    r
+                    for r in self.cells
+                    if (r.source, r.page) != (page.source, page.page)
+                ]
+                continue
             for (start, end), cells in hierarchy(page, root):
                 self.cells = [
                     c
