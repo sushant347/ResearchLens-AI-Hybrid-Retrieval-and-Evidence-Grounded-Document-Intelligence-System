@@ -36,7 +36,11 @@ def backup(lib, c, target):
             )
             for d in c["documents"]:
                 z.writestr(d["id"], lib.original(c, d))
-        os.link(path, target)
+        # Windows rename is atomic and refuses existing destinations.
+        if os.name == "nt":
+            path.rename(target)
+        else:
+            os.link(path, target)
 
 
 def restore(lib, source, name, model=None):
