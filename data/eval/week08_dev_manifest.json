@@ -1,0 +1,16 @@
+{
+  "provenance": "implementation-authored development only",
+  "files": {
+    "data/eval/week08_dev.json": "9c5f7342cc5d072d20c1396ff3fe7e465cb875e71f11a29befa9a0ccb12c744b",
+    "data/week08_dev/cinder.txt": "ac73cf324a28bb6118998d2c9238626ac94a9b3be529c302a9263509c1966935",
+    "data/week08_dev/delta.txt": "ae8dced46b13901c858184805aef0f7f6e7a50f9948dbb0023be4aecf25ebea2",
+    "data/week08_dev/echo.pdf": "a517e4ba61462f580e1cf82b24e018476ad4974360c0527691779ebbaba0ff6c",
+    "data/week08_dev/lumen.txt": "e34a6e16cf859b6affdb79727dc665d4e1ab596d5cd9c53cdb31f2a9ae5ebabe",
+    "data/week08_dev/marble.pdf": "9e33fbf745b566871232d12e3385c06566f665182af41accc9f65d85c0049196",
+    "data/week08_dev/northwind.docx": "8fdb99ed3a7039d0d1f8483012e3c12a6c1413cb7a413442498dc8d2c53f3de0",
+    "data/week08_dev/quartz.txt": "0c7bcc742852617dcd9439944437a80c7890d5f6ef361793dd8beac98abc6c66",
+    "data/week08_dev/sorrel.pdf": "862c78b9cf4d6126db4946d1e6bf1c69d5c46b1bc33269b6cb9e5660a680327a",
+    "data/week08_dev/topaz.docx": "78ca09955b0cdb94e47b14c19dcc4553a5f74b806a6dd672acded4e2e5c1640e",
+    "data/week08_dev/willow.docx": "cfaa27818b2f5a2fcada2b72ec9b20b1c804f2a8e1c0b5e115d016c6b14dc875"
+  }
+}

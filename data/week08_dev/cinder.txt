@@ -1,0 +1,3 @@
+The color of the Cinder relay is silver.
+The color of the Cinder pump is indigo.
+The color of the Cinder valve is cream.

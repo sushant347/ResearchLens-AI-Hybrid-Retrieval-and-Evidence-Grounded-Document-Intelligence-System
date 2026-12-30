@@ -1,0 +1,824 @@
+[
+  {
+    "id": "dev-0-0-1",
+    "family": "Lumen",
+    "category": "subject",
+    "question": "Who owns the Lumen relay?",
+    "answerable": true,
+    "split": "dev",
+    "expected_answer": "Joan Reed",
+    "required_evidence": [
+      {
+        "source": "lumen.txt",
+        "page": 1,
+        "phrase": "Joan Reed owns the Lumen relay."
+      }
+    ]
+  },
+  {
+    "id": "dev-0-0-0",
+    "family": "Lumen",
+    "category": "subject",
+    "question": "Who owns the Lumen relay case?",
+    "answerable": false,
+    "split": "dev",
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "dev-0-1-1",
+    "family": "Lumen",
+    "category": "subject",
+    "question": "Who owns the Lumen pump?",
+    "answerable": true,
+    "split": "dev",
+    "expected_answer": "Ivo Park",
+    "required_evidence": [
+      {
+        "source": "lumen.txt",
+        "page": 1,
+        "phrase": "Ivo Park owns the Lumen pump."
+      }
+    ]
+  },
+  {
+    "id": "dev-0-1-0",
+    "family": "Lumen",
+    "category": "subject",
+    "question": "Who owns the Lumen pump case?",
+    "answerable": false,
+    "split": "dev",
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "dev-0-2-1",
+    "family": "Lumen",
+    "category": "subject",
+    "question": "Who owns the Lumen valve?",
+    "answerable": true,
+    "split": "dev",
+    "expected_answer": "Rina Lee",
+    "required_evidence": [
+      {
+        "source": "lumen.txt",
+        "page": 1,
+        "phrase": "Rina Lee owns the Lumen valve."
+      }
+    ]
+  },
+  {
+    "id": "dev-0-2-0",
+    "family": "Lumen",
+    "category": "subject",
+    "question": "Who owns the Lumen valve case?",
+    "answerable": false,
+    "split": "dev",
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "dev-1-0-1",
+    "family": "Northwind",
+    "category": "action",
+    "question": "Who installed the Northwind relay?",
+    "answerable": true,
+    "split": "dev",
+    "expected_answer": "Joan Reed",
+    "required_evidence": [
+      {
+        "source": "northwind.docx",
+        "page": 1,
+        "phrase": "Joan Reed installed the Northwind relay."
+      }
+    ]
+  },
+  {
+    "id": "dev-1-0-0",
+    "family": "Northwind",
+    "category": "action",
+    "question": "Who calibrated the Northwind relay?",
+    "answerable": false,
+    "split": "dev",
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "dev-1-1-1",
+    "family": "Northwind",
+    "category": "action",
+    "question": "Who inspected the Northwind pump?",
+    "answerable": true,
+    "split": "dev",
+    "expected_answer": "Ivo Park",
+    "required_evidence": [
+      {
+        "source": "northwind.docx",
+        "page": 1,
+        "phrase": "Ivo Park inspected the Northwind pump."
+      }
+    ]
+  },
+  {
+    "id": "dev-1-1-0",
+    "family": "Northwind",
+    "category": "action",
+    "question": "Who repaired the Northwind pump?",
+    "answerable": false,
+    "split": "dev",
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "dev-1-2-1",
+    "family": "Northwind",
+    "category": "action",
+    "question": "Who repaired the Northwind valve?",
+    "answerable": true,
+    "split": "dev",
+    "expected_answer": "Rina Lee",
+    "required_evidence": [
+      {
+        "source": "northwind.docx",
+        "page": 1,
+        "phrase": "Rina Lee repaired the Northwind valve."
+      }
+    ]
+  },
+  {
+    "id": "dev-1-2-0",
+    "family": "Northwind",
+    "category": "action",
+    "question": "Who inspected the Northwind valve?",
+    "answerable": false,
+    "split": "dev",
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "dev-2-0-1",
+    "family": "Sorrel",
+    "category": "relation",
+    "question": "How often does the Sorrel relay run?",
+    "answerable": true,
+    "split": "dev",
+    "expected_answer": "weekly",
+    "required_evidence": [
+      {
+        "source": "sorrel.pdf",
+        "page": 1,
+        "phrase": "The Sorrel relay runs weekly."
+      }
+    ]
+  },
+  {
+    "id": "dev-2-0-0",
+    "family": "Sorrel",
+    "category": "relation",
+    "question": "How much water does the Sorrel relay use?",
+    "answerable": false,
+    "split": "dev",
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "dev-2-1-1",
+    "family": "Sorrel",
+    "category": "relation",
+    "question": "How often does the Sorrel pump run?",
+    "answerable": true,
+    "split": "dev",
+    "expected_answer": "daily",
+    "required_evidence": [
+      {
+        "source": "sorrel.pdf",
+        "page": 1,
+        "phrase": "The Sorrel pump runs daily."
+      }
+    ]
+  },
+  {
+    "id": "dev-2-1-0",
+    "family": "Sorrel",
+    "category": "relation",
+    "question": "How much water does the Sorrel pump use?",
+    "answerable": false,
+    "split": "dev",
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "dev-2-2-1",
+    "family": "Sorrel",
+    "category": "relation",
+    "question": "How often does the Sorrel valve run?",
+    "answerable": true,
+    "split": "dev",
+    "expected_answer": "monthly",
+    "required_evidence": [
+      {
+        "source": "sorrel.pdf",
+        "page": 1,
+        "phrase": "The Sorrel valve runs monthly."
+      }
+    ]
+  },
+  {
+    "id": "dev-2-2-0",
+    "family": "Sorrel",
+    "category": "relation",
+    "question": "How much water does the Sorrel valve use?",
+    "answerable": false,
+    "split": "dev",
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "dev-3-0-1",
+    "family": "Cinder",
+    "category": "type",
+    "question": "What color is the Cinder relay?",
+    "answerable": true,
+    "split": "dev",
+    "expected_answer": "silver",
+    "required_evidence": [
+      {
+        "source": "cinder.txt",
+        "page": 1,
+        "phrase": "The color of the Cinder relay is silver."
+      }
+    ]
+  },
+  {
+    "id": "dev-3-0-0",
+    "family": "Cinder",
+    "category": "type",
+    "question": "How tall is the Cinder relay?",
+    "answerable": false,
+    "split": "dev",
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "dev-3-1-1",
+    "family": "Cinder",
+    "category": "type",
+    "question": "What color is the Cinder pump?",
+    "answerable": true,
+    "split": "dev",
+    "expected_answer": "indigo",
+    "required_evidence": [
+      {
+        "source": "cinder.txt",
+        "page": 1,
+        "phrase": "The color of the Cinder pump is indigo."
+      }
+    ]
+  },
+  {
+    "id": "dev-3-1-0",
+    "family": "Cinder",
+    "category": "type",
+    "question": "How tall is the Cinder pump?",
+    "answerable": false,
+    "split": "dev",
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "dev-3-2-1",
+    "family": "Cinder",
+    "category": "type",
+    "question": "What color is the Cinder valve?",
+    "answerable": true,
+    "split": "dev",
+    "expected_answer": "cream",
+    "required_evidence": [
+      {
+        "source": "cinder.txt",
+        "page": 1,
+        "phrase": "The color of the Cinder valve is cream."
+      }
+    ]
+  },
+  {
+    "id": "dev-3-2-0",
+    "family": "Cinder",
+    "category": "type",
+    "question": "How tall is the Cinder valve?",
+    "answerable": false,
+    "split": "dev",
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "dev-4-0-1",
+    "family": "Topaz",
+    "category": "numeric",
+    "question": "What is the height of the Topaz relay?",
+    "answerable": true,
+    "split": "dev",
+    "expected_answer": "23 cm",
+    "required_evidence": [
+      {
+        "source": "topaz.docx",
+        "page": 1,
+        "phrase": "The height of the Topaz relay is 23 cm."
+      }
+    ]
+  },
+  {
+    "id": "dev-4-0-0",
+    "family": "Topaz",
+    "category": "numeric",
+    "question": "What is the width of the Topaz relay?",
+    "answerable": false,
+    "split": "dev",
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "dev-4-1-1",
+    "family": "Topaz",
+    "category": "numeric",
+    "question": "What is the height of the Topaz pump?",
+    "answerable": true,
+    "split": "dev",
+    "expected_answer": "24 cm",
+    "required_evidence": [
+      {
+        "source": "topaz.docx",
+        "page": 1,
+        "phrase": "The height of the Topaz pump is 24 cm."
+      }
+    ]
+  },
+  {
+    "id": "dev-4-1-0",
+    "family": "Topaz",
+    "category": "numeric",
+    "question": "What is the width of the Topaz pump?",
+    "answerable": false,
+    "split": "dev",
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "dev-4-2-1",
+    "family": "Topaz",
+    "category": "numeric",
+    "question": "What is the height of the Topaz valve?",
+    "answerable": true,
+    "split": "dev",
+    "expected_answer": "25 cm",
+    "required_evidence": [
+      {
+        "source": "topaz.docx",
+        "page": 1,
+        "phrase": "The height of the Topaz valve is 25 cm."
+      }
+    ]
+  },
+  {
+    "id": "dev-4-2-0",
+    "family": "Topaz",
+    "category": "numeric",
+    "question": "What is the width of the Topaz valve?",
+    "answerable": false,
+    "split": "dev",
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "dev-5-0-1",
+    "family": "Marble",
+    "category": "unit",
+    "question": "What is the duration of the Marble relay in minutes?",
+    "answerable": true,
+    "split": "dev",
+    "expected_answer": "41 minutes",
+    "required_evidence": [
+      {
+        "source": "marble.pdf",
+        "page": 1,
+        "phrase": "The duration of the Marble relay is 41 minutes."
+      }
+    ]
+  },
+  {
+    "id": "dev-5-0-0",
+    "family": "Marble",
+    "category": "unit",
+    "question": "What is the duration of the Marble relay in seconds?",
+    "answerable": false,
+    "split": "dev",
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "dev-5-1-1",
+    "family": "Marble",
+    "category": "unit",
+    "question": "What is the duration of the Marble pump in minutes?",
+    "answerable": true,
+    "split": "dev",
+    "expected_answer": "42 minutes",
+    "required_evidence": [
+      {
+        "source": "marble.pdf",
+        "page": 1,
+        "phrase": "The duration of the Marble pump is 42 minutes."
+      }
+    ]
+  },
+  {
+    "id": "dev-5-1-0",
+    "family": "Marble",
+    "category": "unit",
+    "question": "What is the duration of the Marble pump in seconds?",
+    "answerable": false,
+    "split": "dev",
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "dev-5-2-1",
+    "family": "Marble",
+    "category": "unit",
+    "question": "What is the duration of the Marble valve in minutes?",
+    "answerable": true,
+    "split": "dev",
+    "expected_answer": "43 minutes",
+    "required_evidence": [
+      {
+        "source": "marble.pdf",
+        "page": 1,
+        "phrase": "The duration of the Marble valve is 43 minutes."
+      }
+    ]
+  },
+  {
+    "id": "dev-5-2-0",
+    "family": "Marble",
+    "category": "unit",
+    "question": "What is the duration of the Marble valve in seconds?",
+    "answerable": false,
+    "split": "dev",
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "dev-6-0-1",
+    "family": "Quartz",
+    "category": "scope",
+    "question": "Who manages the Quartz relay in revision 1?",
+    "answerable": true,
+    "split": "dev",
+    "expected_answer": "Joan Reed",
+    "required_evidence": [
+      {
+        "source": "quartz.txt",
+        "page": 1,
+        "phrase": "In revision 1, Joan Reed manages the Quartz relay."
+      }
+    ]
+  },
+  {
+    "id": "dev-6-0-0",
+    "family": "Quartz",
+    "category": "scope",
+    "question": "Who manages the Quartz relay in revision 2?",
+    "answerable": false,
+    "split": "dev",
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "dev-6-1-1",
+    "family": "Quartz",
+    "category": "scope",
+    "question": "Who manages the Quartz pump in revision 2?",
+    "answerable": true,
+    "split": "dev",
+    "expected_answer": "Ivo Park",
+    "required_evidence": [
+      {
+        "source": "quartz.txt",
+        "page": 1,
+        "phrase": "In revision 2, Ivo Park manages the Quartz pump."
+      }
+    ]
+  },
+  {
+    "id": "dev-6-1-0",
+    "family": "Quartz",
+    "category": "scope",
+    "question": "Who manages the Quartz pump in revision 3?",
+    "answerable": false,
+    "split": "dev",
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "dev-6-2-1",
+    "family": "Quartz",
+    "category": "scope",
+    "question": "Who manages the Quartz valve in revision 3?",
+    "answerable": true,
+    "split": "dev",
+    "expected_answer": "Rina Lee",
+    "required_evidence": [
+      {
+        "source": "quartz.txt",
+        "page": 1,
+        "phrase": "In revision 3, Rina Lee manages the Quartz valve."
+      }
+    ]
+  },
+  {
+    "id": "dev-6-2-0",
+    "family": "Quartz",
+    "category": "scope",
+    "question": "Who manages the Quartz valve in revision 4?",
+    "answerable": false,
+    "split": "dev",
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "dev-7-0-1",
+    "family": "Willow",
+    "category": "polarity",
+    "question": "What does the Willow relay permit?",
+    "answerable": true,
+    "split": "dev",
+    "expected_answer": "cleaning",
+    "required_evidence": [
+      {
+        "source": "willow.docx",
+        "page": 1,
+        "phrase": "The Willow relay permits cleaning."
+      }
+    ]
+  },
+  {
+    "id": "dev-7-0-0",
+    "family": "Willow",
+    "category": "polarity",
+    "question": "What does the Willow relay prohibit?",
+    "answerable": false,
+    "split": "dev",
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "dev-7-1-1",
+    "family": "Willow",
+    "category": "polarity",
+    "question": "What does the Willow pump permit?",
+    "answerable": true,
+    "split": "dev",
+    "expected_answer": "cleaning",
+    "required_evidence": [
+      {
+        "source": "willow.docx",
+        "page": 1,
+        "phrase": "The Willow pump permits cleaning."
+      }
+    ]
+  },
+  {
+    "id": "dev-7-1-0",
+    "family": "Willow",
+    "category": "polarity",
+    "question": "What does the Willow pump prohibit?",
+    "answerable": false,
+    "split": "dev",
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "dev-7-2-1",
+    "family": "Willow",
+    "category": "polarity",
+    "question": "What does the Willow valve permit?",
+    "answerable": true,
+    "split": "dev",
+    "expected_answer": "cleaning",
+    "required_evidence": [
+      {
+        "source": "willow.docx",
+        "page": 1,
+        "phrase": "The Willow valve permits cleaning."
+      }
+    ]
+  },
+  {
+    "id": "dev-7-2-0",
+    "family": "Willow",
+    "category": "polarity",
+    "question": "What does the Willow valve prohibit?",
+    "answerable": false,
+    "split": "dev",
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "dev-8-0-1",
+    "family": "Echo",
+    "category": "completeness",
+    "question": "Who owns the Echo relay and what is the weight of the Echo relay?",
+    "answerable": true,
+    "split": "dev",
+    "expected_answer": [
+      "Joan Reed",
+      "23 kg"
+    ],
+    "required_evidence": [
+      {
+        "source": "echo.pdf",
+        "page": 1,
+        "phrase": "Joan Reed owns the Echo relay."
+      },
+      {
+        "source": "echo.pdf",
+        "page": 1,
+        "phrase": "The weight of the Echo relay is 23 kg."
+      }
+    ]
+  },
+  {
+    "id": "dev-8-0-0",
+    "family": "Echo",
+    "category": "completeness",
+    "question": "Who owns the Echo relay and what is the height of the Echo relay?",
+    "answerable": false,
+    "split": "dev",
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "dev-8-1-1",
+    "family": "Echo",
+    "category": "completeness",
+    "question": "Who owns the Echo pump and what is the weight of the Echo pump?",
+    "answerable": true,
+    "split": "dev",
+    "expected_answer": [
+      "Ivo Park",
+      "24 kg"
+    ],
+    "required_evidence": [
+      {
+        "source": "echo.pdf",
+        "page": 1,
+        "phrase": "Ivo Park owns the Echo pump."
+      },
+      {
+        "source": "echo.pdf",
+        "page": 1,
+        "phrase": "The weight of the Echo pump is 24 kg."
+      }
+    ]
+  },
+  {
+    "id": "dev-8-1-0",
+    "family": "Echo",
+    "category": "completeness",
+    "question": "Who owns the Echo pump and what is the height of the Echo pump?",
+    "answerable": false,
+    "split": "dev",
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "dev-8-2-1",
+    "family": "Echo",
+    "category": "completeness",
+    "question": "Who owns the Echo valve and what is the weight of the Echo valve?",
+    "answerable": true,
+    "split": "dev",
+    "expected_answer": [
+      "Rina Lee",
+      "25 kg"
+    ],
+    "required_evidence": [
+      {
+        "source": "echo.pdf",
+        "page": 1,
+        "phrase": "Rina Lee owns the Echo valve."
+      },
+      {
+        "source": "echo.pdf",
+        "page": 1,
+        "phrase": "The weight of the Echo valve is 25 kg."
+      }
+    ]
+  },
+  {
+    "id": "dev-8-2-0",
+    "family": "Echo",
+    "category": "completeness",
+    "question": "Who owns the Echo valve and what is the height of the Echo valve?",
+    "answerable": false,
+    "split": "dev",
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "dev-9-0-1",
+    "family": "Delta",
+    "category": "citation",
+    "question": "What is the volume of the Delta relay?",
+    "answerable": true,
+    "split": "dev",
+    "expected_answer": "41 liters",
+    "required_evidence": [
+      {
+        "source": "delta.txt",
+        "page": 1,
+        "phrase": "The volume of the Delta relay is 41 liters."
+      }
+    ],
+    "filters": {
+      "source": "delta.txt"
+    }
+  },
+  {
+    "id": "dev-9-0-0",
+    "family": "Delta",
+    "category": "citation",
+    "question": "What is the volume of the Delta relay?",
+    "answerable": false,
+    "split": "dev",
+    "expected_answer": null,
+    "required_evidence": [],
+    "filters": {
+      "source": "lumen.txt"
+    }
+  },
+  {
+    "id": "dev-9-1-1",
+    "family": "Delta",
+    "category": "citation",
+    "question": "What is the volume of the Delta pump?",
+    "answerable": true,
+    "split": "dev",
+    "expected_answer": "42 liters",
+    "required_evidence": [
+      {
+        "source": "delta.txt",
+        "page": 1,
+        "phrase": "The volume of the Delta pump is 42 liters."
+      }
+    ],
+    "filters": {
+      "source": "delta.txt"
+    }
+  },
+  {
+    "id": "dev-9-1-0",
+    "family": "Delta",
+    "category": "citation",
+    "question": "What is the volume of the Delta pump?",
+    "answerable": false,
+    "split": "dev",
+    "expected_answer": null,
+    "required_evidence": [],
+    "filters": {
+      "source": "lumen.txt"
+    }
+  },
+  {
+    "id": "dev-9-2-1",
+    "family": "Delta",
+    "category": "citation",
+    "question": "What is the volume of the Delta valve?",
+    "answerable": true,
+    "split": "dev",
+    "expected_answer": "43 liters",
+    "required_evidence": [
+      {
+        "source": "delta.txt",
+        "page": 1,
+        "phrase": "The volume of the Delta valve is 43 liters."
+      }
+    ],
+    "filters": {
+      "source": "delta.txt"
+    }
+  },
+  {
+    "id": "dev-9-2-0",
+    "family": "Delta",
+    "category": "citation",
+    "question": "What is the volume of the Delta valve?",
+    "answerable": false,
+    "split": "dev",
+    "expected_answer": null,
+    "required_evidence": [],
+    "filters": {
+      "source": "lumen.txt"
+    }
+  }
+]

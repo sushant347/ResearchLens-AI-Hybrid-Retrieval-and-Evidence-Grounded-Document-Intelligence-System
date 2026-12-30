@@ -1,8 +1,8 @@
-# ResearchLens AI · Weeks 1–7
+# ResearchLens AI · Weeks 1–9
 
-The current demonstration uses BM25 and the Week 3 cosine gate at 0.375. [Stable CLI guide](docs/STABLE_DEMO_GUIDE.md) · [Current completion report](docs/WEEK07_COMPLETION.md)
+The current browser workspace uses BM25 and the Week 3 cosine gate at 0.375. [Windows startup](docs/WEEK09_PRODUCT_GUIDE.md) · [Stable CLI guide](docs/STABLE_DEMO_GUIDE.md) · [Current completion report](docs/WEEK09_COMPLETION.md)
 
-ResearchLens is a local document question-answering tool. It searches documents for passages relevant to a question and shows their citations. Week 1 established the search and evaluation baseline. Week 2 added richer document parsing, tokenizer-aware chunking, and a persistent index.
+ResearchLens searches local documents for passages relevant to a question and shows their citations. Week 1 established the search and evaluation baseline. Week 2 added richer document parsing, tokenizer-aware chunking, and a persistent index.
 
 ## Week 1 · Local retrieval and cited answers
 
@@ -77,3 +77,11 @@ The experimental branch adds table coordinates, source offsets, section scope an
 The [two-reader follow-up](docs/WEEK07_COMPLETION.md) raised paraphrase coverage to 7/10 and its oracle to 8/10. Historical coverage remained 3/20. With 22/163 unsupported acceptances the new experiment stays opt-in. The stable demo is unchanged.
 
 The experimental verifier handles grouped headers, explicit definitions, nearby aliases and two cited sections. It answered 30/30 supported development cases with 0/30 unsupported acceptances. Historical oracle coverage remained 3/20 and paraphrase oracle coverage remained 7/10. Independent evaluation is blocked pending human assignments. [Results](docs/WEEK07_RESULTS.md) · [Review handoff](docs/WEEK07_HANDOFF.md)
+
+## Week 8 · Evidence verification
+
+The new clause and table verifier answered all 30 supported development cases but rejected all 190 supported and 163 unsupported regression questions. Preserve ranked passage search and pause QA promotion. [Completion report](docs/WEEK08_COMPLETION.md) · [Results](docs/WEEK08_RESULTS.md)
+
+## Week 9 · Local evidence explorer
+
+The browser workspace adds persistent collections, multi-file indexing, filters, source previews, bookmark management and JSON export. The service matched the stable CLI on all 353 exposed rows. Ranked passages appeared for 138/163 unsupported questions, so the interface keeps excerpts separate from verified answers. [Results](docs/WEEK09_RESULTS.md)

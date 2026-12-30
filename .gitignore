@@ -10,3 +10,7 @@ data/raw/*
 !data/raw/rag_notes.txt
 !data/raw/evaluation_notes.txt
 !data/raw/security_notes.txt
+
+product/frontend/node_modules/
+product/frontend/dist/
+.researchlens/
