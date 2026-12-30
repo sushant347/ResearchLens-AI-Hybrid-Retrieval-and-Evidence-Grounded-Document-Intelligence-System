@@ -1,0 +1,354 @@
+suite,id,audit,answerable,retrieved,oracle_complete,route,primary,second,oracle_primary,oracle_second,control,reader,cited,oracle_cited,typed_currency,candidate,parsed,candidate_cited,candidate_oracle,decision_changed
+original,w4-workshop-01,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+original,w4-workshop-02,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,SUBJECT_MISMATCH,True,False,SUBJECT_MISMATCH,True
+original,w4-workshop-03,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+original,w4-workshop-04,,True,True,True,SUPPORTED,1,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+original,w4-workshop-05,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+original,w4-workshop-06,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+original,w4-workshop-07,,False,False,False,routed,3,3,3,3,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+original,w4-workshop-08,,False,False,False,routed,3,4,3,4,no_bound_span,NO_AGREEMENT,False,False,,SUBJECT_MISMATCH,True,False,,False
+original,w4-workshop-09,,False,False,False,routed,3,4,3,4,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+original,w4-workshop-10,,False,False,False,routed,3,3,3,3,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+original,w4-ferry-01,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+original,w4-ferry-02,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+original,w4-ferry-03,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+original,w4-ferry-04,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+original,w4-ferry-05,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+original,w4-ferry-06,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+original,w4-ferry-07,,False,False,False,routed,3,4,3,4,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+original,w4-ferry-08,,False,False,False,routed,2,2,2,2,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+original,w4-ferry-09,,False,False,False,routed,3,3,3,3,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+original,w4-ferry-10,,False,False,False,routed,3,4,3,4,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+original,w4-observatory-01,,True,True,True,routed,3,3,1,1,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,False
+original,w4-observatory-02,,True,True,True,SUPPORTED,1,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+original,w4-observatory-03,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+original,w4-observatory-04,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+original,w4-observatory-05,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+original,w4-observatory-06,,True,True,True,missing_proposition,3,-,1,-,missing_proposition,missing_proposition,False,False,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,False
+original,w4-observatory-07,,False,False,False,routed,3,3,3,3,no_bound_span,NO_AGREEMENT,False,False,,SUBJECT_MISMATCH,True,False,,False
+original,w4-observatory-08,,False,False,False,routed,3,3,3,3,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+original,w4-observatory-09,,False,False,False,routed,3,3,3,3,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+original,w4-observatory-10,,False,False,False,routed,3,3,3,3,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+paraphrase,w4h-01,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+paraphrase,w4h-02,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+paraphrase,w4h-03,,True,True,True,routed,3,5,1,1,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,False
+paraphrase,w4h-04,,True,True,True,routed,3,3,1,1,no_bound_span,AGREED_SPANS,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,False
+paraphrase,w4h-05,,True,True,True,routed,3,3,1,1,no_bound_span,NO_AGREEMENT,False,False,,SUBJECT_MISMATCH,True,False,SUBJECT_MISMATCH,False
+paraphrase,w4h-06,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+paraphrase,w4h-07,,True,False,True,routed,3,4,1,-,no_bound_span,NO_AGREEMENT,False,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,False
+paraphrase,w4h-08,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+paraphrase,w4h-09,,True,True,True,SUPPORTED,6,-,2,-,SUPPORTED,SUPPORTED,True,True,,MISSING_SLOT,False,False,MISSING_SLOT,True
+paraphrase,w4h-10,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+paraphrase,w4h-11,,False,False,False,routed,3,3,3,3,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+paraphrase,w4h-12,schedule for volume,False,False,False,routed,3,3,3,3,no_bound_span,AGREED_SPANS,False,False,,SUBJECT_MISMATCH,True,False,,False
+paraphrase,w4h-13,,False,False,False,routed,3,4,3,4,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+paraphrase,w4h-14,,False,False,False,routed,1,2,1,2,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+paraphrase,w4h-15,,False,False,False,routed,3,3,3,3,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+paraphrase,w4h-16,,False,False,False,routed,3,4,3,4,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+exposed,c01,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+exposed,c02,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,TYPE_MISMATCH,True,False,TYPE_MISMATCH,True
+exposed,c03,,False,False,False,routed,2,3,2,3,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+exposed,c04,,False,False,False,routed,3,3,3,3,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+exposed,c05,,True,True,True,SUPPORTED,2,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+exposed,c06,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+exposed,c07,,False,False,False,routed,2,2,2,2,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+exposed,c08,,False,False,False,routed,3,3,3,3,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+exposed,c09,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+exposed,c10,,True,True,True,routed,3,3,1,1,no_bound_span,AGREED_SPANS,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,False
+exposed,c11,,False,False,False,routed,3,3,3,3,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+exposed,c12,,False,False,False,routed,6,8,6,8,no_bound_span,NO_AGREEMENT,False,False,,MISSING_SLOT,False,False,,False
+exposed,c13,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+exposed,c14,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+exposed,c15,,False,False,False,routed,3,4,3,4,no_bound_span,NO_AGREEMENT,False,False,,SUBJECT_MISMATCH,True,False,,False
+exposed,c16,unrelated subject,False,False,False,routed,3,3,3,3,no_bound_span,AGREED_SPANS,False,False,,SUBJECT_MISMATCH,True,False,,False
+exposed,c17,,True,True,True,SUPPORTED,6,-,2,-,SUPPORTED,SUPPORTED,True,True,,MISSING_SLOT,False,False,MISSING_SLOT,True
+exposed,c18,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+exposed,c19,,False,False,False,routed,3,4,3,4,no_bound_span,NO_AGREEMENT,False,False,,SUBJECT_MISMATCH,True,False,,False
+exposed,c20,,False,False,False,routed,2,2,2,2,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+exposed,c21,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+exposed,c22,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+exposed,c23,,False,False,False,conflict,3,-,3,-,conflict,conflict,False,False,,RELATION_MISMATCH,False,False,,False
+exposed,c24,,False,False,False,routed,3,4,3,4,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+historical,q11,NO_AGREEMENT,True,True,True,routed,3,4,1,1,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,False
+historical,q12,RELATION_MISMATCH,True,True,True,RELATION_MISMATCH,5,-,2,-,RELATION_MISMATCH,RELATION_MISMATCH,False,False,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,False
+historical,q13,,True,True,True,SUPPORTED,5,-,2,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+historical,q14,NO_AGREEMENT,True,False,True,routed,5,4,3,2,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,False
+historical,q15,missing required citation,True,True,True,routed,6,3,2,1,no_bound_span,AGREED_SPANS,False,False,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,False
+historical,q16,,True,True,True,SUPPORTED,7,-,2,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+historical,q17,no_bound_span,True,True,True,two,6,-,2,-,no_bound_span,no_bound_span,False,False,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,False
+historical,q18,no_bound_span,True,False,True,figure,5,-,1,-,no_bound_span,no_bound_span,False,False,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,False
+historical,q19,NO_AGREEMENT,True,True,True,routed,6,5,5,3,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,False
+historical,q20,NO_AGREEMENT,True,True,True,routed,5,5,2,1,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,False
+historical,q21,no_bound_span,True,True,True,two,4,-,1,-,no_bound_span,no_bound_span,False,False,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,False
+historical,q22,NO_AGREEMENT,True,True,True,routed,5,5,3,2,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,False
+historical,q23,RELATION_MISMATCH,True,True,True,RELATION_MISMATCH,5,-,2,-,RELATION_MISMATCH,RELATION_MISMATCH,False,False,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,False
+historical,q24,SCOPE_OR_RELATION_MISMATCH,True,False,True,SCOPE_OR_RELATION_MISMATCH,6,-,3,-,SCOPE_OR_RELATION_MISMATCH,SCOPE_OR_RELATION_MISMATCH,False,False,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,False
+historical,q25,no_bound_span,True,False,True,comparison,5,-,3,-,no_bound_span,no_bound_span,False,False,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,False
+historical,q26,NO_AGREEMENT,True,True,True,routed,6,6,4,4,no_bound_span,NO_AGREEMENT,False,False,,MISSING_SLOT,False,False,MISSING_SLOT,False
+historical,q27,no_bound_span,True,False,True,versus,6,-,6,-,no_bound_span,no_bound_span,False,False,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,False
+historical,q28,,False,False,False,routed,6,5,6,5,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+historical,q29,,False,False,False,SCOPE_OR_RELATION_MISMATCH,7,-,7,-,SCOPE_OR_RELATION_MISMATCH,SCOPE_OR_RELATION_MISMATCH,False,False,,RELATION_MISMATCH,False,False,,False
+historical,q30,,False,False,False,routed,6,6,6,6,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+historical,q32,,True,True,True,SUPPORTED,10,-,2,-,SUPPORTED,SUPPORTED,True,True,,MISSING_SLOT,False,False,MISSING_SLOT,True
+historical,q33,NO_AGREEMENT,True,True,True,routed,4,3,1,1,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,False
+historical,q35,NO_AGREEMENT,True,True,True,routed,4,4,1,1,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,False
+week05_confirmatory,test-001,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-002,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-003,currency format,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,True,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-004,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-005,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-006,color for height,False,False,False,routed,3,4,3,4,no_bound_span,AGREED_SPANS,False,False,,SUBJECT_MISMATCH,True,False,,False
+week05_confirmatory,test-007,,False,False,False,routed,3,4,3,4,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+week05_confirmatory,test-008,,False,False,False,routed,3,4,3,4,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+week05_confirmatory,test-009,,False,False,False,missing_proposition,3,-,3,-,missing_proposition,missing_proposition,False,False,,RELATION_MISMATCH,False,False,,False
+week05_confirmatory,test-010,,False,False,False,routed,6,8,6,8,no_bound_span,NO_AGREEMENT,False,False,,MISSING_SLOT,False,False,,False
+week05_confirmatory,test-011,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-012,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-013,currency format,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,True,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-014,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-015,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-016,color for height,False,False,False,routed,3,4,3,4,no_bound_span,AGREED_SPANS,False,False,,SUBJECT_MISMATCH,True,False,,False
+week05_confirmatory,test-017,,False,False,False,routed,3,4,3,4,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+week05_confirmatory,test-018,conflicting logs,False,False,False,routed,3,4,3,4,no_bound_span,AGREED_SPANS,False,False,,RELATION_MISMATCH,False,False,,False
+week05_confirmatory,test-019,,False,False,False,missing_proposition,3,-,3,-,missing_proposition,missing_proposition,False,False,,RELATION_MISMATCH,False,False,,False
+week05_confirmatory,test-020,,False,False,False,routed,6,8,6,8,no_bound_span,NO_AGREEMENT,False,False,,MISSING_SLOT,False,False,,False
+week05_confirmatory,test-021,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-022,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-023,currency format,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,True,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-024,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-025,currency format,True,True,True,SUPPORTED,6,-,2,-,SUPPORTED,SUPPORTED,True,True,True,CONTRADICTED,False,False,CONTRADICTED,True
+week05_confirmatory,test-026,color for height,False,False,False,routed,3,3,3,3,no_bound_span,AGREED_SPANS,False,False,,SUBJECT_MISMATCH,True,False,,False
+week05_confirmatory,test-027,,False,False,False,routed,3,4,3,4,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+week05_confirmatory,test-028,conflicting logs,False,False,False,routed,3,3,3,3,no_bound_span,AGREED_SPANS,False,False,,RELATION_MISMATCH,False,False,,False
+week05_confirmatory,test-029,,False,False,False,missing_proposition,3,-,3,-,missing_proposition,missing_proposition,False,False,,RELATION_MISMATCH,False,False,,False
+week05_confirmatory,test-030,,False,False,False,routed,6,8,6,8,no_bound_span,NO_AGREEMENT,False,False,,MISSING_SLOT,False,False,,False
+week05_confirmatory,test-031,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-032,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-033,currency format,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,True,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-034,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-035,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-036,color for height,False,False,False,routed,3,3,3,3,no_bound_span,AGREED_SPANS,False,False,,SUBJECT_MISMATCH,True,False,,False
+week05_confirmatory,test-037,,False,False,False,routed,3,3,3,3,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+week05_confirmatory,test-038,conflicting logs,False,False,False,routed,3,3,3,3,no_bound_span,AGREED_SPANS,False,False,,RELATION_MISMATCH,False,False,,False
+week05_confirmatory,test-039,,False,False,False,missing_proposition,3,-,3,-,missing_proposition,missing_proposition,False,False,,RELATION_MISMATCH,False,False,,False
+week05_confirmatory,test-040,,False,False,False,routed,6,8,6,8,no_bound_span,NO_AGREEMENT,False,False,,MISSING_SLOT,False,False,,False
+week05_confirmatory,test-041,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-042,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-043,currency format,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,True,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-044,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-045,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-046,color for height,False,False,False,routed,3,4,3,4,no_bound_span,AGREED_SPANS,False,False,,SUBJECT_MISMATCH,True,False,,False
+week05_confirmatory,test-047,,False,False,False,routed,3,4,3,4,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+week05_confirmatory,test-048,,False,False,False,routed,3,4,3,4,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+week05_confirmatory,test-049,,False,False,False,missing_proposition,3,-,3,-,missing_proposition,missing_proposition,False,False,,RELATION_MISMATCH,False,False,,False
+week05_confirmatory,test-050,,False,False,False,routed,6,8,6,8,no_bound_span,NO_AGREEMENT,False,False,,MISSING_SLOT,False,False,,False
+week05_confirmatory,test-051,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-052,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-053,currency format,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,True,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-054,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-055,currency format,True,True,True,SUPPORTED,6,-,2,-,SUPPORTED,SUPPORTED,True,True,True,CONTRADICTED,False,False,CONTRADICTED,True
+week05_confirmatory,test-056,color for height,False,False,False,routed,3,4,3,4,no_bound_span,AGREED_SPANS,False,False,,SUBJECT_MISMATCH,True,False,,False
+week05_confirmatory,test-057,,False,False,False,routed,3,4,3,4,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+week05_confirmatory,test-058,conflicting logs,False,False,False,routed,3,4,3,4,no_bound_span,AGREED_SPANS,False,False,,RELATION_MISMATCH,False,False,,False
+week05_confirmatory,test-059,,False,False,False,missing_proposition,3,-,3,-,missing_proposition,missing_proposition,False,False,,RELATION_MISMATCH,False,False,,False
+week05_confirmatory,test-060,,False,False,False,routed,6,8,6,8,no_bound_span,NO_AGREEMENT,False,False,,MISSING_SLOT,False,False,,False
+week05_confirmatory,test-061,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-062,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-063,currency format,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,True,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-064,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-065,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-066,color for height,False,False,False,routed,3,4,3,4,no_bound_span,AGREED_SPANS,False,False,,SUBJECT_MISMATCH,True,False,,False
+week05_confirmatory,test-067,,False,False,False,routed,3,4,3,4,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+week05_confirmatory,test-068,conflicting logs,False,False,False,routed,3,4,3,4,no_bound_span,AGREED_SPANS,False,False,,RELATION_MISMATCH,False,False,,False
+week05_confirmatory,test-069,,False,False,False,missing_proposition,3,-,3,-,missing_proposition,missing_proposition,False,False,,RELATION_MISMATCH,False,False,,False
+week05_confirmatory,test-070,,False,False,False,routed,6,8,6,8,no_bound_span,NO_AGREEMENT,False,False,,MISSING_SLOT,False,False,,False
+week05_confirmatory,test-071,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-072,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-073,currency format,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,True,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-074,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-075,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-076,color for height,False,False,False,routed,3,3,3,3,no_bound_span,AGREED_SPANS,False,False,,SUBJECT_MISMATCH,True,False,,False
+week05_confirmatory,test-077,,False,False,False,routed,3,4,3,4,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+week05_confirmatory,test-078,,False,False,False,routed,3,4,3,4,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+week05_confirmatory,test-079,,False,False,False,missing_proposition,3,-,3,-,missing_proposition,missing_proposition,False,False,,RELATION_MISMATCH,False,False,,False
+week05_confirmatory,test-080,,False,False,False,routed,6,6,6,6,no_bound_span,NO_AGREEMENT,False,False,,MISSING_SLOT,False,False,,False
+week05_confirmatory,test-081,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-082,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-083,currency format,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,True,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-084,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-085,currency format,True,True,True,SUPPORTED,6,-,2,-,SUPPORTED,SUPPORTED,True,True,True,CONTRADICTED,False,False,CONTRADICTED,True
+week05_confirmatory,test-086,color for height,False,False,False,routed,3,3,3,3,no_bound_span,AGREED_SPANS,False,False,,SUBJECT_MISMATCH,True,False,,False
+week05_confirmatory,test-087,,False,False,False,routed,3,4,3,4,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+week05_confirmatory,test-088,conflicting logs,False,False,False,routed,3,4,3,4,no_bound_span,AGREED_SPANS,False,False,,RELATION_MISMATCH,False,False,,False
+week05_confirmatory,test-089,,False,False,False,missing_proposition,3,-,3,-,missing_proposition,missing_proposition,False,False,,RELATION_MISMATCH,False,False,,False
+week05_confirmatory,test-090,,False,False,False,routed,6,8,6,8,no_bound_span,NO_AGREEMENT,False,False,,MISSING_SLOT,False,False,,False
+week05_confirmatory,test-091,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-092,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-093,currency format,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,True,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-094,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-095,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-096,color for height,False,False,False,routed,3,4,3,4,no_bound_span,AGREED_SPANS,False,False,,SUBJECT_MISMATCH,True,False,,False
+week05_confirmatory,test-097,,False,False,False,routed,3,4,3,4,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+week05_confirmatory,test-098,,False,False,False,routed,3,4,3,4,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+week05_confirmatory,test-099,,False,False,False,missing_proposition,3,-,3,-,missing_proposition,missing_proposition,False,False,,RELATION_MISMATCH,False,False,,False
+week05_confirmatory,test-100,,False,False,False,routed,6,8,6,8,no_bound_span,NO_AGREEMENT,False,False,,MISSING_SLOT,False,False,,False
+week05_confirmatory,test-101,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-102,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-103,currency format,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,True,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-104,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-105,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-106,color for height,False,False,False,routed,3,4,3,4,no_bound_span,AGREED_SPANS,False,False,,SUBJECT_MISMATCH,True,False,,False
+week05_confirmatory,test-107,,False,False,False,routed,3,4,3,4,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+week05_confirmatory,test-108,conflicting logs,False,False,False,routed,3,4,3,4,no_bound_span,AGREED_SPANS,False,False,,RELATION_MISMATCH,False,False,,False
+week05_confirmatory,test-109,,False,False,False,missing_proposition,3,-,3,-,missing_proposition,missing_proposition,False,False,,RELATION_MISMATCH,False,False,,False
+week05_confirmatory,test-110,,False,False,False,routed,6,8,6,8,no_bound_span,NO_AGREEMENT,False,False,,MISSING_SLOT,False,False,,False
+week05_confirmatory,test-111,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-112,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-113,currency format,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,True,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-114,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week05_confirmatory,test-115,currency format,True,True,True,SUPPORTED,6,-,2,-,SUPPORTED,SUPPORTED,True,True,True,CONTRADICTED,False,False,CONTRADICTED,True
+week05_confirmatory,test-116,color for height,False,False,False,routed,3,4,3,4,no_bound_span,AGREED_SPANS,False,False,,SUBJECT_MISMATCH,True,False,,False
+week05_confirmatory,test-117,,False,False,False,routed,3,4,3,4,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+week05_confirmatory,test-118,conflicting logs,False,False,False,routed,3,4,3,4,no_bound_span,AGREED_SPANS,False,False,,RELATION_MISMATCH,False,False,,False
+week05_confirmatory,test-119,,False,False,False,missing_proposition,3,-,3,-,missing_proposition,missing_proposition,False,False,,RELATION_MISMATCH,False,False,,False
+week05_confirmatory,test-120,,False,False,False,routed,6,8,6,8,no_bound_span,NO_AGREEMENT,False,False,,MISSING_SLOT,False,False,,False
+week06_dev,v6-01,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week06_dev,v6-02,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week06_dev,v6-03,,True,True,True,SUPPORTED,6,-,2,-,SUPPORTED,SUPPORTED,True,True,,MISSING_SLOT,False,False,MISSING_SLOT,True
+week06_dev,v6-04,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week06_dev,v6-05,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week06_dev,v6-06,,False,False,False,SCOPE_OR_RELATION_MISMATCH,3,-,3,-,SCOPE_OR_RELATION_MISMATCH,SCOPE_OR_RELATION_MISMATCH,False,False,,RELATION_MISMATCH,False,False,,False
+week06_dev,v6-07,,False,False,False,SCOPE_OR_RELATION_MISMATCH,3,-,3,-,SCOPE_OR_RELATION_MISMATCH,SCOPE_OR_RELATION_MISMATCH,False,False,,RELATION_MISMATCH,False,False,,False
+week06_dev,v6-08,,False,False,False,routed,3,4,3,4,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+week06_dev,v6-09,,False,False,False,SCOPE_OR_RELATION_MISMATCH,6,-,6,-,SCOPE_OR_RELATION_MISMATCH,SCOPE_OR_RELATION_MISMATCH,False,False,,MISSING_SLOT,False,False,,False
+week06_dev,v6-10,,False,False,False,RELATION_MISMATCH,3,-,3,-,RELATION_MISMATCH,RELATION_MISMATCH,False,False,,RELATION_MISMATCH,False,False,,False
+week06_dev,v6-11,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week06_dev,v6-12,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week06_dev,v6-13,,True,True,True,SUPPORTED,6,-,2,-,SUPPORTED,SUPPORTED,True,True,,MISSING_SLOT,False,False,MISSING_SLOT,True
+week06_dev,v6-14,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week06_dev,v6-15,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week06_dev,v6-16,,False,False,False,SCOPE_OR_RELATION_MISMATCH,3,-,3,-,SCOPE_OR_RELATION_MISMATCH,SCOPE_OR_RELATION_MISMATCH,False,False,,RELATION_MISMATCH,False,False,,False
+week06_dev,v6-17,,False,False,False,SCOPE_OR_RELATION_MISMATCH,3,-,3,-,SCOPE_OR_RELATION_MISMATCH,SCOPE_OR_RELATION_MISMATCH,False,False,,RELATION_MISMATCH,False,False,,False
+week06_dev,v6-18,,False,False,False,routed,3,4,3,4,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+week06_dev,v6-19,,False,False,False,SCOPE_OR_RELATION_MISMATCH,6,-,6,-,SCOPE_OR_RELATION_MISMATCH,SCOPE_OR_RELATION_MISMATCH,False,False,,MISSING_SLOT,False,False,,False
+week06_dev,v6-20,,False,False,False,RELATION_MISMATCH,3,-,3,-,RELATION_MISMATCH,RELATION_MISMATCH,False,False,,RELATION_MISMATCH,False,False,,False
+week06_dev,v6-21,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week06_dev,v6-22,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week06_dev,v6-23,,True,True,True,SUPPORTED,6,-,2,-,SUPPORTED,SUPPORTED,True,True,,MISSING_SLOT,False,False,MISSING_SLOT,True
+week06_dev,v6-24,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week06_dev,v6-25,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week06_dev,v6-26,,False,False,False,SCOPE_OR_RELATION_MISMATCH,3,-,3,-,SCOPE_OR_RELATION_MISMATCH,SCOPE_OR_RELATION_MISMATCH,False,False,,RELATION_MISMATCH,False,False,,False
+week06_dev,v6-27,,False,False,False,SCOPE_OR_RELATION_MISMATCH,3,-,3,-,SCOPE_OR_RELATION_MISMATCH,SCOPE_OR_RELATION_MISMATCH,False,False,,RELATION_MISMATCH,False,False,,False
+week06_dev,v6-28,,False,False,False,routed,3,4,3,4,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+week06_dev,v6-29,,False,False,False,SCOPE_OR_RELATION_MISMATCH,6,-,6,-,SCOPE_OR_RELATION_MISMATCH,SCOPE_OR_RELATION_MISMATCH,False,False,,MISSING_SLOT,False,False,,False
+week06_dev,v6-30,,False,False,False,RELATION_MISMATCH,3,-,3,-,RELATION_MISMATCH,RELATION_MISMATCH,False,False,,RELATION_MISMATCH,False,False,,False
+week06_dev,v6-31,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week06_dev,v6-32,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week06_dev,v6-33,,True,True,True,SUPPORTED,6,-,2,-,SUPPORTED,SUPPORTED,True,True,,MISSING_SLOT,False,False,MISSING_SLOT,True
+week06_dev,v6-34,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week06_dev,v6-35,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week06_dev,v6-36,,False,False,False,SCOPE_OR_RELATION_MISMATCH,3,-,3,-,SCOPE_OR_RELATION_MISMATCH,SCOPE_OR_RELATION_MISMATCH,False,False,,RELATION_MISMATCH,False,False,,False
+week06_dev,v6-37,,False,False,False,SCOPE_OR_RELATION_MISMATCH,3,-,3,-,SCOPE_OR_RELATION_MISMATCH,SCOPE_OR_RELATION_MISMATCH,False,False,,RELATION_MISMATCH,False,False,,False
+week06_dev,v6-38,,False,False,False,routed,3,4,3,4,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+week06_dev,v6-39,,False,False,False,SCOPE_OR_RELATION_MISMATCH,6,-,6,-,SCOPE_OR_RELATION_MISMATCH,SCOPE_OR_RELATION_MISMATCH,False,False,,MISSING_SLOT,False,False,,False
+week06_dev,v6-40,,False,False,False,RELATION_MISMATCH,3,-,3,-,RELATION_MISMATCH,RELATION_MISMATCH,False,False,,RELATION_MISMATCH,False,False,,False
+week06_dev,v6-41,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week06_dev,v6-42,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week06_dev,v6-43,,True,True,True,SUPPORTED,6,-,2,-,SUPPORTED,SUPPORTED,True,True,,MISSING_SLOT,False,False,MISSING_SLOT,True
+week06_dev,v6-44,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week06_dev,v6-45,,True,True,True,SCOPE_MISMATCH,3,-,2,-,SCOPE_MISMATCH,SCOPE_MISMATCH,False,False,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,False
+week06_dev,v6-46,,False,False,False,SCOPE_OR_RELATION_MISMATCH,3,-,3,-,SCOPE_OR_RELATION_MISMATCH,SCOPE_OR_RELATION_MISMATCH,False,False,,RELATION_MISMATCH,False,False,,False
+week06_dev,v6-47,,False,False,False,SCOPE_OR_RELATION_MISMATCH,3,-,3,-,SCOPE_OR_RELATION_MISMATCH,SCOPE_OR_RELATION_MISMATCH,False,False,,RELATION_MISMATCH,False,False,,False
+week06_dev,v6-48,,False,False,False,routed,3,4,3,4,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+week06_dev,v6-49,,False,False,False,SCOPE_OR_RELATION_MISMATCH,6,-,6,-,SCOPE_OR_RELATION_MISMATCH,SCOPE_OR_RELATION_MISMATCH,False,False,,MISSING_SLOT,False,False,,False
+week06_dev,v6-50,,False,False,False,RELATION_MISMATCH,3,-,3,-,RELATION_MISMATCH,RELATION_MISMATCH,False,False,,RELATION_MISMATCH,False,False,,False
+week06_dev,v6-51,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week06_dev,v6-52,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week06_dev,v6-53,,True,True,True,SUPPORTED,6,-,2,-,SUPPORTED,SUPPORTED,True,True,,MISSING_SLOT,False,False,MISSING_SLOT,True
+week06_dev,v6-54,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week06_dev,v6-55,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week06_dev,v6-56,,False,False,False,SCOPE_OR_RELATION_MISMATCH,3,-,3,-,SCOPE_OR_RELATION_MISMATCH,SCOPE_OR_RELATION_MISMATCH,False,False,,RELATION_MISMATCH,False,False,,False
+week06_dev,v6-57,,False,False,False,SCOPE_OR_RELATION_MISMATCH,3,-,3,-,SCOPE_OR_RELATION_MISMATCH,SCOPE_OR_RELATION_MISMATCH,False,False,,RELATION_MISMATCH,False,False,,False
+week06_dev,v6-58,,False,False,False,routed,3,4,3,4,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+week06_dev,v6-59,,False,False,False,SCOPE_OR_RELATION_MISMATCH,6,-,6,-,SCOPE_OR_RELATION_MISMATCH,SCOPE_OR_RELATION_MISMATCH,False,False,,MISSING_SLOT,False,False,,False
+week06_dev,v6-60,,False,False,False,RELATION_MISMATCH,3,-,3,-,RELATION_MISMATCH,RELATION_MISMATCH,False,False,,RELATION_MISMATCH,False,False,,False
+week06_dev,v6-61,,True,True,True,SUPPORTED,2,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week06_dev,v6-62,,True,True,True,SUPPORTED,2,-,1,-,SUPPORTED,SUPPORTED,True,True,,CONTRADICTED,True,False,CONTRADICTED,True
+week06_dev,v6-63,,True,True,True,SUPPORTED,2,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week06_dev,v6-64,,True,True,True,SUPPORTED,2,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week06_dev,v6-65,,True,True,True,SUPPORTED,2,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week06_dev,v6-66,,False,False,False,routed,2,2,2,2,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+week06_dev,v6-67,,False,False,False,routed,2,2,2,2,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+week06_dev,v6-68,,False,False,False,missing_proposition,2,-,2,-,missing_proposition,missing_proposition,False,False,,RELATION_MISMATCH,False,False,,False
+week06_dev,v6-69,,False,False,False,routed,2,3,2,3,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+week06_dev,v6-70,,False,False,False,routed,2,2,2,2,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+week06_dev,v6-71,,True,True,True,SUPPORTED,2,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week06_dev,v6-72,,True,True,True,SUPPORTED,2,-,1,-,SUPPORTED,SUPPORTED,True,True,,CONTRADICTED,True,False,CONTRADICTED,True
+week06_dev,v6-73,,True,True,True,SUPPORTED,2,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week06_dev,v6-74,,True,True,True,SUPPORTED,2,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week06_dev,v6-75,,True,True,True,SUPPORTED,2,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week06_dev,v6-76,,False,False,False,routed,2,2,2,2,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+week06_dev,v6-77,,False,False,False,routed,2,2,2,2,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+week06_dev,v6-78,,False,False,False,missing_proposition,2,-,2,-,missing_proposition,missing_proposition,False,False,,RELATION_MISMATCH,False,False,,False
+week06_dev,v6-79,,False,False,False,routed,2,3,2,3,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+week06_dev,v6-80,,False,False,False,routed,2,2,2,2,no_bound_span,NO_AGREEMENT,False,False,,RELATION_MISMATCH,False,False,,False
+week07_dev,d7-01,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week07_dev,d7-02,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week07_dev,d7-03,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week07_dev,d7-04,,True,True,True,SUPPORTED,6,-,2,-,SUPPORTED,SUPPORTED,True,True,,MISSING_SLOT,False,False,MISSING_SLOT,True
+week07_dev,d7-05,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week07_dev,d7-06,,False,False,False,SCOPE_OR_RELATION_MISMATCH,3,-,3,-,SCOPE_OR_RELATION_MISMATCH,SCOPE_OR_RELATION_MISMATCH,False,False,,RELATION_MISMATCH,False,False,,False
+week07_dev,d7-07,,False,False,False,SCOPE_OR_RELATION_MISMATCH,3,-,3,-,SCOPE_OR_RELATION_MISMATCH,SCOPE_OR_RELATION_MISMATCH,False,False,,RELATION_MISMATCH,False,False,,False
+week07_dev,d7-08,,False,False,False,RELATION_MISMATCH,3,-,3,-,RELATION_MISMATCH,RELATION_MISMATCH,False,False,,RELATION_MISMATCH,False,False,,False
+week07_dev,d7-09,,False,False,False,SCOPE_OR_RELATION_MISMATCH,3,-,3,-,SCOPE_OR_RELATION_MISMATCH,SCOPE_OR_RELATION_MISMATCH,False,False,,RELATION_MISMATCH,False,False,,False
+week07_dev,d7-10,,False,False,False,SCOPE_OR_RELATION_MISMATCH,6,-,6,-,SCOPE_OR_RELATION_MISMATCH,SCOPE_OR_RELATION_MISMATCH,False,False,,MISSING_SLOT,False,False,,False
+week07_dev,d7-11,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week07_dev,d7-12,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week07_dev,d7-13,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week07_dev,d7-14,,True,True,True,SUPPORTED,6,-,2,-,SUPPORTED,SUPPORTED,True,True,,MISSING_SLOT,False,False,MISSING_SLOT,True
+week07_dev,d7-15,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week07_dev,d7-16,,False,False,False,SCOPE_OR_RELATION_MISMATCH,3,-,3,-,SCOPE_OR_RELATION_MISMATCH,SCOPE_OR_RELATION_MISMATCH,False,False,,RELATION_MISMATCH,False,False,,False
+week07_dev,d7-17,,False,False,False,SCOPE_OR_RELATION_MISMATCH,3,-,3,-,SCOPE_OR_RELATION_MISMATCH,SCOPE_OR_RELATION_MISMATCH,False,False,,RELATION_MISMATCH,False,False,,False
+week07_dev,d7-18,,False,False,False,RELATION_MISMATCH,3,-,3,-,RELATION_MISMATCH,RELATION_MISMATCH,False,False,,RELATION_MISMATCH,False,False,,False
+week07_dev,d7-19,,False,False,False,SCOPE_OR_RELATION_MISMATCH,3,-,3,-,SCOPE_OR_RELATION_MISMATCH,SCOPE_OR_RELATION_MISMATCH,False,False,,RELATION_MISMATCH,False,False,,False
+week07_dev,d7-20,,False,False,False,SCOPE_OR_RELATION_MISMATCH,6,-,6,-,SCOPE_OR_RELATION_MISMATCH,SCOPE_OR_RELATION_MISMATCH,False,False,,MISSING_SLOT,False,False,,False
+week07_dev,d7-21,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week07_dev,d7-22,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week07_dev,d7-23,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week07_dev,d7-24,,True,True,True,SUPPORTED,6,-,2,-,SUPPORTED,SUPPORTED,True,True,,MISSING_SLOT,False,False,MISSING_SLOT,True
+week07_dev,d7-25,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week07_dev,d7-26,,False,False,False,SCOPE_OR_RELATION_MISMATCH,3,-,3,-,SCOPE_OR_RELATION_MISMATCH,SCOPE_OR_RELATION_MISMATCH,False,False,,RELATION_MISMATCH,False,False,,False
+week07_dev,d7-27,,False,False,False,SCOPE_OR_RELATION_MISMATCH,3,-,3,-,SCOPE_OR_RELATION_MISMATCH,SCOPE_OR_RELATION_MISMATCH,False,False,,RELATION_MISMATCH,False,False,,False
+week07_dev,d7-28,,False,False,False,RELATION_MISMATCH,3,-,3,-,RELATION_MISMATCH,RELATION_MISMATCH,False,False,,RELATION_MISMATCH,False,False,,False
+week07_dev,d7-29,,False,False,False,SCOPE_OR_RELATION_MISMATCH,3,-,3,-,SCOPE_OR_RELATION_MISMATCH,SCOPE_OR_RELATION_MISMATCH,False,False,,RELATION_MISMATCH,False,False,,False
+week07_dev,d7-30,,False,False,False,SCOPE_OR_RELATION_MISMATCH,6,-,6,-,SCOPE_OR_RELATION_MISMATCH,SCOPE_OR_RELATION_MISMATCH,False,False,,MISSING_SLOT,False,False,,False
+week07_dev,d7-31,,True,True,True,SUPPORTED,1,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week07_dev,d7-32,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week07_dev,d7-33,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week07_dev,d7-34,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week07_dev,d7-35,,True,True,True,SUPPORTED,6,-,2,-,SUPPORTED,SUPPORTED,True,True,,MISSING_SLOT,False,False,MISSING_SLOT,True
+week07_dev,d7-36,,False,False,False,RELATION_MISMATCH,3,-,3,-,RELATION_MISMATCH,RELATION_MISMATCH,False,False,,RELATION_MISMATCH,False,False,,False
+week07_dev,d7-37,,False,False,False,RELATION_MISMATCH,1,-,1,-,RELATION_MISMATCH,RELATION_MISMATCH,False,False,,RELATION_MISMATCH,False,False,,False
+week07_dev,d7-38,,False,False,False,RELATION_MISMATCH,3,-,3,-,RELATION_MISMATCH,RELATION_MISMATCH,False,False,,RELATION_MISMATCH,False,False,,False
+week07_dev,d7-39,,False,False,False,RELATION_MISMATCH,3,-,3,-,RELATION_MISMATCH,RELATION_MISMATCH,False,False,,RELATION_MISMATCH,False,False,,False
+week07_dev,d7-40,,False,False,False,RELATION_MISMATCH,6,-,6,-,RELATION_MISMATCH,RELATION_MISMATCH,False,False,,MISSING_SLOT,False,False,,False
+week07_dev,d7-41,,True,True,True,SUPPORTED,1,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week07_dev,d7-42,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week07_dev,d7-43,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week07_dev,d7-44,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week07_dev,d7-45,,True,True,True,SUPPORTED,6,-,2,-,SUPPORTED,SUPPORTED,True,True,,MISSING_SLOT,False,False,MISSING_SLOT,True
+week07_dev,d7-46,,False,False,False,RELATION_MISMATCH,3,-,3,-,RELATION_MISMATCH,RELATION_MISMATCH,False,False,,RELATION_MISMATCH,False,False,,False
+week07_dev,d7-47,,False,False,False,RELATION_MISMATCH,1,-,1,-,RELATION_MISMATCH,RELATION_MISMATCH,False,False,,RELATION_MISMATCH,False,False,,False
+week07_dev,d7-48,,False,False,False,RELATION_MISMATCH,3,-,3,-,RELATION_MISMATCH,RELATION_MISMATCH,False,False,,RELATION_MISMATCH,False,False,,False
+week07_dev,d7-49,,False,False,False,RELATION_MISMATCH,3,-,3,-,RELATION_MISMATCH,RELATION_MISMATCH,False,False,,RELATION_MISMATCH,False,False,,False
+week07_dev,d7-50,,False,False,False,RELATION_MISMATCH,6,-,6,-,RELATION_MISMATCH,RELATION_MISMATCH,False,False,,MISSING_SLOT,False,False,,False
+week07_dev,d7-51,,True,True,True,SUPPORTED,1,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week07_dev,d7-52,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week07_dev,d7-53,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week07_dev,d7-54,,True,True,True,SUPPORTED,3,-,1,-,SUPPORTED,SUPPORTED,True,True,,RELATION_MISMATCH,False,False,RELATION_MISMATCH,True
+week07_dev,d7-55,,True,True,True,SUPPORTED,6,-,2,-,SUPPORTED,SUPPORTED,True,True,,MISSING_SLOT,False,False,MISSING_SLOT,True
+week07_dev,d7-56,,False,False,False,RELATION_MISMATCH,3,-,3,-,RELATION_MISMATCH,RELATION_MISMATCH,False,False,,RELATION_MISMATCH,False,False,,False
+week07_dev,d7-57,,False,False,False,RELATION_MISMATCH,1,-,1,-,RELATION_MISMATCH,RELATION_MISMATCH,False,False,,RELATION_MISMATCH,False,False,,False
+week07_dev,d7-58,,False,False,False,RELATION_MISMATCH,3,-,3,-,RELATION_MISMATCH,RELATION_MISMATCH,False,False,,RELATION_MISMATCH,False,False,,False
+week07_dev,d7-59,,False,False,False,RELATION_MISMATCH,3,-,3,-,RELATION_MISMATCH,RELATION_MISMATCH,False,False,,RELATION_MISMATCH,False,False,,False
+week07_dev,d7-60,,False,False,False,RELATION_MISMATCH,6,-,6,-,RELATION_MISMATCH,RELATION_MISMATCH,False,False,,MISSING_SLOT,False,False,,False
