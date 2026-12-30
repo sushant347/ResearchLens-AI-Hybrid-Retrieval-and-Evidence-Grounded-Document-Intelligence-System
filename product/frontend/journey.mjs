@@ -111,6 +111,20 @@ try {
     await page.evaluate(() => document.documentElement.scrollWidth),
     390,
   );
+  if (!recording) {
+    await click("Close context");
+    await page.setViewportSize(size);
+    const upload = page.getByLabel("Upload documents");
+    await upload.setInputFiles("../../data/week08_dev/lumen.txt");
+    await page.getByText(/Duplicate content skipped/).waitFor();
+    await upload.setInputFiles("../../data/week08_dev/topaz.docx");
+    await page
+      .getByText("Ready to search", { exact: true })
+      .waitFor({ timeout: 90000 });
+    await page.getByRole("button", { name: /Saved 1/ }).click();
+    await click("Remove stale bookmark");
+    await page.getByRole("button", { name: /Saved 0/ }).waitFor();
+  }
   assert.deepEqual(issues, []);
   console.log("Browser journey passed");
 } catch (e) {
