@@ -96,7 +96,9 @@ class Jobs(Library):
             if not pages:
                 raise Problem("No readable sources. Inspect file warnings.")
             folder = self.folder(c)
-            indexes = child(folder, "indexes")
+            from .files import tree_path
+
+            indexes = tree_path(child(folder, "indexes"))
             if indexes.exists() and any(
                 p.is_symlink() or p.is_junction() for p in indexes.rglob("*")
             ):

@@ -68,7 +68,9 @@ def test_index_citations_and_recovery(tmp_path):
     c = w.get(c["id"])
     assert c["cached"] and len(c["bookmarks"]) == 3
     assert post("context", loc)["quote"] == hit["passage"]
-    vectors = next((w.folder(c) / "indexes").glob("*/vectors.npy"))
+    from product.files import tree_path
+
+    vectors = next(tree_path(w.folder(c) / "indexes").glob("*/vectors.npy"))
     vectors.write_bytes(b"damaged")
     w = Workspace(tmp_path, model)
     w.worker.shutdown()

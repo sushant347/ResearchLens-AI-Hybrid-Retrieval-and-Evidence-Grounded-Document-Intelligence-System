@@ -12,6 +12,16 @@ from uuid import uuid4
 LIMIT = 12 * 1024 * 1024
 
 
+def tree_path(path):
+    """Allow deeply nested fingerprint directories when walking a checked local tree."""
+    name = os.path.abspath(path)
+    if os.name != "nt" or name.startswith("\\\\?\\"):
+        return Path(name)
+    return Path(
+        "\\\\?\\UNC\\" + name[2:] if name.startswith("\\\\") else "\\\\?\\" + name
+    )
+
+
 class Problem(Exception):
     def __init__(self, message, status=400, state="error"):
         super().__init__(message)

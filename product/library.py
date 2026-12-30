@@ -7,7 +7,7 @@ from hashlib import sha256
 from pathlib import Path
 from uuid import uuid4
 
-from .files import Problem, atomic, child, validate
+from .files import Problem, atomic, child, tree_path, validate
 
 
 def find(rows, key):
@@ -72,7 +72,7 @@ class Library:
 
     def remove(self, c):
         editable(c)
-        shutil.rmtree(self.folder(c))
+        shutil.rmtree(tree_path(self.folder(c)))
         self.loaded.pop(c["id"], None)
         del self.collections[c["id"]]
 
@@ -136,4 +136,4 @@ class Library:
         for path in paths[:2]:
             path.unlink(missing_ok=True)
         if paths[-1].exists():
-            shutil.rmtree(paths[-1])
+            shutil.rmtree(tree_path(paths[-1]))
