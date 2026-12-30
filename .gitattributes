@@ -16,3 +16,4 @@ data/eval/week07_dev.json text eol=crlf
 data/week08_dev/*.docx binary
 data/week08_dev/*.txt text eol=lf
 data/eval/week08_dev*.json text eol=crlf
+data/week04_confirmatory/*.txt text eol=lf
