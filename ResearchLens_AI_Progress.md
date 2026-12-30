@@ -1,6 +1,6 @@
-# ResearchLens AI · Weeks 1–10
+# ResearchLens AI · Weeks 1–11
 
-The current browser workspace uses BM25 and the Week 3 cosine gate at 0.375. [Windows startup](docs/LOCAL_BETA_GUIDE.md) · [Stable CLI guide](docs/STABLE_DEMO_GUIDE.md) · [Current completion report](docs/WEEK10_COMPLETION.md)
+The current browser workspace uses BM25 and the Week 3 cosine gate at 0.375. [Windows startup](docs/LOCAL_BETA_GUIDE.md) · [Stable CLI guide](docs/STABLE_DEMO_GUIDE.md) · [Current completion report](docs/WEEK11_COMPLETION.md)
 
 ResearchLens searches local documents for passages relevant to a question and shows their citations. Week 1 established the search and evaluation baseline. Week 2 added richer document parsing, tokenizer-aware chunking, and a persistent index.
 
@@ -89,3 +89,9 @@ The browser workspace adds persistent collections, multi-file indexing, filters,
 ## Week 10 · Local engineering beta
 
 The local beta adds validated backups, cancellation and restart recovery. It passed 233 tests and all 353 retrieval comparisons. Human usability sessions are still pending. [Results](docs/WEEK10_RESULTS.md)
+
+## Week 11 · Citation integrity and long-document testing
+
+Export now checks saved page numbers and character ranges against the active passage. The [largest local trial](docs/WEEK11_CORPUS_BENCHMARK.md) indexed 1,895 passages across 30 documents. All three collections restored on the same laptop. [Second-machine testing](docs/WEEK11_EXTERNAL_SETUP.md) and [participant sessions](docs/WEEK11_PILOT_RESULTS.md) are still pending.
+
+The [cross-week checks](docs/CROSS_WEEK_CHECKS.md) compare release reports with archived research records and recalculate search percentiles. The integrated suite passed 248 tests, including 14 new checks for report integrity and output handling.

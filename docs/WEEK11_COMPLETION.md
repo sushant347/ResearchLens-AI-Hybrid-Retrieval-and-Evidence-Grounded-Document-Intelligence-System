@@ -1,6 +1,6 @@
 # Week 11 completion report
 
-**Developer-tested local passage search passes on this branch. External installation, portability and usability remain blocked.** One Windows laptop, zero second-machine runs and zero participant sessions. The Week 10 tag and main branch remain unchanged.
+**Developer-tested local passage search passed. External installation, portability and usability remain blocked.** One Windows laptop, zero second-machine runs and zero participant sessions. The Week 10 tag remains at c8fb392. The integrated main branch includes the Week 11 citation fix and [cross-week checks](CROSS_WEEK_CHECKS.md).
 
 ## What passed
 
