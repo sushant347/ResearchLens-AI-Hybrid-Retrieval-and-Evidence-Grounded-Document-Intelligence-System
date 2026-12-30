@@ -1,0 +1,3 @@
+In revision 1, Joan Reed manages the Quartz relay.
+In revision 2, Ivo Park manages the Quartz pump.
+In revision 3, Rina Lee manages the Quartz valve.
