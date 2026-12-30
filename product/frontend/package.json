@@ -7,15 +7,16 @@
     "test": "node journey.mjs"
   },
   "dependencies": {
+    "lucide-react": "0.577.0",
     "react": "19.2.4",
-    "react-dom": "19.2.4",
-    "lucide-react": "0.577.0"
+    "react-dom": "19.2.4"
   },
   "devDependencies": {
-    "typescript": "5.9.3",
-    "vite": "7.3.1",
     "@types/react": "19.2.7",
     "@types/react-dom": "19.2.3",
-    "playwright-core": "1.58.2"
+    "playwright-core": "1.58.2",
+    "prettier": "3.8.1",
+    "typescript": "5.9.3",
+    "vite": "7.3.1"
   }
 }
