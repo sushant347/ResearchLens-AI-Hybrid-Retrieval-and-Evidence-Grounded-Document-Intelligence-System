@@ -1,5 +1,7 @@
 # ResearchLens AI
 
+[Check the evidence across Weeks 1–11](docs/CROSS_WEEK_CHECKS.md) to verify the published datasets, archived runs and release measurements or compare a fresh local run.
+
 **Week 11 validation** covers long-document performance and saved citation integrity. Second-machine and participant checks remain pending. [Completion report](docs/WEEK11_COMPLETION.md) · [Benchmark](docs/WEEK11_CORPUS_BENCHMARK.md) · [Research summary](docs/RESEARCHLENS_RESEARCH_SUMMARY.md)
 
 **Week 10 local engineering beta** adds indexing cancellation, recovery and portable backups. [Start the beta](docs/LOCAL_BETA_GUIDE.md) · [Completion report](docs/WEEK10_COMPLETION.md) · [Capacity measurements](docs/WEEK10_RESULTS.md) · [Local privacy](docs/LOCAL_PRIVACY_BOUNDARIES.md)
