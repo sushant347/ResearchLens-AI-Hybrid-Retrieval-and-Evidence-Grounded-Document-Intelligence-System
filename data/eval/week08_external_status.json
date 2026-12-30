@@ -1,0 +1,14 @@
+{
+  "state": "blocked",
+  "basis": "Last confirmed Week 7 status. No new assignment or review evidence supplied.",
+  "candidate_eligible_for_promotion": false,
+  "custodian": null,
+  "reviewers": [],
+  "due_dates": null,
+  "adjudicator": null,
+  "exposed_rows": 303,
+  "signed_rows": 0,
+  "independent_test_received": false,
+  "external_run": null,
+  "protected_labels_accessed": false
+}

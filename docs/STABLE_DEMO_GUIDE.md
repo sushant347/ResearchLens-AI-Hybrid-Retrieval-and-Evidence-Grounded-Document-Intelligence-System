@@ -1,5 +1,9 @@
 # Local document search demo
 
+**Read the output as ranked excerpts.** The stable BM25 search uses a 0.375 cosine threshold. It returned excerpts for 138 of 163 unsupported questions in the [Week 8 comparison](WEEK08_RESULTS.md). Check the action, subject, scope and units in the original document before relying on a passage. An abstention means the search did not return evidence above the threshold. It cannot establish that a fact is absent.
+
+The separate Week 8 research command prints either an experimental cited answer with source offsets or insufficient evidence with a reason. It abstained on all 353 regression questions and should stay out of the stable workflow.
+
 Run from the repository root in PowerShell with Python 3.12. On a fresh machine, complete the [Week 2 corpus and model setup](../README.md) first. The examples use the existing local corpus, English OCR language files and trusted model cache.
 
 ```powershell
