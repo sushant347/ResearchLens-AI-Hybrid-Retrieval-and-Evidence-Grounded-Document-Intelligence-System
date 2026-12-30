@@ -71,7 +71,14 @@ def compatible(query, answer, excerpt, source):
             return False
     if re.search(r"\b(?:price|cost|fee|pay|salary)\b", query, re.I):
         return bool(CURRENCY.search(answer) and re.search(r"\d", answer))
-    if re.match(r"(?i)^(?:who|which person)\b", query):
+    person = re.match(r"^(?:who|which person)\s+(\w+)", query, re.I)
+    if person:
+        # Two models can agree on a person associated with a different action.
+        action = person[1].casefold()
+        if action in {"is", "are", "was", "were", "did", "does", "has", "had"}:
+            return False
+        if not re.search(r"\b" + re.escape(action) + r"\b", excerpt, re.I):
+            return False
         return bool(
             re.fullmatch(r"(?:Dr\. )?[A-Z][\w'-]+(?: [A-Z][\w'-]+){1,3}", answer)
         )

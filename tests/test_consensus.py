@@ -37,6 +37,7 @@ def test_signed_value_and_offsets():
         ("What is the fee?", "The fee covers 18 days.", "18"),
         ("What is the weight?", "The scale reads 7 cm.", "7 cm"),
         ("Who manages Cedar?", "Rita Smith manages Oak.", "Rita Smith"),
+        ("Who manages Cedar?", "Rita Smith visits Cedar.", "Rita Smith"),
         ("Who manages GH-1?", "Rita Smith manages GH-11.", "Rita Smith"),
         (
             "Who manages the shop?",
@@ -48,6 +49,12 @@ def test_signed_value_and_offsets():
 )
 def test_reject_misbinding(query, line, value):
     assert not verdict(query, [line], value)["accepted"]
+
+
+def test_person_and_action_match():
+    assert verdict("Who manages Cedar?", ["Rita Smith manages Cedar."], "Rita Smith")[
+        "accepted"
+    ]
 
 
 def test_null_and_structural_gates():
