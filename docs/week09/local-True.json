@@ -1,0 +1,10 @@
+{
+  "median_p95_ms": [
+    19.649599998956546,
+    34.76329000004625
+  ],
+  "requests": 30,
+  "index_seconds": 9.987185199999658,
+  "documents": 3,
+  "cached": true
+}
