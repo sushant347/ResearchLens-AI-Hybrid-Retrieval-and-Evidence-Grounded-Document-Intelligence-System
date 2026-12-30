@@ -77,10 +77,13 @@ def run(corpus, cases, keys, dev):
         start = perf_counter()
         hits = [c for c, _ in corpus.sparse.search(q, 3, **case.get("filters", {}))]
         retrieval = (perf_counter() - start) * 1000
-        cosine = gate.score(q, [SimpleNamespace(chunk=c) for c in hits])
         pool = discover(
             corpus.readers, q, hits, second=any(k.startswith("E5") for k in keys)
         )
+        if not dev:
+            normal, times = timed(corpus, q, hits, pool, keys[0], retrieval)
+            times["wall_ms"] = (perf_counter() - start) * 1000
+        cosine = gate.score(q, [SimpleNamespace(chunk=c) for c in hits])
         row = {
             "id": case["id"],
             "family": case.get("family"),
@@ -96,7 +99,9 @@ def run(corpus, cases, keys, dev):
             "retrieved": bool(gold) and retrieved(hits, gold)["complete"],
         }
         for key in keys:
-            answer, timing = timed(corpus, q, hits, pool, key, retrieval)
+            answer, timing = (
+                timed(corpus, q, hits, pool, key, retrieval) if dev else (normal, times)
+            )
             row[key] = {**measure(case, answer), **timing}
         oracle = [c for c in corpus.vector.chunks if any(found(c, g) for g in gold)]
         row["oracle_complete"] = bool(gold) and retrieved(oracle, gold)["complete"]
@@ -154,7 +159,9 @@ def main():
         print(json.dumps(result, indent=2))
         return
     meta = {
-        "commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+        "commit": subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], text=True
+        ).strip(),
         "files": files,
         "reader_load_s": load,
         "threads": readers.first.torch.get_num_threads(),

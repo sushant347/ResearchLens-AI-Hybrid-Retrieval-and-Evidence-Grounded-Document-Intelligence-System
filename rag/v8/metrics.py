@@ -81,7 +81,7 @@ def inject(case, chunks):
                 }
             )
         lists.append(entries)
-    return {"first": {"slots": slots, "candidates": lists, "error": None}}
+    return {"first": {"slots": slots, "candidates": lists, "error": None, "wall_ms": 0}}
 
 
 def choose(rows, settings):
