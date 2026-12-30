@@ -75,7 +75,7 @@ At each DPI, both transcripts matched the reference. The mixed-page extraction i
 
 ## Reproduce
 
-Use the [Week 2 setup and fixture commands](../../README.md#week-2-document-intelligence) first. Run from the project root in PowerShell with the OCR language data available for the expanded run.
+Use the [Week 2 setup and fixture commands](../../docs/RESEARCH_CLI.md#week-2-document-intelligence) first. Run from the project root in PowerShell with the OCR language data available for the expanded run.
 
 ```powershell
 $env:OMP_NUM_THREADS = '4'

@@ -4,7 +4,7 @@
 
 ## Merge and verification
 
-- Source branch `week-04-retrieval-optimization`, commit `e709c32` (the source commit labels itself partial).
+- Source snapshot [`e709c32`](https://github.com/sushant347/ResearchLens-AI-Hybrid-Retrieval-and-Evidence-Grounded-Document-Intelligence-System/tree/e709c328cd0a78ba712fbee15d1c6176a26c10b0) (the source commit labels itself partial).
 - Integration merge `af33161` based on the published GitHub main.
 - The merge introduced 30 changed paths and completed without conflicts. The Week 1–3 entry points, modules, existing tests, dependency locks and frozen benchmark files checked against the published Week 3 branch are identical.
 - Independently ran `python -m pytest -q` in the project virtual environment. **76 tests passed** (54 earlier tests and 22 additional cases). `pip check` reported no broken requirements.

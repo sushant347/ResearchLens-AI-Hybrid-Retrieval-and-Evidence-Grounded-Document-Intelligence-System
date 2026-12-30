@@ -2,7 +2,7 @@
 
 **GO for developer-tested local passage search on the documented setup.** Human usability validation remains blocked. No public deployment is included.
 
-Branch `week-10-local-beta-validation` starts at 455cabb. The tested code revision is 64ca1d2. The release snapshot is identified by `v0.2.0-local-beta`.
+The [Week 10 milestone](MILESTONES.md) starts at 455cabb. The tested code revision is 64ca1d2. The release snapshot is identified by `v0.2.0-local-beta`.
 
 [Start and restore](LOCAL_BETA_GUIDE.md) · [Performance and regression results](WEEK10_RESULTS.md) · [Pilot status](WEEK10_PILOT_RESULTS.md) · [Privacy](LOCAL_PRIVACY_BOUNDARIES.md)
 

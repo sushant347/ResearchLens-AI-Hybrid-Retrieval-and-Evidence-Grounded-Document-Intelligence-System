@@ -6,7 +6,7 @@
 
 ## Delivered
 
-The branch week-09-citation-first-search-mvp starts from Week 8 commit 3281cb2. The final interface change is ccc07bd, browser coverage is at a8e6601 and test evidence is at e59f8f3. The earlier research code, evaluation data, configurations, archives and Python lock were left intact.
+The [Week 9 milestone](MILESTONES.md) builds on Week 8 commit 3281cb2. The final interface change is ccc07bd, browser coverage is at a8e6601 and test evidence is at e59f8f3. The earlier research code, evaluation data, configurations, archives and Python lock were left intact.
 
 | Area | Implementation |
 |---|---|

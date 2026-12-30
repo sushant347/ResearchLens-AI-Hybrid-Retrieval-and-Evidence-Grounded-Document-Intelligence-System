@@ -59,7 +59,7 @@ The 220-token windows stayed the control because they offered the best developme
 
 ## Reproduce
 
-Use the [Week 3 setup instructions](../../README.md#week-3-hybrid-retrieval) and configure English OCR as in Week 2. Run these commands from the repository root in PowerShell.
+Use the [Week 3 setup instructions](../../docs/RESEARCH_CLI.md#week-3-hybrid-retrieval) and configure English OCR as in Week 2. Run these commands from the repository root in PowerShell.
 
 ```powershell
 $python = '.\.venv\Scripts\python.exe'

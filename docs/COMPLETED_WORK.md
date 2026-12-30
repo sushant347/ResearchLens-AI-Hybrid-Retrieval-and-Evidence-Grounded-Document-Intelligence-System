@@ -2,7 +2,7 @@
 
 This record covers Weeks 1–3. Follow the later experiments through [Week 4 stabilization](WEEK04_STABILIZATION_REPORT.md), [Week 5 recovery](WEEK05_COMPLETION.md) and [Week 6 structural validation](WEEK06_COMPLETION.md).
 
-ResearchLens AI is a local document search and question-answering project. Across three weeks it progressed from exact dense retrieval with page citations to structured document ingestion, then to a comparison of lexical, dense, and hybrid search. The current branch is `week-03-hybrid-retrieval`. The final verification passed **54 tests**.
+ResearchLens AI is a local document search and question-answering project. Across three weeks it progressed from exact dense retrieval with page citations to structured document ingestion, then to a comparison of lexical, dense, and hybrid search. Verification at the Week 3 milestone passed **54 tests**.
 
 ## Week 1 · Cited document search
 
@@ -63,7 +63,7 @@ $env:HF_HOME = Join-Path (Get-Location) '.cache/huggingface'
 
 ## Git handoff
 
-The development history is preserved on `main` (Week 1, `ce21c2c`), `week-02-document-intelligence` (Week 2, `58bdc7f`), and `week-03-hybrid-retrieval` (Week 3, `30b8e27`). The separate `researchlens-retrospective` branch (`dcf22db`) has the same final files as the Week 3 development branch. Its 20 commit messages identify the dates as retrospective.
+The original Week 1–3 development and publication commits remain reachable from `main`. The two Week 3 snapshots contain the same files. The retrospective series contains 20 commits.
 
 | Milestone | Retrospective dates | Commits |
 |---|---|---:|
@@ -71,6 +71,6 @@ The development history is preserved on `main` (Week 1, `ce21c2c`), `week-02-doc
 | Week 2 | October 26–November 1, 2026 | 7 |
 | Week 3 | November 2–8, 2026 | 7 |
 
-[Week 1 branch](https://github.com/sushant347/ResearchLens-AI-Hybrid-Retrieval-and-Evidence-Grounded-Document-Intelligence-System/tree/week-01-baseline) · [Week 2 branch](https://github.com/sushant347/ResearchLens-AI-Hybrid-Retrieval-and-Evidence-Grounded-Document-Intelligence-System/tree/week-02-document-intelligence) · [Week 3 branch](https://github.com/sushant347/ResearchLens-AI-Hybrid-Retrieval-and-Evidence-Grounded-Document-Intelligence-System/tree/week-03-hybrid-retrieval)
+[Browse the original and published milestones](MILESTONES.md)
 
 Generated indexes, databases, and benchmark output remain local under the ignored `artifacts/` directory.
