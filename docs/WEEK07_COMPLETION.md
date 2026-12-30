@@ -21,6 +21,8 @@ The [experimental runner](../evaluate_consensus.py) tries a second reader and de
 
 [Full comparison](WEEK07_RESULTS.md) · [Setup and replay](WEEK07_READER_REPLAY.md) · [Predictions and checksums](week07_consensus_runs.zip)
 
+Merge d78c5d4 matched the Week 7 branch tree at 29fb2f5. All 196 tests passed in 25.20 seconds with real model checks enabled. The dependency check passed. The archive test verified 12 file checksums, the frozen selection, the seven suite counts and preservation of prior decisions outside eligible abstentions.
+
 ### Next work in priority order
 
 1. Build fresh development examples that vary the subject, quantity, units and requested action independently. Require evidence for each before accepting an answer. Repeat the unsupported checks before considering promotion.
