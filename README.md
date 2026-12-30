@@ -1,5 +1,7 @@
 # ResearchLens AI
 
+**Week 10 local engineering beta** adds indexing cancellation, recovery and portable backups. [Start the beta](docs/LOCAL_BETA_GUIDE.md) · [Completion report](docs/WEEK10_COMPLETION.md) · [Capacity measurements](docs/WEEK10_RESULTS.md) · [Local privacy](docs/LOCAL_PRIVACY_BOUNDARIES.md)
+
 ## Local document search and evidence explorer
 
 Create collections, search PDF, DOCX and TXT sources, inspect highlighted passages and export saved citations. The browser interface runs locally. Results may be relevant without answering the question.

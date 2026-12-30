@@ -1,6 +1,6 @@
-# ResearchLens AI · Weeks 1–9
+# ResearchLens AI · Weeks 1–10
 
-The current browser workspace uses BM25 and the Week 3 cosine gate at 0.375. [Windows startup](docs/WEEK09_PRODUCT_GUIDE.md) · [Stable CLI guide](docs/STABLE_DEMO_GUIDE.md) · [Current completion report](docs/WEEK09_COMPLETION.md)
+The current browser workspace uses BM25 and the Week 3 cosine gate at 0.375. [Windows startup](docs/LOCAL_BETA_GUIDE.md) · [Stable CLI guide](docs/STABLE_DEMO_GUIDE.md) · [Current completion report](docs/WEEK10_COMPLETION.md)
 
 ResearchLens searches local documents for passages relevant to a question and shows their citations. Week 1 established the search and evaluation baseline. Week 2 added richer document parsing, tokenizer-aware chunking, and a persistent index.
 
@@ -85,3 +85,7 @@ The new clause and table verifier answered all 30 supported development cases bu
 ## Week 9 · Local evidence explorer
 
 The browser workspace adds persistent collections, multi-file indexing, filters, source previews, bookmark management and JSON export. The service matched the stable CLI on all 353 exposed rows. Ranked passages appeared for 138/163 unsupported questions, so the interface keeps excerpts separate from verified answers. [Results](docs/WEEK09_RESULTS.md)
+
+## Week 10 · Local engineering beta
+
+The local beta adds validated backups, cancellation and restart recovery. It passed 233 tests and all 353 retrieval comparisons. Human usability sessions are still pending. [Results](docs/WEEK10_RESULTS.md)
