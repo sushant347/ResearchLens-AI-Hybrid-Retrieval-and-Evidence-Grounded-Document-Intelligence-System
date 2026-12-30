@@ -95,7 +95,12 @@ class Workspace(Jobs):
         for key in dict.fromkeys(selection.ids):
             mark = find(c["bookmarks"], key)
             loc = Locator(**{k: mark[k] for k in Locator.model_fields})
-            if self.context(c, loc)["quote"] != mark["passage"]:
+            quote = self.context(c, loc)["quote"]
+            hit = self.active(c)[0].by_id[loc.chunk_id]
+            if quote != mark["passage"] or any(
+                mark[field] != getattr(hit, field)
+                for field in ("page", "page_kind", "start", "end")
+            ):
                 raise Problem("Stale saved excerpt.", 409)
             marks.append(mark)
         return {
