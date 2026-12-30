@@ -27,6 +27,8 @@ import { Library } from "./Library";
 import "./style.css";
 
 function App() {
+  const [unavailable, setUnavailable] = useState(0);
+  const [stopping, setStopping] = useState(false);
   const [all, list] = useState<Collection[]>([]),
     [c, current] = useState<Collection | null>(null);
   const [loading, lock] = useState(true),
@@ -46,6 +48,9 @@ function App() {
   const indexing = !!c && ["queued", "indexing"].includes(c.status);
   const ready = c && ["ready", "partial"].includes(c.status);
   const busy = loading || indexing;
+  useEffect(() => {
+    if (!indexing) setStopping(false);
+  }, [indexing]);
   const mark = c?.bookmarks.find(
     (b) => b.chunk_id === hit?.chunk_id && b.revision === hit?.revision,
   );
@@ -61,6 +66,8 @@ function App() {
     tab(false);
   }
   async function refresh(id = c?.id) {
+    const health = await fetch("/api/health").catch(() => null);
+    if (health?.ok) setUnavailable((await health.json()).unavailable);
     const a = await api<Collection[]>();
     list(a);
     const active = a.find((v) => v.id === id) || a[0];
@@ -89,6 +96,14 @@ function App() {
     }
   }, [indexing, loading, c]);
   async function edit(action: string, id?: string) {
+    if (action === "cancel") {
+      await work(async () => {
+        await api(base + "/cancel", "POST");
+        setStopping(true);
+        await refresh();
+      });
+      return;
+    }
     if (action === "new" || action === "rename") {
       mode(action);
       dialog.current?.showModal();
@@ -190,11 +205,19 @@ function App() {
             })
           }
           busy={busy}
-          progress={progress}
+          progress={
+            stopping && indexing ? "Stopping after the active step…" : progress
+          }
           edit={edit}
           upload={upload}
         />
         <main>
+          {unavailable > 0 && (
+            <p role="alert">
+              {unavailable} collection(s) could not be read. Originals are
+              preserved. Check the storage folder or restore a backup.
+            </p>
+          )}
           <nav>
             <button
               disabled={loading}
@@ -239,8 +262,14 @@ function App() {
                   : "Create your first collection"}
               </h1>
               <p>
-                Group documents by topic, find passages and save citations with
-                their source context.
+                Add PDF, DOCX or TXT files, wait for indexing, then search for
+                passages and check each source before citing it.
+              </p>
+              <p>
+                <small>
+                  Files and saved searches stay on this computer, unencrypted.
+                  Results can be related without answering your question.
+                </small>
               </p>
               <button
                 disabled={loading}
@@ -371,7 +400,7 @@ function App() {
                       </h3>
                       <p>
                         {results
-                          ? "Try fewer keywords or clear a filter."
+                          ? "A missing result doesn’t rule out a fact. Try fewer keywords or clear a filter."
                           : ready
                             ? "Search across the indexed sources in this collection."
                             : "Use the sources panel to add and index your files."}

@@ -118,6 +118,28 @@ export function Library({
                       ? "Partial index · check warnings"
                       : c.status)}
           </p>
+          {["queued", "indexing"].includes(c.status) && (
+            <>
+              <progress
+                aria-label="Sources processed"
+                value={c.done || 0}
+                max={c.documents.length || 1}
+              />
+              <button
+                className="outline"
+                disabled={!!progress}
+                onClick={() => edit("cancel")}
+              >
+                Stop indexing
+              </button>
+            </>
+          )}
+          {c.status === "partial" && (
+            <p>
+              Only readable pages are searchable. Check the warnings below, then
+              retry indexing.
+            </p>
+          )}
           {c.error && <p className="error">{c.error}</p>}
           {["pending", "failed"].includes(c.status) && (
             <button
