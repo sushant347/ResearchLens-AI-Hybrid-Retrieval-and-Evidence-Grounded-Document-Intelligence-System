@@ -1,5 +1,25 @@
 # Week 7 results
 
+## Two-reader follow-up
+
+The [frozen experiment](WEEK07_READER_REPLAY.md) ran on 353 rows. The original column uses the same questions and corpus as the candidate. Week 4 original includes only test cases because its development split informed selection. Cited coverage requires every labelled source, page and phrase. The oracle supplies matching chunks for supported questions. The last column measures wall time per normal query including both readers when invoked, excluding index construction and oracle work.
+
+| Set | Original | Candidate | Candidate oracle | Unsupported accepted | Median ms |
+|---|---:|---:|---:|---:|---:|
+| Week 4 test | 16/18 | 16/18 | 16/18 | 0/12 | 112 |
+| Paraphrase | 6/10 | 7/10 | 8/10 | 1/6 | 529 |
+| Week 4 confirmation | 11/12 | 12/12 | 12/12 | 1/12 | 200 |
+| Historical | 3/20 | 3/20 | 3/20 | 0/3 | 864 |
+| Week 5 exposed | 60/60 | 60/60 | 60/60 | 20/60 | 209 |
+| Week 6 development | 39/40 | 39/40 | 39/40 | 0/40 | 86 |
+| Week 7 development | 30/30 | 30/30 | 30/30 | 0/30 | 82 |
+
+The two additional cited successes were watering frequency and a weight. The control accepted 0/163 unsupported questions. The candidate accepted 22/163. It returned a schedule for water volume, identified a depot manager for an unrelated archive and sometimes supplied colors for height. Historical q15 was accepted without the required evidence. The Week 5 exact score remained 44/60. Its 16 unit differences are included in the runner's insufficient count even though citations were present.
+
+Historical coverage and oracle estimates were both 15% (Wilson 95% interval 5.2–36.0%). Paraphrase estimates were 70% (39.7–89.2%) and 80% (49.0–94.3%) respectively. Related templates and prior exposure limit interpretation. These runs do not justify changing the default.
+
+## Original Week 7 study
+
 **Extractive NO-GO. Independent validation and generation blocked.** The development gain did not carry over to the historical or paraphrase diagnostics. No blind score or independent claim rating exists.
 
 [Raw runs and SHA-256 manifest](week07_runs.zip) · [Baseline and failure inventory](WEEK07_BASELINE.md) · [Protocol](WEEK07_PROTOCOL.md)

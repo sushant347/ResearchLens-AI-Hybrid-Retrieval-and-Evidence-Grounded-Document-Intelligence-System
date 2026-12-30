@@ -4,7 +4,31 @@
 
 [Results and timings](WEEK07_RESULTS.md) · [Failure inventory](WEEK07_BASELINE.md) · [Review handoff](WEEK07_HANDOFF.md) · [Archived predictions](week07_runs.zip)
 
-## What shipped
+## December 30 follow-up
+
+**The 90% target remains open.** Historical cited coverage held at 15%. Paraphrase coverage rose from 60% to 70%. The two-reader experiment also accepted 22 of 163 unsupported questions (13.5%, above the 5% limit). Keep the original behavior in the demo and Week 7 CLI.
+
+| Diagnostic | Prior cited | Two readers | Prior oracle | Two-reader oracle | 90% target |
+|---|---:|---:|---:|---:|---:|
+| Historical | 3/20 | 3/20 | 3/20 | 3/20 | 18/20 |
+| Paraphrase | 6/10 | 7/10 | 7/10 | 8/10 | 9/10 |
+
+The oracle supplies labelled passages directly. Historical coverage still needs 15 additional successes. Paraphrase needs two more with normal retrieval and one more with labelled passages. These are exposed diagnostics. No independent accuracy claim is available.
+
+### What changed
+
+The [experimental runner](../evaluate_consensus.py) tries a second reader and dense retrieval only after eligible unanswered questions. The first development attempt confused installation with calibration. Requiring the requested action in person lookups fixed that development error. The revised candidate covered 19/28 supported development cases against 16/28 previously and rejected all 14 unsupported cases. Margins 0 and 3 tied. The [protocol](WEEK07_READER_PROTOCOL.md) selected 3, frozen in d39f343 before regression. No settings changed in response to the regression results.
+
+[Full comparison](WEEK07_RESULTS.md) · [Setup and replay](WEEK07_READER_REPLAY.md) · [Predictions and checksums](week07_consensus_runs.zip)
+
+### Next work in priority order
+
+1. Build fresh development examples that vary the subject, quantity, units and requested action independently. Require evidence for each before accepting an answer. Repeat the unsupported checks before considering promotion.
+2. Address historical interpretation first. Eight misses failed reader agreement, five bypassed the fallback, three failed relation or scope checks and one accepted answer lacked the required citation. Evaluate section context and multi-part evidence on new development data.
+3. Measure retrieval and reading separately for paraphrases. One of the three remaining misses recovered with the oracle. Use independently written variants for the next decision.
+4. Assign the custodian and reviewer described below. Keep private labels out of development. Generation still needs a running local model and separate claim review.
+
+## Original Week 7 implementation
 
 - Started from Week 6 commit 29050c7. Verified all 19 archived checksums and replayed the real CPU baseline in a separate output directory.
 - Added [grouped-header handling](../rag/v7/hierarchy.py) over the existing index. Supported inputs retain column and row paths, parent offsets, cleaned page coordinates and source hashes. DOCX merge positions are checked against the document. Logical TXT and DOCX use page 1.

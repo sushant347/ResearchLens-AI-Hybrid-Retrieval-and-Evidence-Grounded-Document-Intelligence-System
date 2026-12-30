@@ -74,4 +74,6 @@ The experimental branch adds table coordinates, source offsets, section scope an
 
 ## Week 7 · Evidence completeness
 
+The [two-reader follow-up](docs/WEEK07_COMPLETION.md) raised paraphrase coverage to 7/10 and its oracle to 8/10. Historical coverage remained 3/20. With 22/163 unsupported acceptances the new experiment stays opt-in. The stable demo is unchanged.
+
 The experimental verifier handles grouped headers, explicit definitions, nearby aliases and two cited sections. It answered 30/30 supported development cases with 0/30 unsupported acceptances. Historical oracle coverage remained 3/20 and paraphrase oracle coverage remained 7/10. Independent evaluation is blocked pending human assignments. [Results](docs/WEEK07_RESULTS.md) · [Review handoff](docs/WEEK07_HANDOFF.md)
