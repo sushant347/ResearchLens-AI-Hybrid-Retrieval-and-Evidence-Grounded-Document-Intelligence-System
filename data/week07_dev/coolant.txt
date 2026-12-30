@@ -1,0 +1,6 @@
+1 Revision 2
+Table 1 Readings
+Station | Intake (C) | Intake (C)
+Code | Startup | Idle
+Jet-4 | -7 | -8
+Jet-2 | -10 | -12

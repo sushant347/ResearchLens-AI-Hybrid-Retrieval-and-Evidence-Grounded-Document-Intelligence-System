@@ -1,6 +1,6 @@
 # ResearchLens AI · Completed work
 
-For the following experimental milestone, see [Week 4 completion audit](WEEK04_COMPLETION.md).
+This record covers Weeks 1–3. Follow the later experiments through [Week 4 stabilization](WEEK04_STABILIZATION_REPORT.md), [Week 5 recovery](WEEK05_COMPLETION.md) and [Week 6 structural validation](WEEK06_COMPLETION.md).
 
 ResearchLens AI is a local document search and question-answering project. Across three weeks it progressed from exact dense retrieval with page citations to structured document ingestion, then to a comparison of lexical, dense, and hybrid search. The current branch is `week-03-hybrid-retrieval`. The final verification passed **54 tests**.
 

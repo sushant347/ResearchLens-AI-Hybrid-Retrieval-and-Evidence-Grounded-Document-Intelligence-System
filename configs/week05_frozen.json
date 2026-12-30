@@ -1,0 +1,62 @@
+{
+  "protocol": {
+    "model": "deepset/minilm-uncased-squad2",
+    "revision": "934656cdda79824eabf503ed56e15c01ddbdbe3f",
+    "embedding": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "manifest": "d9c30180c0321f9e0b3fee16e8ecbd1fdf9babcc33237cf5fad66993a9eb0401",
+    "code": {
+      "evaluate_v5.py": "f71173045118471fa0b97b490d7a7d94f3b865ee0397a432e75b449a014da919",
+      "rag/v5/answerability.py": "cddc7b8f311f79aa7abf18f315f4f2fd1f296db997261336fa3fd47a1d7494e9",
+      "rag/v5/baseline.py": "72f8131099a37f8c0969c4d6c524c38220aa295b1dadc7f686efef0f46f0f8ae",
+      "rag/v5/claims.py": "30c3c311ff766e9c0b9ece58c2089eb71a38cbf4b50d65408b39107173f37bf5",
+      "rag/v5/metrics.py": "4cf8c99a0a5465d82219fcbd2f65040282d47843e1936ed0c11e740612321d76",
+      "rag/v5/verifier.py": "4d458db8f31010c48078f755985cbc5798ad34bc0a08cf91961725ea92050a41",
+      "rag/v5/__init__.py": "3296c78642cd3031921478b774a280c2652256ae58a0584a4fc5ac55e1c6497c",
+      "requirements-week04-lock.txt": "5c95de1d43b3ef2a293c4e871fd9514e0eedbd0dfebfbfb9a02062c9ff611a85",
+      "configs/week04.json": "10c7fd29549cc467c8d3f06ee0a83780266dc87c56a685b7d5a11f6b57505cf6"
+    },
+    "top_k": 3,
+    "depth": 10
+  },
+  "budget": 256,
+  "margin": 6,
+  "selection_commit": "3a5446332b7ddee8a98703cbd5f815976cef69bf",
+  "eligible": [
+    [
+      -30,
+      0,
+      256,
+      -6
+    ],
+    [
+      -30,
+      0,
+      256,
+      -3
+    ],
+    [
+      -30,
+      0,
+      256,
+      0
+    ],
+    [
+      -30,
+      0,
+      384,
+      -6
+    ],
+    [
+      -30,
+      0,
+      384,
+      -3
+    ],
+    [
+      -30,
+      0,
+      384,
+      0
+    ]
+  ]
+}

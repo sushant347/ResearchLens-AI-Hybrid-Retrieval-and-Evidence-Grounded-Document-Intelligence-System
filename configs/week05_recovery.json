@@ -1,0 +1,23 @@
+{
+  "inputs": {
+    "configs/week05_frozen.json": "85e29229b1b4ebe09c6d637ceb9e1d6fc35e7e44bf0de7f97245c2d127c485dd",
+    "rag/recovery.py": "2ae122feaf04e9e8f2c3bc55ade869842160b4c11d612143cd5ca79d6596b330",
+    "evaluate_recovery.py": "8bc1eeffcd2c3eab001fc3733f79b8b43f9477782029bb8afa9aec96e5e6ddf1",
+    "data/eval/week05_recovery.json": "e3c60ed9a5232cbd43218f08310f8131e05178164c65484bf83ceb3cbda6246f",
+    "data/week05_recovery/atlas.txt": "ee6c35f8683e5f973660d73bace26bf9accf768c67dc31721c648cdd664bce9a",
+    "data/week05_recovery/beacon.txt": "46d4a86251962829b5bd957a62fd79616d349a6b55c2c0dca5f5817b228a342d",
+    "data/week05_recovery/dunes.txt": "9b7b2d71722d932191c182ad4cf0c88843cee47ae0b880564fbf8dd345f52d3e"
+  },
+  "margin": 6,
+  "eligible": [
+    [
+      -15,
+      -3
+    ],
+    [
+      -15,
+      -6
+    ]
+  ],
+  "commit": "9b0e527418fa2304a02a7029ba8af885e8988d30"
+}

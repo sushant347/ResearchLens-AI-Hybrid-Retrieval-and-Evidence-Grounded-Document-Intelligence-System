@@ -1,0 +1,1778 @@
+[
+  {
+    "id": "test-001",
+    "family": "saffron",
+    "split": "test",
+    "category": "paraphrase",
+    "question": "How many loaves can fit in the Saffron bakery?",
+    "answerable": true,
+    "expected_answer": "64",
+    "required_evidence": [
+      {
+        "source": "saffron.docx",
+        "page": 1,
+        "phrase": "The Saffron bakery holds 64 individual loaves.",
+        "evidence_id": "saffron:p1:f0"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-002",
+    "family": "saffron",
+    "split": "test",
+    "category": "paraphrase",
+    "question": "Who oversees the Saffron bakery?",
+    "answerable": true,
+    "expected_answer": "Kim Stark",
+    "required_evidence": [
+      {
+        "source": "saffron.docx",
+        "page": 1,
+        "phrase": "Kim Stark manages the Saffron bakery.",
+        "evidence_id": "saffron:p1:f1"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-003",
+    "family": "saffron",
+    "split": "test",
+    "category": "paraphrase",
+    "question": "What does icing cost at the Saffron bakery?",
+    "answerable": true,
+    "expected_answer": "36",
+    "required_evidence": [
+      {
+        "source": "saffron.docx",
+        "page": 1,
+        "phrase": "The Saffron bakery icing fee is 36 dollars.",
+        "evidence_id": "saffron:p1:f3"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-004",
+    "family": "saffron",
+    "split": "test",
+    "category": "paraphrase",
+    "question": "Which hue is the tray at the Saffron bakery?",
+    "answerable": true,
+    "expected_answer": "red",
+    "required_evidence": [
+      {
+        "source": "saffron.docx",
+        "page": 1,
+        "phrase": "The Saffron bakery tray is red.",
+        "evidence_id": "saffron:p1:f4"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-005",
+    "family": "saffron",
+    "split": "test",
+    "category": "date",
+    "question": "When does the Saffron bakery permit expire?",
+    "answerable": true,
+    "expected_answer": "May 1, 2031",
+    "required_evidence": [
+      {
+        "source": "saffron.docx",
+        "page": 1,
+        "phrase": "The Saffron bakery permit expires on May 1, 2031.",
+        "evidence_id": "saffron:p1:f7"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-006",
+    "family": "saffron",
+    "split": "test",
+    "category": "unit",
+    "question": "How tall is the tray at the Saffron bakery?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "No height recorded"
+  },
+  {
+    "id": "test-007",
+    "family": "saffron",
+    "split": "test",
+    "category": "relation",
+    "question": "Who authorized icing at the Saffron bakery?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "No approver named"
+  },
+  {
+    "id": "test-008",
+    "family": "saffron",
+    "split": "test",
+    "category": "conflict",
+    "question": "What was the confirmed duration in minutes of the inspection at the Saffron bakery?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Conflicting inspection logs"
+  },
+  {
+    "id": "test-009",
+    "family": "saffron",
+    "split": "test",
+    "category": "identifier",
+    "question": "Is the Saffron bakery voucher XY-230 valid?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Unknown voucher"
+  },
+  {
+    "id": "test-010",
+    "family": "saffron",
+    "split": "test",
+    "category": "partial",
+    "question": "What is the Saffron bakery icing fee and how much is charged for late returns?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Late charge absent"
+  },
+  {
+    "id": "test-011",
+    "family": "orbit",
+    "split": "test",
+    "category": "paraphrase",
+    "question": "How many planes can fit in the Orbit hangar?",
+    "answerable": true,
+    "expected_answer": "15",
+    "required_evidence": [
+      {
+        "source": "orbit.txt",
+        "page": 1,
+        "phrase": "The Orbit hangar holds 15 individual planes.",
+        "evidence_id": "orbit:p1:f0"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-012",
+    "family": "orbit",
+    "split": "test",
+    "category": "paraphrase",
+    "question": "Who oversees the Orbit hangar?",
+    "answerable": true,
+    "expected_answer": "Ava Kent",
+    "required_evidence": [
+      {
+        "source": "orbit.txt",
+        "page": 1,
+        "phrase": "Ava Kent manages the Orbit hangar.",
+        "evidence_id": "orbit:p1:f1"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-013",
+    "family": "orbit",
+    "split": "test",
+    "category": "paraphrase",
+    "question": "What does fueling cost at the Orbit hangar?",
+    "answerable": true,
+    "expected_answer": "97",
+    "required_evidence": [
+      {
+        "source": "orbit.txt",
+        "page": 1,
+        "phrase": "The Orbit hangar fueling fee is 97 dollars.",
+        "evidence_id": "orbit:p1:f3"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-014",
+    "family": "orbit",
+    "split": "test",
+    "category": "paraphrase",
+    "question": "Which hue is the hose at the Orbit hangar?",
+    "answerable": true,
+    "expected_answer": "green",
+    "required_evidence": [
+      {
+        "source": "orbit.txt",
+        "page": 1,
+        "phrase": "The Orbit hangar hose is green.",
+        "evidence_id": "orbit:p1:f4"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-015",
+    "family": "orbit",
+    "split": "test",
+    "category": "polarity",
+    "question": "Does the Orbit hangar permit smoking?",
+    "answerable": true,
+    "expected_answer": "No",
+    "required_evidence": [
+      {
+        "source": "orbit.txt",
+        "page": 1,
+        "phrase": "The Orbit hangar does not allow smoking.",
+        "evidence_id": "orbit:p1:f5"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-016",
+    "family": "orbit",
+    "split": "test",
+    "category": "unit",
+    "question": "How tall is the hose at the Orbit hangar?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "No height recorded"
+  },
+  {
+    "id": "test-017",
+    "family": "orbit",
+    "split": "test",
+    "category": "relation",
+    "question": "Who authorized fueling at the Orbit hangar?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "No approver named"
+  },
+  {
+    "id": "test-018",
+    "family": "orbit",
+    "split": "test",
+    "category": "conflict",
+    "question": "What was the confirmed duration in minutes of the inspection at the Orbit hangar?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Conflicting inspection logs"
+  },
+  {
+    "id": "test-019",
+    "family": "orbit",
+    "split": "test",
+    "category": "identifier",
+    "question": "Is the Orbit hangar voucher XY-231 valid?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Unknown voucher"
+  },
+  {
+    "id": "test-020",
+    "family": "orbit",
+    "split": "test",
+    "category": "partial",
+    "question": "What is the Orbit hangar fueling fee and how much is charged for late returns?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Late charge absent"
+  },
+  {
+    "id": "test-021",
+    "family": "copper",
+    "split": "test",
+    "category": "paraphrase",
+    "question": "How many skaters can fit in the Copper rink?",
+    "answerable": true,
+    "expected_answer": "44",
+    "required_evidence": [
+      {
+        "source": "copper.docx",
+        "page": 1,
+        "phrase": "The Copper rink holds 44 individual skaters.",
+        "evidence_id": "copper:p1:f0"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-022",
+    "family": "copper",
+    "split": "test",
+    "category": "paraphrase",
+    "question": "Who oversees the Copper rink?",
+    "answerable": true,
+    "expected_answer": "Roy Hill",
+    "required_evidence": [
+      {
+        "source": "copper.docx",
+        "page": 1,
+        "phrase": "Roy Hill manages the Copper rink.",
+        "evidence_id": "copper:p1:f1"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-023",
+    "family": "copper",
+    "split": "test",
+    "category": "paraphrase",
+    "question": "What does coaching cost at the Copper rink?",
+    "answerable": true,
+    "expected_answer": "29",
+    "required_evidence": [
+      {
+        "source": "copper.docx",
+        "page": 1,
+        "phrase": "The Copper rink coaching fee is 29 dollars.",
+        "evidence_id": "copper:p1:f3"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-024",
+    "family": "copper",
+    "split": "test",
+    "category": "paraphrase",
+    "question": "Which hue is the whistle at the Copper rink?",
+    "answerable": true,
+    "expected_answer": "blue",
+    "required_evidence": [
+      {
+        "source": "copper.docx",
+        "page": 1,
+        "phrase": "The Copper rink whistle is blue.",
+        "evidence_id": "copper:p1:f4"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-025",
+    "family": "copper",
+    "split": "test",
+    "category": "multipart",
+    "question": "Who manages the Copper rink and what is the Copper rink coaching fee?",
+    "answerable": true,
+    "expected_answer": [
+      "Roy Hill",
+      "29"
+    ],
+    "required_evidence": [
+      {
+        "source": "copper.docx",
+        "page": 1,
+        "phrase": "Roy Hill manages the Copper rink.",
+        "evidence_id": "copper:p1:f1"
+      },
+      {
+        "source": "copper.docx",
+        "page": 1,
+        "phrase": "The Copper rink coaching fee is 29 dollars.",
+        "evidence_id": "copper:p1:f3"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-026",
+    "family": "copper",
+    "split": "test",
+    "category": "unit",
+    "question": "How tall is the whistle at the Copper rink?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "No height recorded"
+  },
+  {
+    "id": "test-027",
+    "family": "copper",
+    "split": "test",
+    "category": "relation",
+    "question": "Who authorized coaching at the Copper rink?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "No approver named"
+  },
+  {
+    "id": "test-028",
+    "family": "copper",
+    "split": "test",
+    "category": "conflict",
+    "question": "What was the confirmed duration in minutes of the inspection at the Copper rink?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Conflicting inspection logs"
+  },
+  {
+    "id": "test-029",
+    "family": "copper",
+    "split": "test",
+    "category": "identifier",
+    "question": "Is the Copper rink voucher XY-232 valid?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Unknown voucher"
+  },
+  {
+    "id": "test-030",
+    "family": "copper",
+    "split": "test",
+    "category": "partial",
+    "question": "What is the Copper rink coaching fee and how much is charged for late returns?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Late charge absent"
+  },
+  {
+    "id": "test-031",
+    "family": "fern",
+    "split": "test",
+    "category": "paraphrase",
+    "question": "How many trees can fit in the Fern orchard?",
+    "answerable": true,
+    "expected_answer": "95",
+    "required_evidence": [
+      {
+        "source": "fern.txt",
+        "page": 1,
+        "phrase": "The Fern orchard holds 95 individual trees.",
+        "evidence_id": "fern:p1:f0"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-032",
+    "family": "fern",
+    "split": "test",
+    "category": "paraphrase",
+    "question": "Who oversees the Fern orchard?",
+    "answerable": true,
+    "expected_answer": "Dean Park",
+    "required_evidence": [
+      {
+        "source": "fern.txt",
+        "page": 1,
+        "phrase": "Dean Park manages the Fern orchard.",
+        "evidence_id": "fern:p1:f1"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-033",
+    "family": "fern",
+    "split": "test",
+    "category": "paraphrase",
+    "question": "What does pruning cost at the Fern orchard?",
+    "answerable": true,
+    "expected_answer": "55",
+    "required_evidence": [
+      {
+        "source": "fern.txt",
+        "page": 1,
+        "phrase": "The Fern orchard pruning fee is 55 dollars.",
+        "evidence_id": "fern:p1:f3"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-034",
+    "family": "fern",
+    "split": "test",
+    "category": "paraphrase",
+    "question": "Which hue is the ladder at the Fern orchard?",
+    "answerable": true,
+    "expected_answer": "orange",
+    "required_evidence": [
+      {
+        "source": "fern.txt",
+        "page": 1,
+        "phrase": "The Fern orchard ladder is orange.",
+        "evidence_id": "fern:p1:f4"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-035",
+    "family": "fern",
+    "split": "test",
+    "category": "date",
+    "question": "When does the Fern orchard permit expire?",
+    "answerable": true,
+    "expected_answer": "May 4, 2031",
+    "required_evidence": [
+      {
+        "source": "fern.txt",
+        "page": 1,
+        "phrase": "The Fern orchard permit expires on May 4, 2031.",
+        "evidence_id": "fern:p1:f7"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-036",
+    "family": "fern",
+    "split": "test",
+    "category": "unit",
+    "question": "How tall is the ladder at the Fern orchard?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "No height recorded"
+  },
+  {
+    "id": "test-037",
+    "family": "fern",
+    "split": "test",
+    "category": "relation",
+    "question": "Who authorized pruning at the Fern orchard?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "No approver named"
+  },
+  {
+    "id": "test-038",
+    "family": "fern",
+    "split": "test",
+    "category": "conflict",
+    "question": "What was the confirmed duration in minutes of the inspection at the Fern orchard?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Conflicting inspection logs"
+  },
+  {
+    "id": "test-039",
+    "family": "fern",
+    "split": "test",
+    "category": "identifier",
+    "question": "Is the Fern orchard voucher XY-233 valid?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Unknown voucher"
+  },
+  {
+    "id": "test-040",
+    "family": "fern",
+    "split": "test",
+    "category": "partial",
+    "question": "What is the Fern orchard pruning fee and how much is charged for late returns?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Late charge absent"
+  },
+  {
+    "id": "test-041",
+    "family": "plover",
+    "split": "test",
+    "category": "paraphrase",
+    "question": "How many yachts can fit in the Plover marina?",
+    "answerable": true,
+    "expected_answer": "37",
+    "required_evidence": [
+      {
+        "source": "plover.docx",
+        "page": 1,
+        "phrase": "The Plover marina holds 37 individual yachts.",
+        "evidence_id": "plover:p1:f0"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-042",
+    "family": "plover",
+    "split": "test",
+    "category": "paraphrase",
+    "question": "Who oversees the Plover marina?",
+    "answerable": true,
+    "expected_answer": "Nina Paul",
+    "required_evidence": [
+      {
+        "source": "plover.docx",
+        "page": 1,
+        "phrase": "Nina Paul manages the Plover marina.",
+        "evidence_id": "plover:p1:f1"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-043",
+    "family": "plover",
+    "split": "test",
+    "category": "paraphrase",
+    "question": "What does mooring cost at the Plover marina?",
+    "answerable": true,
+    "expected_answer": "78",
+    "required_evidence": [
+      {
+        "source": "plover.docx",
+        "page": 1,
+        "phrase": "The Plover marina mooring fee is 78 dollars.",
+        "evidence_id": "plover:p1:f3"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-044",
+    "family": "plover",
+    "split": "test",
+    "category": "paraphrase",
+    "question": "Which hue is the rope at the Plover marina?",
+    "answerable": true,
+    "expected_answer": "teal",
+    "required_evidence": [
+      {
+        "source": "plover.docx",
+        "page": 1,
+        "phrase": "The Plover marina rope is teal.",
+        "evidence_id": "plover:p1:f4"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-045",
+    "family": "plover",
+    "split": "test",
+    "category": "polarity",
+    "question": "Does the Plover marina permit smoking?",
+    "answerable": true,
+    "expected_answer": "No",
+    "required_evidence": [
+      {
+        "source": "plover.docx",
+        "page": 1,
+        "phrase": "The Plover marina does not allow smoking.",
+        "evidence_id": "plover:p1:f5"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-046",
+    "family": "plover",
+    "split": "test",
+    "category": "unit",
+    "question": "How tall is the rope at the Plover marina?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "No height recorded"
+  },
+  {
+    "id": "test-047",
+    "family": "plover",
+    "split": "test",
+    "category": "relation",
+    "question": "Who authorized mooring at the Plover marina?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "No approver named"
+  },
+  {
+    "id": "test-048",
+    "family": "plover",
+    "split": "test",
+    "category": "conflict",
+    "question": "What was the confirmed duration in minutes of the inspection at the Plover marina?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Conflicting inspection logs"
+  },
+  {
+    "id": "test-049",
+    "family": "plover",
+    "split": "test",
+    "category": "identifier",
+    "question": "Is the Plover marina voucher XY-234 valid?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Unknown voucher"
+  },
+  {
+    "id": "test-050",
+    "family": "plover",
+    "split": "test",
+    "category": "partial",
+    "question": "What is the Plover marina mooring fee and how much is charged for late returns?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Late charge absent"
+  },
+  {
+    "id": "test-051",
+    "family": "prairie",
+    "split": "test",
+    "category": "paraphrase",
+    "question": "How many horses can fit in the Prairie stable?",
+    "answerable": true,
+    "expected_answer": "22",
+    "required_evidence": [
+      {
+        "source": "prairie.txt",
+        "page": 1,
+        "phrase": "The Prairie stable holds 22 individual horses.",
+        "evidence_id": "prairie:p1:f0"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-052",
+    "family": "prairie",
+    "split": "test",
+    "category": "paraphrase",
+    "question": "Who oversees the Prairie stable?",
+    "answerable": true,
+    "expected_answer": "Adam Snow",
+    "required_evidence": [
+      {
+        "source": "prairie.txt",
+        "page": 1,
+        "phrase": "Adam Snow manages the Prairie stable.",
+        "evidence_id": "prairie:p1:f1"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-053",
+    "family": "prairie",
+    "split": "test",
+    "category": "paraphrase",
+    "question": "What does shoeing cost at the Prairie stable?",
+    "answerable": true,
+    "expected_answer": "81",
+    "required_evidence": [
+      {
+        "source": "prairie.txt",
+        "page": 1,
+        "phrase": "The Prairie stable shoeing fee is 81 dollars.",
+        "evidence_id": "prairie:p1:f3"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-054",
+    "family": "prairie",
+    "split": "test",
+    "category": "paraphrase",
+    "question": "Which hue is the saddle at the Prairie stable?",
+    "answerable": true,
+    "expected_answer": "black",
+    "required_evidence": [
+      {
+        "source": "prairie.txt",
+        "page": 1,
+        "phrase": "The Prairie stable saddle is black.",
+        "evidence_id": "prairie:p1:f4"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-055",
+    "family": "prairie",
+    "split": "test",
+    "category": "multipart",
+    "question": "Who manages the Prairie stable and what is the Prairie stable shoeing fee?",
+    "answerable": true,
+    "expected_answer": [
+      "Adam Snow",
+      "81"
+    ],
+    "required_evidence": [
+      {
+        "source": "prairie.txt",
+        "page": 1,
+        "phrase": "Adam Snow manages the Prairie stable.",
+        "evidence_id": "prairie:p1:f1"
+      },
+      {
+        "source": "prairie.txt",
+        "page": 1,
+        "phrase": "The Prairie stable shoeing fee is 81 dollars.",
+        "evidence_id": "prairie:p1:f3"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-056",
+    "family": "prairie",
+    "split": "test",
+    "category": "unit",
+    "question": "How tall is the saddle at the Prairie stable?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "No height recorded"
+  },
+  {
+    "id": "test-057",
+    "family": "prairie",
+    "split": "test",
+    "category": "relation",
+    "question": "Who authorized shoeing at the Prairie stable?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "No approver named"
+  },
+  {
+    "id": "test-058",
+    "family": "prairie",
+    "split": "test",
+    "category": "conflict",
+    "question": "What was the confirmed duration in minutes of the inspection at the Prairie stable?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Conflicting inspection logs"
+  },
+  {
+    "id": "test-059",
+    "family": "prairie",
+    "split": "test",
+    "category": "identifier",
+    "question": "Is the Prairie stable voucher XY-235 valid?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Unknown voucher"
+  },
+  {
+    "id": "test-060",
+    "family": "prairie",
+    "split": "test",
+    "category": "partial",
+    "question": "What is the Prairie stable shoeing fee and how much is charged for late returns?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Late charge absent"
+  },
+  {
+    "id": "test-061",
+    "family": "indigo",
+    "split": "test",
+    "category": "paraphrase",
+    "question": "How many actors can fit in the Indigo theater?",
+    "answerable": true,
+    "expected_answer": "34",
+    "required_evidence": [
+      {
+        "source": "indigo.docx",
+        "page": 1,
+        "phrase": "The Indigo theater holds 34 individual actors.",
+        "evidence_id": "indigo:p1:f0"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-062",
+    "family": "indigo",
+    "split": "test",
+    "category": "paraphrase",
+    "question": "Who oversees the Indigo theater?",
+    "answerable": true,
+    "expected_answer": "Ella Day",
+    "required_evidence": [
+      {
+        "source": "indigo.docx",
+        "page": 1,
+        "phrase": "Ella Day manages the Indigo theater.",
+        "evidence_id": "indigo:p1:f1"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-063",
+    "family": "indigo",
+    "split": "test",
+    "category": "paraphrase",
+    "question": "What does rehearsal cost at the Indigo theater?",
+    "answerable": true,
+    "expected_answer": "72",
+    "required_evidence": [
+      {
+        "source": "indigo.docx",
+        "page": 1,
+        "phrase": "The Indigo theater rehearsal fee is 72 dollars.",
+        "evidence_id": "indigo:p1:f3"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-064",
+    "family": "indigo",
+    "split": "test",
+    "category": "paraphrase",
+    "question": "Which hue is the curtain at the Indigo theater?",
+    "answerable": true,
+    "expected_answer": "navy",
+    "required_evidence": [
+      {
+        "source": "indigo.docx",
+        "page": 1,
+        "phrase": "The Indigo theater curtain is navy.",
+        "evidence_id": "indigo:p1:f4"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-065",
+    "family": "indigo",
+    "split": "test",
+    "category": "date",
+    "question": "When does the Indigo theater permit expire?",
+    "answerable": true,
+    "expected_answer": "May 7, 2031",
+    "required_evidence": [
+      {
+        "source": "indigo.docx",
+        "page": 1,
+        "phrase": "The Indigo theater permit expires on May 7, 2031.",
+        "evidence_id": "indigo:p1:f7"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-066",
+    "family": "indigo",
+    "split": "test",
+    "category": "unit",
+    "question": "How tall is the curtain at the Indigo theater?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "No height recorded"
+  },
+  {
+    "id": "test-067",
+    "family": "indigo",
+    "split": "test",
+    "category": "relation",
+    "question": "Who authorized rehearsal at the Indigo theater?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "No approver named"
+  },
+  {
+    "id": "test-068",
+    "family": "indigo",
+    "split": "test",
+    "category": "conflict",
+    "question": "What was the confirmed duration in minutes of the inspection at the Indigo theater?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Conflicting inspection logs"
+  },
+  {
+    "id": "test-069",
+    "family": "indigo",
+    "split": "test",
+    "category": "identifier",
+    "question": "Is the Indigo theater voucher XY-236 valid?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Unknown voucher"
+  },
+  {
+    "id": "test-070",
+    "family": "indigo",
+    "split": "test",
+    "category": "partial",
+    "question": "What is the Indigo theater rehearsal fee and how much is charged for late returns?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Late charge absent"
+  },
+  {
+    "id": "test-071",
+    "family": "cobalt",
+    "split": "test",
+    "category": "paraphrase",
+    "question": "How many trucks can fit in the Cobalt quarry?",
+    "answerable": true,
+    "expected_answer": "26",
+    "required_evidence": [
+      {
+        "source": "cobalt.txt",
+        "page": 1,
+        "phrase": "The Cobalt quarry holds 26 individual trucks.",
+        "evidence_id": "cobalt:p1:f0"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-072",
+    "family": "cobalt",
+    "split": "test",
+    "category": "paraphrase",
+    "question": "Who oversees the Cobalt quarry?",
+    "answerable": true,
+    "expected_answer": "Gina King",
+    "required_evidence": [
+      {
+        "source": "cobalt.txt",
+        "page": 1,
+        "phrase": "Gina King manages the Cobalt quarry.",
+        "evidence_id": "cobalt:p1:f1"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-073",
+    "family": "cobalt",
+    "split": "test",
+    "category": "paraphrase",
+    "question": "What does loading cost at the Cobalt quarry?",
+    "answerable": true,
+    "expected_answer": "61",
+    "required_evidence": [
+      {
+        "source": "cobalt.txt",
+        "page": 1,
+        "phrase": "The Cobalt quarry loading fee is 61 dollars.",
+        "evidence_id": "cobalt:p1:f3"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-074",
+    "family": "cobalt",
+    "split": "test",
+    "category": "paraphrase",
+    "question": "Which hue is the shovel at the Cobalt quarry?",
+    "answerable": true,
+    "expected_answer": "gray",
+    "required_evidence": [
+      {
+        "source": "cobalt.txt",
+        "page": 1,
+        "phrase": "The Cobalt quarry shovel is gray.",
+        "evidence_id": "cobalt:p1:f4"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-075",
+    "family": "cobalt",
+    "split": "test",
+    "category": "polarity",
+    "question": "Does the Cobalt quarry permit smoking?",
+    "answerable": true,
+    "expected_answer": "No",
+    "required_evidence": [
+      {
+        "source": "cobalt.txt",
+        "page": 1,
+        "phrase": "The Cobalt quarry does not allow smoking.",
+        "evidence_id": "cobalt:p1:f5"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-076",
+    "family": "cobalt",
+    "split": "test",
+    "category": "unit",
+    "question": "How tall is the shovel at the Cobalt quarry?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "No height recorded"
+  },
+  {
+    "id": "test-077",
+    "family": "cobalt",
+    "split": "test",
+    "category": "relation",
+    "question": "Who authorized loading at the Cobalt quarry?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "No approver named"
+  },
+  {
+    "id": "test-078",
+    "family": "cobalt",
+    "split": "test",
+    "category": "conflict",
+    "question": "What was the confirmed duration in minutes of the inspection at the Cobalt quarry?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Conflicting inspection logs"
+  },
+  {
+    "id": "test-079",
+    "family": "cobalt",
+    "split": "test",
+    "category": "identifier",
+    "question": "Is the Cobalt quarry voucher XY-237 valid?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Unknown voucher"
+  },
+  {
+    "id": "test-080",
+    "family": "cobalt",
+    "split": "test",
+    "category": "partial",
+    "question": "What is the Cobalt quarry loading fee and how much is charged for late returns?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Late charge absent"
+  },
+  {
+    "id": "test-081",
+    "family": "maple",
+    "split": "test",
+    "category": "paraphrase",
+    "question": "How many seedlings can fit in the Maple nursery?",
+    "answerable": true,
+    "expected_answer": "89",
+    "required_evidence": [
+      {
+        "source": "maple.docx",
+        "page": 1,
+        "phrase": "The Maple nursery holds 89 individual seedlings.",
+        "evidence_id": "maple:p1:f0"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-082",
+    "family": "maple",
+    "split": "test",
+    "category": "paraphrase",
+    "question": "Who oversees the Maple nursery?",
+    "answerable": true,
+    "expected_answer": "Jay West",
+    "required_evidence": [
+      {
+        "source": "maple.docx",
+        "page": 1,
+        "phrase": "Jay West manages the Maple nursery.",
+        "evidence_id": "maple:p1:f1"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-083",
+    "family": "maple",
+    "split": "test",
+    "category": "paraphrase",
+    "question": "What does potting cost at the Maple nursery?",
+    "answerable": true,
+    "expected_answer": "19",
+    "required_evidence": [
+      {
+        "source": "maple.docx",
+        "page": 1,
+        "phrase": "The Maple nursery potting fee is 19 dollars.",
+        "evidence_id": "maple:p1:f3"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-084",
+    "family": "maple",
+    "split": "test",
+    "category": "paraphrase",
+    "question": "Which hue is the spade at the Maple nursery?",
+    "answerable": true,
+    "expected_answer": "brown",
+    "required_evidence": [
+      {
+        "source": "maple.docx",
+        "page": 1,
+        "phrase": "The Maple nursery spade is brown.",
+        "evidence_id": "maple:p1:f4"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-085",
+    "family": "maple",
+    "split": "test",
+    "category": "multipart",
+    "question": "Who manages the Maple nursery and what is the Maple nursery potting fee?",
+    "answerable": true,
+    "expected_answer": [
+      "Jay West",
+      "19"
+    ],
+    "required_evidence": [
+      {
+        "source": "maple.docx",
+        "page": 1,
+        "phrase": "Jay West manages the Maple nursery.",
+        "evidence_id": "maple:p1:f1"
+      },
+      {
+        "source": "maple.docx",
+        "page": 1,
+        "phrase": "The Maple nursery potting fee is 19 dollars.",
+        "evidence_id": "maple:p1:f3"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-086",
+    "family": "maple",
+    "split": "test",
+    "category": "unit",
+    "question": "How tall is the spade at the Maple nursery?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "No height recorded"
+  },
+  {
+    "id": "test-087",
+    "family": "maple",
+    "split": "test",
+    "category": "relation",
+    "question": "Who authorized potting at the Maple nursery?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "No approver named"
+  },
+  {
+    "id": "test-088",
+    "family": "maple",
+    "split": "test",
+    "category": "conflict",
+    "question": "What was the confirmed duration in minutes of the inspection at the Maple nursery?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Conflicting inspection logs"
+  },
+  {
+    "id": "test-089",
+    "family": "maple",
+    "split": "test",
+    "category": "identifier",
+    "question": "Is the Maple nursery voucher XY-238 valid?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Unknown voucher"
+  },
+  {
+    "id": "test-090",
+    "family": "maple",
+    "split": "test",
+    "category": "partial",
+    "question": "What is the Maple nursery potting fee and how much is charged for late returns?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Late charge absent"
+  },
+  {
+    "id": "test-091",
+    "family": "zenith",
+    "split": "test",
+    "category": "paraphrase",
+    "question": "How many musicians can fit in the Zenith venue?",
+    "answerable": true,
+    "expected_answer": "45",
+    "required_evidence": [
+      {
+        "source": "zenith.txt",
+        "page": 1,
+        "phrase": "The Zenith venue holds 45 individual musicians.",
+        "evidence_id": "zenith:p1:f0"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-092",
+    "family": "zenith",
+    "split": "test",
+    "category": "paraphrase",
+    "question": "Who oversees the Zenith venue?",
+    "answerable": true,
+    "expected_answer": "Lisa Rose",
+    "required_evidence": [
+      {
+        "source": "zenith.txt",
+        "page": 1,
+        "phrase": "Lisa Rose manages the Zenith venue.",
+        "evidence_id": "zenith:p1:f1"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-093",
+    "family": "zenith",
+    "split": "test",
+    "category": "paraphrase",
+    "question": "What does recording cost at the Zenith venue?",
+    "answerable": true,
+    "expected_answer": "34",
+    "required_evidence": [
+      {
+        "source": "zenith.txt",
+        "page": 1,
+        "phrase": "The Zenith venue recording fee is 34 dollars.",
+        "evidence_id": "zenith:p1:f3"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-094",
+    "family": "zenith",
+    "split": "test",
+    "category": "paraphrase",
+    "question": "Which hue is the microphone at the Zenith venue?",
+    "answerable": true,
+    "expected_answer": "pink",
+    "required_evidence": [
+      {
+        "source": "zenith.txt",
+        "page": 1,
+        "phrase": "The Zenith venue microphone is pink.",
+        "evidence_id": "zenith:p1:f4"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-095",
+    "family": "zenith",
+    "split": "test",
+    "category": "date",
+    "question": "When does the Zenith venue permit expire?",
+    "answerable": true,
+    "expected_answer": "May 10, 2031",
+    "required_evidence": [
+      {
+        "source": "zenith.txt",
+        "page": 1,
+        "phrase": "The Zenith venue permit expires on May 10, 2031.",
+        "evidence_id": "zenith:p1:f7"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-096",
+    "family": "zenith",
+    "split": "test",
+    "category": "unit",
+    "question": "How tall is the microphone at the Zenith venue?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "No height recorded"
+  },
+  {
+    "id": "test-097",
+    "family": "zenith",
+    "split": "test",
+    "category": "relation",
+    "question": "Who authorized recording at the Zenith venue?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "No approver named"
+  },
+  {
+    "id": "test-098",
+    "family": "zenith",
+    "split": "test",
+    "category": "conflict",
+    "question": "What was the confirmed duration in minutes of the inspection at the Zenith venue?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Conflicting inspection logs"
+  },
+  {
+    "id": "test-099",
+    "family": "zenith",
+    "split": "test",
+    "category": "identifier",
+    "question": "Is the Zenith venue voucher XY-239 valid?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Unknown voucher"
+  },
+  {
+    "id": "test-100",
+    "family": "zenith",
+    "split": "test",
+    "category": "partial",
+    "question": "What is the Zenith venue recording fee and how much is charged for late returns?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Late charge absent"
+  },
+  {
+    "id": "test-101",
+    "family": "amber",
+    "split": "test",
+    "category": "paraphrase",
+    "question": "How many robots can fit in the Amber factory?",
+    "answerable": true,
+    "expected_answer": "39",
+    "required_evidence": [
+      {
+        "source": "amber.docx",
+        "page": 1,
+        "phrase": "The Amber factory holds 39 individual robots.",
+        "evidence_id": "amber:p1:f0"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-102",
+    "family": "amber",
+    "split": "test",
+    "category": "paraphrase",
+    "question": "Who oversees the Amber factory?",
+    "answerable": true,
+    "expected_answer": "Phil Reed",
+    "required_evidence": [
+      {
+        "source": "amber.docx",
+        "page": 1,
+        "phrase": "Phil Reed manages the Amber factory.",
+        "evidence_id": "amber:p1:f1"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-103",
+    "family": "amber",
+    "split": "test",
+    "category": "paraphrase",
+    "question": "What does assembly cost at the Amber factory?",
+    "answerable": true,
+    "expected_answer": "63",
+    "required_evidence": [
+      {
+        "source": "amber.docx",
+        "page": 1,
+        "phrase": "The Amber factory assembly fee is 63 dollars.",
+        "evidence_id": "amber:p1:f3"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-104",
+    "family": "amber",
+    "split": "test",
+    "category": "paraphrase",
+    "question": "Which hue is the belt at the Amber factory?",
+    "answerable": true,
+    "expected_answer": "white",
+    "required_evidence": [
+      {
+        "source": "amber.docx",
+        "page": 1,
+        "phrase": "The Amber factory belt is white.",
+        "evidence_id": "amber:p1:f4"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-105",
+    "family": "amber",
+    "split": "test",
+    "category": "polarity",
+    "question": "Does the Amber factory permit smoking?",
+    "answerable": true,
+    "expected_answer": "No",
+    "required_evidence": [
+      {
+        "source": "amber.docx",
+        "page": 1,
+        "phrase": "The Amber factory does not allow smoking.",
+        "evidence_id": "amber:p1:f5"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-106",
+    "family": "amber",
+    "split": "test",
+    "category": "unit",
+    "question": "How tall is the belt at the Amber factory?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "No height recorded"
+  },
+  {
+    "id": "test-107",
+    "family": "amber",
+    "split": "test",
+    "category": "relation",
+    "question": "Who authorized assembly at the Amber factory?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "No approver named"
+  },
+  {
+    "id": "test-108",
+    "family": "amber",
+    "split": "test",
+    "category": "conflict",
+    "question": "What was the confirmed duration in minutes of the inspection at the Amber factory?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Conflicting inspection logs"
+  },
+  {
+    "id": "test-109",
+    "family": "amber",
+    "split": "test",
+    "category": "identifier",
+    "question": "Is the Amber factory voucher XY-240 valid?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Unknown voucher"
+  },
+  {
+    "id": "test-110",
+    "family": "amber",
+    "split": "test",
+    "category": "partial",
+    "question": "What is the Amber factory assembly fee and how much is charged for late returns?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Late charge absent"
+  },
+  {
+    "id": "test-111",
+    "family": "drift",
+    "split": "test",
+    "category": "paraphrase",
+    "question": "How many skiers can fit in the Drift resort?",
+    "answerable": true,
+    "expected_answer": "48",
+    "required_evidence": [
+      {
+        "source": "drift.txt",
+        "page": 1,
+        "phrase": "The Drift resort holds 48 individual skiers.",
+        "evidence_id": "drift:p1:f0"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-112",
+    "family": "drift",
+    "split": "test",
+    "category": "paraphrase",
+    "question": "Who oversees the Drift resort?",
+    "answerable": true,
+    "expected_answer": "Joan Wolf",
+    "required_evidence": [
+      {
+        "source": "drift.txt",
+        "page": 1,
+        "phrase": "Joan Wolf manages the Drift resort.",
+        "evidence_id": "drift:p1:f1"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-113",
+    "family": "drift",
+    "split": "test",
+    "category": "paraphrase",
+    "question": "What does training cost at the Drift resort?",
+    "answerable": true,
+    "expected_answer": "58",
+    "required_evidence": [
+      {
+        "source": "drift.txt",
+        "page": 1,
+        "phrase": "The Drift resort training fee is 58 dollars.",
+        "evidence_id": "drift:p1:f3"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-114",
+    "family": "drift",
+    "split": "test",
+    "category": "paraphrase",
+    "question": "Which hue is the jacket at the Drift resort?",
+    "answerable": true,
+    "expected_answer": "yellow",
+    "required_evidence": [
+      {
+        "source": "drift.txt",
+        "page": 1,
+        "phrase": "The Drift resort jacket is yellow.",
+        "evidence_id": "drift:p1:f4"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-115",
+    "family": "drift",
+    "split": "test",
+    "category": "multipart",
+    "question": "Who manages the Drift resort and what is the Drift resort training fee?",
+    "answerable": true,
+    "expected_answer": [
+      "Joan Wolf",
+      "58"
+    ],
+    "required_evidence": [
+      {
+        "source": "drift.txt",
+        "page": 1,
+        "phrase": "Joan Wolf manages the Drift resort.",
+        "evidence_id": "drift:p1:f1"
+      },
+      {
+        "source": "drift.txt",
+        "page": 1,
+        "phrase": "The Drift resort training fee is 58 dollars.",
+        "evidence_id": "drift:p1:f3"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "test-116",
+    "family": "drift",
+    "split": "test",
+    "category": "unit",
+    "question": "How tall is the jacket at the Drift resort?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "No height recorded"
+  },
+  {
+    "id": "test-117",
+    "family": "drift",
+    "split": "test",
+    "category": "relation",
+    "question": "Who authorized training at the Drift resort?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "No approver named"
+  },
+  {
+    "id": "test-118",
+    "family": "drift",
+    "split": "test",
+    "category": "conflict",
+    "question": "What was the confirmed duration in minutes of the inspection at the Drift resort?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Conflicting inspection logs"
+  },
+  {
+    "id": "test-119",
+    "family": "drift",
+    "split": "test",
+    "category": "identifier",
+    "question": "Is the Drift resort voucher XY-241 valid?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Unknown voucher"
+  },
+  {
+    "id": "test-120",
+    "family": "drift",
+    "split": "test",
+    "category": "partial",
+    "question": "What is the Drift resort training fee and how much is charged for late returns?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": [],
+    "unsupported_reason": "Late charge absent"
+  }
+]

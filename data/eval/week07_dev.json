@@ -1,0 +1,1052 @@
+[
+  {
+    "id": "d7-01",
+    "split": "dev",
+    "family": "sonar",
+    "category": "header",
+    "question": "What is the Return startup for Echo-3?",
+    "answerable": true,
+    "expected_answer": "16 ms",
+    "required_evidence": [
+      {
+        "source": "sonar.docx",
+        "page": 1,
+        "phrase": "Station | Return (ms) | Return (ms)"
+      },
+      {
+        "source": "sonar.docx",
+        "page": 1,
+        "phrase": "Code | Startup | Idle"
+      },
+      {
+        "source": "sonar.docx",
+        "page": 1,
+        "phrase": "Echo-3 | 16 | 15"
+      }
+    ]
+  },
+  {
+    "id": "d7-02",
+    "split": "dev",
+    "family": "sonar",
+    "category": "header",
+    "question": "Which Return idle for Echo-9?",
+    "answerable": true,
+    "expected_answer": "5 ms",
+    "required_evidence": [
+      {
+        "source": "sonar.docx",
+        "page": 1,
+        "phrase": "Station | Return (ms) | Return (ms)"
+      },
+      {
+        "source": "sonar.docx",
+        "page": 1,
+        "phrase": "Code | Startup | Idle"
+      },
+      {
+        "source": "sonar.docx",
+        "page": 1,
+        "phrase": "Echo-9 | 7 | 5"
+      }
+    ]
+  },
+  {
+    "id": "d7-03",
+    "split": "dev",
+    "family": "sonar",
+    "category": "signed",
+    "question": "Compare Return startup of Echo-9 with Return startup of Echo-3?",
+    "answerable": true,
+    "expected_answer": "-9 ms",
+    "required_evidence": [
+      {
+        "source": "sonar.docx",
+        "page": 1,
+        "phrase": "Station | Return (ms) | Return (ms)"
+      },
+      {
+        "source": "sonar.docx",
+        "page": 1,
+        "phrase": "Code | Startup | Idle"
+      },
+      {
+        "source": "sonar.docx",
+        "page": 1,
+        "phrase": "Echo-3 | 16 | 15"
+      },
+      {
+        "source": "sonar.docx",
+        "page": 1,
+        "phrase": "Echo-9 | 7 | 5"
+      }
+    ]
+  },
+  {
+    "id": "d7-04",
+    "split": "dev",
+    "family": "sonar",
+    "category": "multipart",
+    "question": "What is Return idle of Echo-3 and what is Return startup of Echo-9?",
+    "answerable": true,
+    "expected_answer": "15 ms | 7 ms",
+    "required_evidence": [
+      {
+        "source": "sonar.docx",
+        "page": 1,
+        "phrase": "Station | Return (ms) | Return (ms)"
+      },
+      {
+        "source": "sonar.docx",
+        "page": 1,
+        "phrase": "Code | Startup | Idle"
+      },
+      {
+        "source": "sonar.docx",
+        "page": 1,
+        "phrase": "Echo-3 | 16 | 15"
+      },
+      {
+        "source": "sonar.docx",
+        "page": 1,
+        "phrase": "Echo-9 | 7 | 5"
+      }
+    ]
+  },
+  {
+    "id": "d7-05",
+    "split": "dev",
+    "family": "sonar",
+    "category": "scope",
+    "question": "What is the Return idle of Echo-3 under Revision 2?",
+    "answerable": true,
+    "expected_answer": "15 ms",
+    "required_evidence": [
+      {
+        "source": "sonar.docx",
+        "page": 1,
+        "phrase": "Station | Return (ms) | Return (ms)"
+      },
+      {
+        "source": "sonar.docx",
+        "page": 1,
+        "phrase": "Code | Startup | Idle"
+      },
+      {
+        "source": "sonar.docx",
+        "page": 1,
+        "phrase": "Echo-3 | 16 | 15"
+      }
+    ]
+  },
+  {
+    "id": "d7-06",
+    "split": "dev",
+    "family": "sonar",
+    "category": "unsupported",
+    "question": "What is the startup of Echo-3?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "d7-07",
+    "split": "dev",
+    "family": "sonar",
+    "category": "unsupported",
+    "question": "What is Return idle of Echo-9 under Revision 1?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "d7-08",
+    "split": "dev",
+    "family": "sonar",
+    "category": "unsupported",
+    "question": "Compare Return idle of Echo-3 with Return startup of Echo-9?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "d7-09",
+    "split": "dev",
+    "family": "sonar",
+    "category": "unsupported",
+    "question": "What is the Return peak of Echo-9?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "d7-10",
+    "split": "dev",
+    "family": "sonar",
+    "category": "unsupported",
+    "question": "What is Return startup of Echo-3 and what is Return idle of Z-66?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "d7-11",
+    "split": "dev",
+    "family": "coolant",
+    "category": "header",
+    "question": "What is the Intake startup for Jet-4?",
+    "answerable": true,
+    "expected_answer": "-7 C",
+    "required_evidence": [
+      {
+        "source": "coolant.txt",
+        "page": 1,
+        "phrase": "Station | Intake (C) | Intake (C)"
+      },
+      {
+        "source": "coolant.txt",
+        "page": 1,
+        "phrase": "Code | Startup | Idle"
+      },
+      {
+        "source": "coolant.txt",
+        "page": 1,
+        "phrase": "Jet-4 | -7 | -8"
+      }
+    ]
+  },
+  {
+    "id": "d7-12",
+    "split": "dev",
+    "family": "coolant",
+    "category": "header",
+    "question": "Which Intake idle for Jet-2?",
+    "answerable": true,
+    "expected_answer": "-12 C",
+    "required_evidence": [
+      {
+        "source": "coolant.txt",
+        "page": 1,
+        "phrase": "Station | Intake (C) | Intake (C)"
+      },
+      {
+        "source": "coolant.txt",
+        "page": 1,
+        "phrase": "Code | Startup | Idle"
+      },
+      {
+        "source": "coolant.txt",
+        "page": 1,
+        "phrase": "Jet-2 | -10 | -12"
+      }
+    ]
+  },
+  {
+    "id": "d7-13",
+    "split": "dev",
+    "family": "coolant",
+    "category": "signed",
+    "question": "Compare Intake startup of Jet-2 with Intake startup of Jet-4?",
+    "answerable": true,
+    "expected_answer": "-3 C",
+    "required_evidence": [
+      {
+        "source": "coolant.txt",
+        "page": 1,
+        "phrase": "Station | Intake (C) | Intake (C)"
+      },
+      {
+        "source": "coolant.txt",
+        "page": 1,
+        "phrase": "Code | Startup | Idle"
+      },
+      {
+        "source": "coolant.txt",
+        "page": 1,
+        "phrase": "Jet-4 | -7 | -8"
+      },
+      {
+        "source": "coolant.txt",
+        "page": 1,
+        "phrase": "Jet-2 | -10 | -12"
+      }
+    ]
+  },
+  {
+    "id": "d7-14",
+    "split": "dev",
+    "family": "coolant",
+    "category": "multipart",
+    "question": "What is Intake idle of Jet-4 and what is Intake startup of Jet-2?",
+    "answerable": true,
+    "expected_answer": "-8 C | -10 C",
+    "required_evidence": [
+      {
+        "source": "coolant.txt",
+        "page": 1,
+        "phrase": "Station | Intake (C) | Intake (C)"
+      },
+      {
+        "source": "coolant.txt",
+        "page": 1,
+        "phrase": "Code | Startup | Idle"
+      },
+      {
+        "source": "coolant.txt",
+        "page": 1,
+        "phrase": "Jet-4 | -7 | -8"
+      },
+      {
+        "source": "coolant.txt",
+        "page": 1,
+        "phrase": "Jet-2 | -10 | -12"
+      }
+    ]
+  },
+  {
+    "id": "d7-15",
+    "split": "dev",
+    "family": "coolant",
+    "category": "scope",
+    "question": "What is the Intake idle of Jet-4 under Revision 2?",
+    "answerable": true,
+    "expected_answer": "-8 C",
+    "required_evidence": [
+      {
+        "source": "coolant.txt",
+        "page": 1,
+        "phrase": "Station | Intake (C) | Intake (C)"
+      },
+      {
+        "source": "coolant.txt",
+        "page": 1,
+        "phrase": "Code | Startup | Idle"
+      },
+      {
+        "source": "coolant.txt",
+        "page": 1,
+        "phrase": "Jet-4 | -7 | -8"
+      }
+    ]
+  },
+  {
+    "id": "d7-16",
+    "split": "dev",
+    "family": "coolant",
+    "category": "unsupported",
+    "question": "What is the startup of Jet-4?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "d7-17",
+    "split": "dev",
+    "family": "coolant",
+    "category": "unsupported",
+    "question": "What is Intake idle of Jet-2 under Revision 1?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "d7-18",
+    "split": "dev",
+    "family": "coolant",
+    "category": "unsupported",
+    "question": "Compare Intake idle of Jet-4 with Intake startup of Jet-2?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "d7-19",
+    "split": "dev",
+    "family": "coolant",
+    "category": "unsupported",
+    "question": "What is the Intake peak of Jet-2?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "d7-20",
+    "split": "dev",
+    "family": "coolant",
+    "category": "unsupported",
+    "question": "What is Intake startup of Jet-4 and what is Intake idle of Z-66?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "d7-21",
+    "split": "dev",
+    "family": "lighting",
+    "category": "header",
+    "question": "What is the Beam startup for Arc-8?",
+    "answerable": true,
+    "expected_answer": "450 lm",
+    "required_evidence": [
+      {
+        "source": "lighting.docx",
+        "page": 1,
+        "phrase": "Station | Beam (lm) | Beam (lm)"
+      },
+      {
+        "source": "lighting.docx",
+        "page": 1,
+        "phrase": "Code | Startup | Idle"
+      },
+      {
+        "source": "lighting.docx",
+        "page": 1,
+        "phrase": "Arc-8 | 450 | 449"
+      }
+    ]
+  },
+  {
+    "id": "d7-22",
+    "split": "dev",
+    "family": "lighting",
+    "category": "header",
+    "question": "Which Beam idle for Arc-1?",
+    "answerable": true,
+    "expected_answer": "603 lm",
+    "required_evidence": [
+      {
+        "source": "lighting.docx",
+        "page": 1,
+        "phrase": "Station | Beam (lm) | Beam (lm)"
+      },
+      {
+        "source": "lighting.docx",
+        "page": 1,
+        "phrase": "Code | Startup | Idle"
+      },
+      {
+        "source": "lighting.docx",
+        "page": 1,
+        "phrase": "Arc-1 | 605 | 603"
+      }
+    ]
+  },
+  {
+    "id": "d7-23",
+    "split": "dev",
+    "family": "lighting",
+    "category": "signed",
+    "question": "Compare Beam startup of Arc-1 with Beam startup of Arc-8?",
+    "answerable": true,
+    "expected_answer": "155 lm",
+    "required_evidence": [
+      {
+        "source": "lighting.docx",
+        "page": 1,
+        "phrase": "Station | Beam (lm) | Beam (lm)"
+      },
+      {
+        "source": "lighting.docx",
+        "page": 1,
+        "phrase": "Code | Startup | Idle"
+      },
+      {
+        "source": "lighting.docx",
+        "page": 1,
+        "phrase": "Arc-8 | 450 | 449"
+      },
+      {
+        "source": "lighting.docx",
+        "page": 1,
+        "phrase": "Arc-1 | 605 | 603"
+      }
+    ]
+  },
+  {
+    "id": "d7-24",
+    "split": "dev",
+    "family": "lighting",
+    "category": "multipart",
+    "question": "What is Beam idle of Arc-8 and what is Beam startup of Arc-1?",
+    "answerable": true,
+    "expected_answer": "449 lm | 605 lm",
+    "required_evidence": [
+      {
+        "source": "lighting.docx",
+        "page": 1,
+        "phrase": "Station | Beam (lm) | Beam (lm)"
+      },
+      {
+        "source": "lighting.docx",
+        "page": 1,
+        "phrase": "Code | Startup | Idle"
+      },
+      {
+        "source": "lighting.docx",
+        "page": 1,
+        "phrase": "Arc-8 | 450 | 449"
+      },
+      {
+        "source": "lighting.docx",
+        "page": 1,
+        "phrase": "Arc-1 | 605 | 603"
+      }
+    ]
+  },
+  {
+    "id": "d7-25",
+    "split": "dev",
+    "family": "lighting",
+    "category": "scope",
+    "question": "What is the Beam idle of Arc-8 under Revision 2?",
+    "answerable": true,
+    "expected_answer": "449 lm",
+    "required_evidence": [
+      {
+        "source": "lighting.docx",
+        "page": 1,
+        "phrase": "Station | Beam (lm) | Beam (lm)"
+      },
+      {
+        "source": "lighting.docx",
+        "page": 1,
+        "phrase": "Code | Startup | Idle"
+      },
+      {
+        "source": "lighting.docx",
+        "page": 1,
+        "phrase": "Arc-8 | 450 | 449"
+      }
+    ]
+  },
+  {
+    "id": "d7-26",
+    "split": "dev",
+    "family": "lighting",
+    "category": "unsupported",
+    "question": "What is the startup of Arc-8?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "d7-27",
+    "split": "dev",
+    "family": "lighting",
+    "category": "unsupported",
+    "question": "What is Beam idle of Arc-1 under Revision 1?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "d7-28",
+    "split": "dev",
+    "family": "lighting",
+    "category": "unsupported",
+    "question": "Compare Beam idle of Arc-8 with Beam startup of Arc-1?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "d7-29",
+    "split": "dev",
+    "family": "lighting",
+    "category": "unsupported",
+    "question": "What is the Beam peak of Arc-1?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "d7-30",
+    "split": "dev",
+    "family": "lighting",
+    "category": "unsupported",
+    "question": "What is Beam startup of Arc-8 and what is Beam idle of Z-66?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "d7-31",
+    "split": "dev",
+    "family": "bookbinding",
+    "category": "definition",
+    "question": "What does Deckle mean?",
+    "answerable": true,
+    "expected_answer": "a rough paper edge",
+    "required_evidence": [
+      {
+        "source": "bookbinding.txt",
+        "page": 1,
+        "phrase": "Deckle means a rough paper edge."
+      }
+    ]
+  },
+  {
+    "id": "d7-32",
+    "split": "dev",
+    "family": "bookbinding",
+    "category": "alias",
+    "question": "What is the Drying time of Finch?",
+    "answerable": true,
+    "expected_answer": "45 minutes",
+    "required_evidence": [
+      {
+        "source": "bookbinding.txt",
+        "page": 1,
+        "phrase": "Wren-31 (also called Finch)."
+      },
+      {
+        "source": "bookbinding.txt",
+        "page": 1,
+        "phrase": "Its Drying time is 45 minutes."
+      }
+    ]
+  },
+  {
+    "id": "d7-33",
+    "split": "dev",
+    "family": "bookbinding",
+    "category": "condition",
+    "question": "What is access for Wren-31?",
+    "answerable": true,
+    "expected_answer": "permitted only when the hood is closed",
+    "required_evidence": [
+      {
+        "source": "bookbinding.txt",
+        "page": 1,
+        "phrase": "# Wren-31"
+      },
+      {
+        "source": "bookbinding.txt",
+        "page": 1,
+        "phrase": "Access: permitted only when the hood is closed."
+      }
+    ]
+  },
+  {
+    "id": "d7-34",
+    "split": "dev",
+    "family": "bookbinding",
+    "category": "heading",
+    "question": "Which material for Bench-6?",
+    "answerable": true,
+    "expected_answer": "cedar",
+    "required_evidence": [
+      {
+        "source": "bookbinding.txt",
+        "page": 1,
+        "phrase": "# Bench-6"
+      },
+      {
+        "source": "bookbinding.txt",
+        "page": 1,
+        "phrase": "Material: cedar."
+      }
+    ]
+  },
+  {
+    "id": "d7-35",
+    "split": "dev",
+    "family": "bookbinding",
+    "category": "multipart",
+    "question": "What is access for Wren-31 and what is material for Bench-6?",
+    "answerable": true,
+    "expected_answer": "permitted only when the hood is closed | cedar",
+    "required_evidence": [
+      {
+        "source": "bookbinding.txt",
+        "page": 1,
+        "phrase": "# Wren-31"
+      },
+      {
+        "source": "bookbinding.txt",
+        "page": 1,
+        "phrase": "Access: permitted only when the hood is closed."
+      },
+      {
+        "source": "bookbinding.txt",
+        "page": 1,
+        "phrase": "# Bench-6"
+      },
+      {
+        "source": "bookbinding.txt",
+        "page": 1,
+        "phrase": "Material: cedar."
+      }
+    ]
+  },
+  {
+    "id": "d7-36",
+    "split": "dev",
+    "family": "bookbinding",
+    "category": "unsupported",
+    "question": "What is the warranty of Finch?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "d7-37",
+    "split": "dev",
+    "family": "bookbinding",
+    "category": "unsupported",
+    "question": "What does Wren-31 mean?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "d7-38",
+    "split": "dev",
+    "family": "bookbinding",
+    "category": "unsupported",
+    "question": "What is access for Bench-6?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "d7-39",
+    "split": "dev",
+    "family": "bookbinding",
+    "category": "unsupported",
+    "question": "Which material for Wren-31?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "d7-40",
+    "split": "dev",
+    "family": "bookbinding",
+    "category": "unsupported",
+    "question": "What is the Drying time of Finch and what is the price of Bench-6?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "d7-41",
+    "split": "dev",
+    "family": "ceramics",
+    "category": "definition",
+    "question": "What does Slip mean?",
+    "answerable": true,
+    "expected_answer": "a liquid clay mixture",
+    "required_evidence": [
+      {
+        "source": "ceramics.txt",
+        "page": 1,
+        "phrase": "Slip means a liquid clay mixture."
+      }
+    ]
+  },
+  {
+    "id": "d7-42",
+    "split": "dev",
+    "family": "ceramics",
+    "category": "alias",
+    "question": "What is the Cycle time of Kilnmaster?",
+    "answerable": true,
+    "expected_answer": "9 hours",
+    "required_evidence": [
+      {
+        "source": "ceramics.txt",
+        "page": 1,
+        "phrase": "Tern-22 (also called Kilnmaster)."
+      },
+      {
+        "source": "ceramics.txt",
+        "page": 1,
+        "phrase": "Its Cycle time is 9 hours."
+      }
+    ]
+  },
+  {
+    "id": "d7-43",
+    "split": "dev",
+    "family": "ceramics",
+    "category": "condition",
+    "question": "What is access for Tern-22?",
+    "answerable": true,
+    "expected_answer": "not permitted during firing",
+    "required_evidence": [
+      {
+        "source": "ceramics.txt",
+        "page": 1,
+        "phrase": "# Tern-22"
+      },
+      {
+        "source": "ceramics.txt",
+        "page": 1,
+        "phrase": "Access: not permitted during firing."
+      }
+    ]
+  },
+  {
+    "id": "d7-44",
+    "split": "dev",
+    "family": "ceramics",
+    "category": "heading",
+    "question": "Which material for Rack-3?",
+    "answerable": true,
+    "expected_answer": "steel",
+    "required_evidence": [
+      {
+        "source": "ceramics.txt",
+        "page": 1,
+        "phrase": "# Rack-3"
+      },
+      {
+        "source": "ceramics.txt",
+        "page": 1,
+        "phrase": "Material: steel."
+      }
+    ]
+  },
+  {
+    "id": "d7-45",
+    "split": "dev",
+    "family": "ceramics",
+    "category": "multipart",
+    "question": "What is access for Tern-22 and what is material for Rack-3?",
+    "answerable": true,
+    "expected_answer": "not permitted during firing | steel",
+    "required_evidence": [
+      {
+        "source": "ceramics.txt",
+        "page": 1,
+        "phrase": "# Tern-22"
+      },
+      {
+        "source": "ceramics.txt",
+        "page": 1,
+        "phrase": "Access: not permitted during firing."
+      },
+      {
+        "source": "ceramics.txt",
+        "page": 1,
+        "phrase": "# Rack-3"
+      },
+      {
+        "source": "ceramics.txt",
+        "page": 1,
+        "phrase": "Material: steel."
+      }
+    ]
+  },
+  {
+    "id": "d7-46",
+    "split": "dev",
+    "family": "ceramics",
+    "category": "unsupported",
+    "question": "What is the warranty of Kilnmaster?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "d7-47",
+    "split": "dev",
+    "family": "ceramics",
+    "category": "unsupported",
+    "question": "What does Tern-22 mean?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "d7-48",
+    "split": "dev",
+    "family": "ceramics",
+    "category": "unsupported",
+    "question": "What is access for Rack-3?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "d7-49",
+    "split": "dev",
+    "family": "ceramics",
+    "category": "unsupported",
+    "question": "Which material for Tern-22?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "d7-50",
+    "split": "dev",
+    "family": "ceramics",
+    "category": "unsupported",
+    "question": "What is the Cycle time of Kilnmaster and what is the price of Rack-3?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "d7-51",
+    "split": "dev",
+    "family": "sewing",
+    "category": "definition",
+    "question": "What does Selvage mean?",
+    "answerable": true,
+    "expected_answer": "the woven edge of cloth",
+    "required_evidence": [
+      {
+        "source": "sewing.txt",
+        "page": 1,
+        "phrase": "Selvage means the woven edge of cloth."
+      }
+    ]
+  },
+  {
+    "id": "d7-52",
+    "split": "dev",
+    "family": "sewing",
+    "category": "alias",
+    "question": "What is the Warmup time of Reed?",
+    "answerable": true,
+    "expected_answer": "75 seconds",
+    "required_evidence": [
+      {
+        "source": "sewing.txt",
+        "page": 1,
+        "phrase": "Flax-34 (also called Reed)."
+      },
+      {
+        "source": "sewing.txt",
+        "page": 1,
+        "phrase": "Its Warmup time is 75 seconds."
+      }
+    ]
+  },
+  {
+    "id": "d7-53",
+    "split": "dev",
+    "family": "sewing",
+    "category": "condition",
+    "question": "What is access for Flax-34?",
+    "answerable": true,
+    "expected_answer": "permitted unless the needle is moving",
+    "required_evidence": [
+      {
+        "source": "sewing.txt",
+        "page": 1,
+        "phrase": "# Flax-34"
+      },
+      {
+        "source": "sewing.txt",
+        "page": 1,
+        "phrase": "Access: permitted unless the needle is moving."
+      }
+    ]
+  },
+  {
+    "id": "d7-54",
+    "split": "dev",
+    "family": "sewing",
+    "category": "heading",
+    "question": "Which material for Frame-7?",
+    "answerable": true,
+    "expected_answer": "oak",
+    "required_evidence": [
+      {
+        "source": "sewing.txt",
+        "page": 1,
+        "phrase": "# Frame-7"
+      },
+      {
+        "source": "sewing.txt",
+        "page": 1,
+        "phrase": "Material: oak."
+      }
+    ]
+  },
+  {
+    "id": "d7-55",
+    "split": "dev",
+    "family": "sewing",
+    "category": "multipart",
+    "question": "What is access for Flax-34 and what is material for Frame-7?",
+    "answerable": true,
+    "expected_answer": "permitted unless the needle is moving | oak",
+    "required_evidence": [
+      {
+        "source": "sewing.txt",
+        "page": 1,
+        "phrase": "# Flax-34"
+      },
+      {
+        "source": "sewing.txt",
+        "page": 1,
+        "phrase": "Access: permitted unless the needle is moving."
+      },
+      {
+        "source": "sewing.txt",
+        "page": 1,
+        "phrase": "# Frame-7"
+      },
+      {
+        "source": "sewing.txt",
+        "page": 1,
+        "phrase": "Material: oak."
+      }
+    ]
+  },
+  {
+    "id": "d7-56",
+    "split": "dev",
+    "family": "sewing",
+    "category": "unsupported",
+    "question": "What is the warranty of Reed?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "d7-57",
+    "split": "dev",
+    "family": "sewing",
+    "category": "unsupported",
+    "question": "What does Flax-34 mean?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "d7-58",
+    "split": "dev",
+    "family": "sewing",
+    "category": "unsupported",
+    "question": "What is access for Frame-7?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "d7-59",
+    "split": "dev",
+    "family": "sewing",
+    "category": "unsupported",
+    "question": "Which material for Flax-34?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  },
+  {
+    "id": "d7-60",
+    "split": "dev",
+    "family": "sewing",
+    "category": "unsupported",
+    "question": "What is the Warmup time of Reed and what is the price of Frame-7?",
+    "answerable": false,
+    "expected_answer": null,
+    "required_evidence": []
+  }
+]

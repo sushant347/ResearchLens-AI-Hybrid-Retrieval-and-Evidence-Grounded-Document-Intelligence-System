@@ -1,0 +1,26 @@
+{
+  "dev": {
+    "data/eval/week05_dev.json": "f2e1fb504a0d92716e7c0d70a80b7393600db96267d2bf525210f2fe5cd20ece",
+    "data/week05_dev/coral.txt": "62ed2fabf6be5227c941574e03ec86c8a70258c09955132855fce2fb8a780fa8",
+    "data/week05_dev/delta.txt": "0fd673e2498fa262c7f0bf0cb109ed5569d8159bb3ba9fa2ed39e1a15de17291",
+    "data/week05_dev/lumen.docx": "b31ee17bfdfe1ae272f639dd7f36a5c82475c089946f469e9ccec5b5d0c6f89f",
+    "data/week05_dev/opal.docx": "e38abd5eb9379ff5d0539b4647e0f8c223eb28233eb57ed99eba3e9ed20d6c98",
+    "data/week05_dev/pine.docx": "9d5b1b58f5501d626adfd65aa4dfc6bc9def9e683d758fbdded6bafe8ea73ca4",
+    "data/week05_dev/valor.txt": "b18a5dbf348a09bb2b5286b1c69889799979c6c4c4b31c458d80dc15d016ae09"
+  },
+  "test": {
+    "data/eval/week05_confirmatory.json": "0f7c01816a1cecb2bf369a486ac67d6f16ddef5f943153b943f24aebbe98426a",
+    "data/week05_confirmatory/amber.docx": "5367af10595986fa9589f99c49f6880b388540acd2d9407be776861d34f4836b",
+    "data/week05_confirmatory/cobalt.txt": "61efaefdeee2d8a4ec5e94e7aa3e51fbc760acda132a7b518be2578a893fd5ec",
+    "data/week05_confirmatory/copper.docx": "cc8308774fedaafb13dcd08be17d2a1f5c949817afdcc1b1bf790d0fd8b29d2d",
+    "data/week05_confirmatory/drift.txt": "a8c1b5c4317e7e5aa2b5a5073d48416351c880ed4f23450cd1c69c9d27e39426",
+    "data/week05_confirmatory/fern.txt": "1fd5d22a5095ca5abfcb7419491c8fd4b5c7dc84b86bfab57276aa73f2eb6c7b",
+    "data/week05_confirmatory/indigo.docx": "5843bd25a6a01d55d616125bbba282b5c8b61cbbd6acd7b64e73e337f879168f",
+    "data/week05_confirmatory/maple.docx": "f78dc8b70c62b79e9f129a07e8c4398add6a14e7a399e0146f10afb204b796e3",
+    "data/week05_confirmatory/orbit.txt": "6ac0c7d656de0c882aad66c9ec2005a61b17952bbdf664a74fbaf905dd1d5ae5",
+    "data/week05_confirmatory/plover.docx": "21d972c8252fe3f99a21739718411500f9452c9b4912a722ac713adec63f6d08",
+    "data/week05_confirmatory/prairie.txt": "294c6b5857c8cfa7190029802cd5fe60f733bca4cde0b840572c97d47ba1607c",
+    "data/week05_confirmatory/saffron.docx": "1dab0206be9d8b3be3bfc6e1e90cb97c9d221be0e1882309aa4466747088080a",
+    "data/week05_confirmatory/zenith.txt": "d112ba4289eb1991656c10743076f63d41a3806c2038224929514c69772fb4c4"
+  }
+}

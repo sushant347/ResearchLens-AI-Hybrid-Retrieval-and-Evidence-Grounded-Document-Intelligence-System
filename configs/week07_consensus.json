@@ -1,0 +1,27 @@
+{
+  "model": "deepset/roberta-base-squad2",
+  "revision": "adc3b06f79f797d1c575d5479d6f5efe54a9e3b4",
+  "files": {
+    "evaluate_consensus.py": "9e7e46042be93a4a2138e46a04b830e87fa342cdb73fe16d9cb8b0de39d6c432",
+    "consensus.py": "37bc387dd75f60299054f952187bd86ebb150e1721f6915315290e062ca3af36",
+    "WEEK07_READER_PROTOCOL.md": "1f6e62c13b4f19ef38a6ee4fe50d8d277f533a0472eb4fe9f382e52eb1de6a0d"
+  },
+  "threads": 4,
+  "second_load_seconds": 0.3209219000000303,
+  "commit": "e7e47fae1a6702844e09611af48d4d7509fdb5b1",
+  "margin": 3,
+  "eligible": [
+    [
+      19,
+      0
+    ],
+    [
+      19,
+      3
+    ],
+    [
+      18,
+      6
+    ]
+  ]
+}

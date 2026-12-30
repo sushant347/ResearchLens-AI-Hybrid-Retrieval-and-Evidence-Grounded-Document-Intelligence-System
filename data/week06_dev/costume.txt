@@ -1,0 +1,5 @@
+The Lyric hall cape is purple.
+Nora Chase manages the Lyric hall.
+The Lyric hall does not allow skating.
+The Lyric hall holds 15 boxes.
+The Lyric hall sensor offset is -3 degrees Celsius.

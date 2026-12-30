@@ -1,0 +1,5 @@
+The Inkstone shop sign is orange.
+Kai Moon manages the Inkstone shop.
+The Inkstone shop does not allow skating.
+The Inkstone shop holds 28 boxes.
+The Inkstone shop sensor offset is -3 degrees Celsius.

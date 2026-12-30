@@ -1,0 +1,5 @@
+1 Loading
+Table 1 Limits (kg)
+Asset | Maximum weight | Minimum weight
+AX-7 | 47 | 8
+AX-3 | 44 | 6

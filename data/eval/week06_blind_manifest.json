@@ -1,0 +1,11 @@
+{
+  "status": "blocked",
+  "custodian": null,
+  "reviewers": [],
+  "adjudicator": null,
+  "due_date": null,
+  "corpus_sha256": null,
+  "labels_sha256": null,
+  "access_log": [],
+  "independently_reviewed": false
+}
