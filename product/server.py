@@ -164,8 +164,36 @@ def main():
     p.add_argument("--port", type=int, default=8765)
     p.add_argument("--root", type=Path, default=Path(".researchlens"))
     a = p.parse_args()
-    w = Workspace(a.root)
-    with LocalServer(w, a.port) as server:
+    if not 1024 <= a.port <= 65535:
+        p.error("Choose a port between 1024 and 65535.")
+    try:
+        html = child(DIST, "index.html").read_text(encoding="utf8")
+        assets = re.findall(r"/assets/([\w-]+\.(?:js|css))", html)
+        if len(assets) < 2 or not all(
+            child(DIST, "assets", x).is_file() for x in assets
+        ):
+            raise ValueError
+    except (OSError, ValueError, Problem):
+        p.error("Incomplete browser build. Run scripts/start_product.ps1 -Build.")
+    try:
+        server = LocalServer(None, a.port)
+    except OSError:
+        p.error("Port unavailable. Close the other instance or select another -Port.")
+    with server:
+        try:
+            from tempfile import TemporaryFile
+
+            a.root.mkdir(parents=True, exist_ok=True)
+            with TemporaryFile(dir=a.root) as probe:
+                probe.write(b"local")
+                probe.flush()
+            w = Workspace(a.root)
+            server.workspace = w
+        except (OSError, Problem):
+            p.error(
+                "Choose a writable local -DataRoot without links and check free space."
+            )
+        print(f"Unencrypted local storage: {w.root}", flush=True)
         print(f"ResearchLens at http://127.0.0.1:{server.server_port}", flush=True)
         try:
             server.serve_forever()
