@@ -1,5 +1,7 @@
 """Offline release check only. Never imported by the local server."""
 
+import argparse
+import json
 from pathlib import Path
 from time import perf_counter
 from types import SimpleNamespace
@@ -19,7 +21,19 @@ from rag.v5.baseline import save
 from .search import PROFILE, Query, Search
 
 
-def main():
+def write_report(results, output=None):
+    if output is None:
+        save(Path("artifacts/week09/parity.json"), results)
+        return
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with output.open("x", encoding="utf8") as stream:
+        json.dump(results, stream, indent=2, ensure_ascii=False)
+        stream.write("\n")
+
+
+def main(output=None):
+    if output is not None and output.exists():
+        raise FileExistsError(output)
     started = perf_counter()
     model = Embedder()
     results = {"load_seconds": perf_counter() - started, "suites": {}}
@@ -62,12 +76,17 @@ def main():
         }
         print(name, counts, flush=True)
     results["totals"] = totals
-    out = Path("artifacts/week09/parity.json")
-    save(out, results)
+    write_report(results, output)
     print(results)
     if totals != [353, 184, 166, 138]:
         raise ValueError(totals)
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--output",
+        type=Path,
+        help="New report path. Refuses to overwrite an existing report.",
+    )
+    main(parser.parse_args().output)
