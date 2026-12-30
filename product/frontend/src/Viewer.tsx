@@ -6,7 +6,7 @@ import {
   FileText,
   X,
 } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { citation, type Context, type Hit } from "./api";
 export function Viewer({
   hit,
@@ -26,6 +26,16 @@ export function Viewer({
   const [feedback, set] = useState("");
   const [preview, setPreview] = useState(false);
   const [failed, setFailed] = useState(false);
+  const dismiss = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!hit) return;
+    const previous = document.activeElement;
+    dismiss.current?.focus({ preventScroll: true });
+    return () => {
+      if (previous instanceof HTMLElement)
+        previous.focus({ preventScroll: true });
+    };
+  }, [hit]);
   async function copy(h: Hit) {
     try {
       await navigator.clipboard.writeText(h.passage + "\n\n" + citation(h));
@@ -39,11 +49,14 @@ export function Viewer({
     <aside
       className={"viewer " + (hit ? "open" : "")}
       aria-label="Evidence viewer"
+      onKeyDown={(e) => {
+        if (e.key === "Escape") close();
+      }}
     >
       <div className="row">
         <h2>Source context</h2>
         {hit && (
-          <button aria-label="Close context" onClick={close}>
+          <button ref={dismiss} aria-label="Close context" onClick={close}>
             <X />
           </button>
         )}
