@@ -408,7 +408,21 @@ function App() {
                   className={hit?.chunk_id === h.chunk_id ? "selected" : ""}
                   key={h.id || h.chunk_id}
                 >
-                  {saved && h.id && (
+                  {saved && h.id && h.revision !== c.revision && (
+                    <button
+                      disabled={busy}
+                      onClick={() =>
+                        work(async () => {
+                          await api(base + "/bookmarks/" + h.id, "DELETE");
+                          check(chosen.filter((id) => id !== h.id));
+                          await refresh();
+                        })
+                      }
+                    >
+                      Remove stale bookmark
+                    </button>
+                  )}
+                  {saved && h.id && h.revision === c.revision && (
                     <label>
                       <input
                         type="checkbox"
@@ -426,7 +440,7 @@ function App() {
                   )}
                   <button
                     className="card"
-                    disabled={loading}
+                    disabled={loading || h.revision !== c.revision}
                     onClick={() => inspect(h)}
                   >
                     <span className="row">
