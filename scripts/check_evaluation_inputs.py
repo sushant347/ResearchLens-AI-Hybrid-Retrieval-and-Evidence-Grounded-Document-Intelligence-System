@@ -92,7 +92,24 @@ def check_manifest(suite, manifest):
             raise ValueError(f"Source mismatch: {name}")
 
 
+def require_reference_pdfs(root, questions):
+    names = {
+        name
+        for row in questions
+        for name, _ in row["relevant"]
+        if name.endswith(".pdf")
+    }
+    missing = sorted(name for name in names if not (root / name).is_file())
+    if missing:
+        raise FileNotFoundError(
+            f"Missing benchmark PDFs in data/raw: {', '.join(missing)}. "
+            "Run python data/eval/fetch_corpus.py from the repository root "
+            "with network access, then repeat the offline audit."
+        )
+
+
 def main():
+    require_reference_pdfs(ROOT / "data/raw", read("questions"))
     for name in SIZES:
         folders = {
             "questions": ["raw"],

@@ -1,6 +1,10 @@
 # Checking the research and release history
 
-From the repository root, use the existing [Python environment](WEEK09_PRODUCT_GUIDE.md). The combined audit reads committed evidence offline without downloading models or changing reports.
+From the repository root, use the existing [Python environment](WEEK09_PRODUCT_GUIDE.md). A fresh clone omits three public benchmark PDFs in `data/raw`. They are needed for the research audit and full tests. The browser app works without them.
+
+On first setup, run `& .venv/Scripts/python.exe data/eval/fetch_corpus.py` with network access. The [corpus script](../data/eval/fetch_corpus.py) verifies file hashes and leaves unexpected existing files untouched. See the [source list](RESEARCH_CLI.md#corpus) for details.
+
+Once the PDFs are in place, run the combined audit offline. It reads committed results and local fixtures without downloading models or changing reports.
 
 ```powershell
 $py = '.venv/Scripts/python.exe'

@@ -1,6 +1,20 @@
 import pytest
 
-from scripts.check_evaluation_inputs import page_counts, read, validate_rows
+from scripts.check_evaluation_inputs import (
+    page_counts,
+    read,
+    require_reference_pdfs,
+    validate_rows,
+)
+
+
+def test_fresh_checkout_lists_missing_benchmark_files(tmp_path):
+    questions = read("questions")
+    with pytest.raises(FileNotFoundError, match="fetch_corpus.py") as error:
+        require_reference_pdfs(tmp_path, questions)
+    for name in ("fips-180-4.pdf", "fips-197.pdf", "fips-202.pdf"):
+        assert name in str(error.value)
+    assert not list(tmp_path.iterdir())
 
 
 @pytest.mark.parametrize("suite", ["questions", "week02"])
