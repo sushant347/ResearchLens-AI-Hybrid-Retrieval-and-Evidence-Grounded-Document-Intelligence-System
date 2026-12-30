@@ -2,7 +2,7 @@ import { chromium } from "playwright-core";
 import { mkdir, readFile } from "node:fs/promises";
 import assert from "node:assert/strict";
 const url = "http://127.0.0.1:8766";
-const dest = "../../artifacts/week10/screenshots";
+const dest = process.env.RESEARCHLENS_SCREENSHOTS || "../../artifacts/week10/screenshots";
 await mkdir(dest, { recursive: true });
 const browser = await chromium.launch({ channel: "chrome", headless: true });
 const recording = !!process.env.RECORD_DEMO;
