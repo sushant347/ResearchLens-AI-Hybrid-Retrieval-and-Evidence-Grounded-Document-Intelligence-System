@@ -84,7 +84,7 @@ function App() {
   }, []);
   useEffect(() => {
     if (indexing && !loading) {
-      const t = setTimeout(() => work(() => refresh()), 1100);
+      const t = setTimeout(() => refresh().catch(e=>fail(e.message)), 1100);
       return () => clearTimeout(t);
     }
   }, [indexing, loading, c]);

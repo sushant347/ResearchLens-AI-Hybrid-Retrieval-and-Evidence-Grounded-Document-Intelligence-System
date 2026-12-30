@@ -24,6 +24,8 @@ export function Viewer({
   base: string;
 }) {
   const [feedback, set] = useState("");
+  const [preview, setPreview] = useState(false);
+  const [failed, setFailed] = useState(false);
   async function copy(h: Hit) {
     try {
       await navigator.clipboard.writeText(h.passage + "\n\n" + citation(h));
@@ -80,6 +82,13 @@ export function Viewer({
                   {feedback || "Copy"}
                 </button>
               </div>
+              {hit.page_kind === "physical" && <details onToggle={e=>setPreview(e.currentTarget.open)}>
+                <summary>Preview PDF page {hit.page}</summary>
+                {preview && (failed ? <p>Page preview unavailable. Check the original document.</p> :
+                  <img width="100%" alt={"Cited PDF page "+hit.page}
+                    onError={()=>setFailed(true)}
+                    src={["/api/collections"+base,"preview",hit.document_id,hit.revision,hit.chunk_id].join("/")}/>)}
+              </details>}
               <details>
                 <summary>Citation details</summary>
                 <p>{citation(hit)}</p>
