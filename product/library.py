@@ -8,6 +8,7 @@ from pathlib import Path
 from uuid import uuid4
 
 from .files import Problem, atomic, child, tree_path, validate
+from .manifest import check
 
 
 def find(rows, key):
@@ -34,13 +35,16 @@ class Library:
         self.root.mkdir(parents=True, exist_ok=True)
         self.collections = {}
         self.loaded = {}
+        self.unavailable = []
         for folder in self.root.iterdir():
-            file = child(self.root, folder.name, "collection.json")
-            if file.is_file():
-                c = json.loads(file.read_text(encoding="utf8"))
-                if c["id"] != folder.name:
-                    raise Problem("Collection mismatch")
+            if not folder.is_dir():
+                continue
+            try:
+                file = child(self.root, folder.name, "collection.json")
+                c = check(json.loads(file.read_text(encoding="utf8")), folder.name)
                 self.collections[c["id"]] = c
+            except (Problem, ValueError, OSError, RecursionError):
+                self.unavailable.append(folder.name)
 
     def folder(self, c):
         return child(self.root, c["id"])

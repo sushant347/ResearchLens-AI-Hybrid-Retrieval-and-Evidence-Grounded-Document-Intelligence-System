@@ -12,7 +12,11 @@ from .search import Query
 def route(w, method, path, body, name=""):
     parts = path.strip("/").split("/")
     if parts == ["api", "health"] and method == "GET":
-        return {"status": "online", "model_loaded": w.model is not None}
+        return {
+            "status": "online",
+            "model_loaded": w.model is not None,
+            "unavailable": len(w.unavailable),
+        }
     if parts[:2] != ["api", "collections"]:
         raise Problem("Unknown route.", 404)
     if len(parts) == 2:
