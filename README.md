@@ -1,6 +1,8 @@
 # ResearchLens AI
 
-[Week 6 structured evidence](docs/WEEK06_COMPLETION.md) · [Six-week progress](ResearchLens_AI_Progress.md) · [Validation results](docs/WEEK06_RESULTS.md)
+[Stable demo guide](docs/STABLE_DEMO_GUIDE.md) · [Week 7 completion](docs/WEEK07_COMPLETION.md) · [Seven-week progress](ResearchLens_AI_Progress.md)
+
+[Week 6 structured evidence](docs/WEEK06_COMPLETION.md) · [Week 6 validation](docs/WEEK06_RESULTS.md)
 
 [Week 5 verification report](docs/WEEK05_COMPLETION.md) · [Benchmarks and release decision](docs/WEEK05_RESULTS.md)
 

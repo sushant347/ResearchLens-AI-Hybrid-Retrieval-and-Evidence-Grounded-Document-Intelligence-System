@@ -1,6 +1,6 @@
-# ResearchLens AI · Weeks 1–6
+# ResearchLens AI · Weeks 1–7
 
-The current demonstration uses BM25 and the Week 3 cosine gate at 0.375. Week 6 adds experimental table and section reasoning. [Current completion report](docs/WEEK06_COMPLETION.md)
+The current demonstration uses BM25 and the Week 3 cosine gate at 0.375. [Stable CLI guide](docs/STABLE_DEMO_GUIDE.md) · [Current completion report](docs/WEEK07_COMPLETION.md)
 
 ResearchLens is a local document question-answering tool. It searches documents for passages relevant to a question and shows their citations. Week 1 established the search and evaluation baseline. Week 2 added richer document parsing, tokenizer-aware chunking, and a persistent index.
 
@@ -71,3 +71,7 @@ Pinned CPU MiniLM QA, complete-slot checking and contextual verification recover
 ## Week 6 · Structured evidence
 
 The experimental branch adds table coordinates, source offsets, section scope and two-operand comparisons. Independent test custody and human review are still pending. [Evaluation protocol](docs/WEEK06_PROTOCOL.md) · [Results](docs/WEEK06_RESULTS.md)
+
+## Week 7 · Evidence completeness
+
+The experimental verifier handles grouped headers, explicit definitions, nearby aliases and two cited sections. It answered 30/30 supported development cases with 0/30 unsupported acceptances. Historical oracle coverage remained 3/20 and paraphrase oracle coverage remained 7/10. Independent evaluation is blocked pending human assignments. [Results](docs/WEEK07_RESULTS.md) · [Review handoff](docs/WEEK07_HANDOFF.md)
