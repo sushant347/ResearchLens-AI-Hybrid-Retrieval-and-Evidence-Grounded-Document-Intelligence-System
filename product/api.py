@@ -49,6 +49,9 @@ def route(w, method, path, body, name=""):
         case "POST", ["index"]:
             w.queue(c, rebuild=True)
             return {"status": "queued"}
+        case "POST", ["cancel"]:
+            w.cancel(c)
+            return {"status": "stopping"}
         case "POST", ["search"]:
             return w.search(c, Query.model_validate(body))
         case "POST", ["context"]:

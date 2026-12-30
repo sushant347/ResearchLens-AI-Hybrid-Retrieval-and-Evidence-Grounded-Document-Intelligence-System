@@ -2,6 +2,7 @@
 
 import json
 from concurrent.futures import ThreadPoolExecutor
+from copy import deepcopy
 from hashlib import sha256
 from threading import Lock, RLock
 from time import perf_counter, time
@@ -23,6 +24,7 @@ class Jobs(Library):
         self.cpu = Lock()
         self.worker = ThreadPoolExecutor(max_workers=1)
         self.model = model
+        self.stopping = set()
         for c in self.collections.values():
             if c["documents"] and c["status"] not in {"pending", "failed"}:
                 c["status"] = "pending"
@@ -33,10 +35,28 @@ class Jobs(Library):
             editable(c)
             if not c["documents"]:
                 raise Problem("Add a source first.")
-            self.loaded.pop(c["id"], None)
+            previous = deepcopy(c)
+            active = self.loaded.pop(c["id"], None)
             c.update(status="queued", done=0, error=None, revision=None)
-            self.save(c)
-            return self.worker.submit(self.build, c, rebuild)
+            try:
+                self.save(c)
+                return self.worker.submit(self.build, c, rebuild, previous, active)
+            except (OSError, RuntimeError):
+                c.update(previous)
+                if active:
+                    self.loaded[c["id"]] = active
+                raise
+
+    def cancel(self, c):
+        with self.lock:
+            if c["status"] not in {"queued", "indexing"}:
+                raise Problem("Indexing has already finished.", 409)
+            self.stopping.add(c["id"])
+
+    def checkpoint(self, c):
+        with self.lock:
+            if c["id"] in self.stopping:
+                raise Problem("Indexing stopped. Retry when ready.")
 
     def pages(self, c, d, rebuild):
         raw = self.original(c, d)
@@ -51,7 +71,7 @@ class Jobs(Library):
             d.update(cache=sha256(path.read_bytes()).hexdigest(), parser=PARSER_VERSION)
         return parsed
 
-    def build(self, c, rebuild):
+    def build(self, c, rebuild, previous, active):
         start = perf_counter()
         try:
             pages = []
@@ -60,6 +80,7 @@ class Jobs(Library):
             with self.lock:
                 c.update(status="indexing")
             for d in sorted(c["documents"], key=lambda x: x["name"]):
+                self.checkpoint(c)
                 with self.lock:
                     d.update(status="indexing", warnings=[])
                 try:
@@ -93,6 +114,7 @@ class Jobs(Library):
                     c["done"] += 1
                     d["updated"] = time()
                     self.save(c)
+            self.checkpoint(c)
             if not pages:
                 raise Problem("No readable sources. Inspect file warnings.")
             folder = self.folder(c)
@@ -123,6 +145,15 @@ class Jobs(Library):
                 if lookup[hit.source, hit.page][hit.start : hit.end] != hit.text:
                     raise Problem("Index citation mismatch.")
             with self.lock:
+                self.checkpoint(c)
+                if (
+                    active
+                    and previous["status"] == "ready"
+                    and any(d["status"] == "failed" for d in c["documents"])
+                ):
+                    raise Problem(
+                        "Refresh incomplete. Check the sources before retrying."
+                    )
                 self.loaded[c["id"]] = (search, lookup)
                 c.update(
                     status="partial"
@@ -136,6 +167,25 @@ class Jobs(Library):
         except Exception as exc:  # noqa: BLE001 - never leave a failed background job marked active
             with self.lock:
                 self.loaded.pop(c["id"], None)
+                self.stopping.discard(c["id"])
+                if active:
+                    try:
+                        for d in previous["documents"]:
+                            self.original(c, d)
+                    except (OSError, Problem):
+                        active = None
+                if active:
+                    self.loaded[c["id"]] = active
+                    c.clear()
+                    c.update(
+                        previous,
+                        error="Refresh stopped. The previous index is still available.",
+                    )
+                    self.save(c)
+                    return
+                for d in c["documents"]:
+                    if d["status"] == "indexing":
+                        d["status"] = "pending"
                 c.update(
                     status="failed",
                     error=str(exc)
