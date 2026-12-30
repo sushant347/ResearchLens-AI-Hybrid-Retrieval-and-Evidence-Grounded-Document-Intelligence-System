@@ -1,0 +1,105 @@
+{
+  "source": {
+    "evaluate_v7.py": "26c158cdcff8b5d5833172b33d70231ef0cf4c0435d23e490721717522ac2398",
+    "app_v7.py": "360a6bdfcbde0c48a10f01e15791c28e998196bba67b111a8cbadc73bd7deffc",
+    "docs/WEEK07_PROTOCOL.md": "2b85d7cac8e8fa88ef50e069326bec087a9b05b4d6a01fef1bd400055365c5c9",
+    "data/eval/week07_dev_manifest.json": "94c16072cca1f62e74badb10ae3ad1916ffc3971c09c6ac908c99e7b03788fd4",
+    "rag/v7/bundle.py": "474402ea9c16340454714a09ed58e28ef6c52388b450c6d02b11c08990886b34",
+    "rag/v7/hierarchy.py": "0f4deb3083a50c00bd355fa5e0f7e5283b87b41a3f18350b06892868c81eb6dd",
+    "rag/v7/__init__.py": "c96a9a2450fdd212e98421683001028d4b3825a11a4e0a96c15f9b203cb828da",
+    "tests/test_v7_bundle.py": "b8e134b25ed5b85155f1d86d580f900aa12c779ba96c61a2021d50bf32ca3d47",
+    "tests/test_v7_hierarchy.py": "96892f8694c6044e533cc52eb1f6d47fd10d47994c6e674742e8d87c08b5ec15",
+    "tests/test_v7_safety.py": "896a3b87c034c236a97785f7155faa58f8289f2545cfcb09308048773dd868f7"
+  },
+  "base": {
+    "model": "deepset/minilm-uncased-squad2",
+    "revision": "934656cdda79824eabf503ed56e15c01ddbdbe3f",
+    "code": {
+      "evaluate_v6.py": "73354547ac8a474f08dfe18d6bc9ad68e54fa5c3d2176c104a178fe1a770723c",
+      "app_v6.py": "b8f40b25e52b82da7e658bd6643c647b7ee625ce70f16b29632f49aa281100e9",
+      "rag/v6/audit.py": "bee3997b673e0f33e8c3b769a0814314c4287a0e7b79e73304e3a27a060c0dc4",
+      "rag/v6/links.py": "f8a12f3a17e6e9c93c1ccece9948de4d19d43a1967ad10b71cc609dfde0eb06b",
+      "rag/v6/pdf.py": "85e69e82a59466eb32a780d5195d681ff50e697789be0b42a5562210f07504d2",
+      "rag/v6/pipeline.py": "e5adfb69c6ebfef07c90f754557e23643b58186c388e9760367ec2fb73d08dfa",
+      "rag/v6/structure.py": "fd4bb3c2890fd56a65b799b95a09648fd9f2e6749fe4f0fcea9ca4910706f748",
+      "rag/v6/__init__.py": "84cd3ee644a2d3e400a6826b4f4ba4380e30598f944db25834bf60b5b20639b6",
+      "rag/recovery.py": "2ae122feaf04e9e8f2c3bc55ade869842160b4c11d612143cd5ca79d6596b330",
+      "docs/WEEK06_PROTOCOL.md": "38f8d50d866a1a01b0fbe7293ad91565d49e692bf67ec15fda2a585df673ebcd",
+      "tests/test_v6_dev.py": "784a71ede4b61a57fbe3aed8daa7e04c22723ede875d1ca87f6ee11d490e7613",
+      "tests/test_v6_links.py": "f41ae635ddfbad29b11107fe5446c0dc3e9027924f1698de53b715c8960580b2",
+      "tests/test_v6_pdf.py": "694818794d22ab30cf12bc877f192fc7ef3d10bfdde6ff3cea19710953651727",
+      "tests/test_v6_structure.py": "6aa8ee986d730a474e7934e53c532f7ca081dece8abfbdab1df25816401e7dfb",
+      "rag/v5/answerability.py": "cddc7b8f311f79aa7abf18f315f4f2fd1f296db997261336fa3fd47a1d7494e9",
+      "rag/v5/baseline.py": "72f8131099a37f8c0969c4d6c524c38220aa295b1dadc7f686efef0f46f0f8ae",
+      "rag/v5/claims.py": "30c3c311ff766e9c0b9ece58c2089eb71a38cbf4b50d65408b39107173f37bf5",
+      "rag/v5/metrics.py": "4cf8c99a0a5465d82219fcbd2f65040282d47843e1936ed0c11e740612321d76",
+      "rag/v5/verifier.py": "4d458db8f31010c48078f755985cbc5798ad34bc0a08cf91961725ea92050a41",
+      "rag/v5/__init__.py": "3296c78642cd3031921478b774a280c2652256ae58a0584a4fc5ac55e1c6497c",
+      "data/eval/week06_dev_manifest.json": "f6e94117f8d7bdd54763cf79c36dfdb89af30c51758692380752af3cd42966dc"
+    },
+    "threads": 4,
+    "load_seconds": 21.604601200000616,
+    "commit": "ebaa4558fafc061fc009ab032ac4245357ddf3c9",
+    "margin": 6,
+    "eligible": [
+      [
+        -80,
+        105.3472250005143,
+        3
+      ],
+      [
+        -80,
+        105.26782499982801,
+        6
+      ]
+    ],
+    "top_k": 3,
+    "depth": 10,
+    "context_chars": 240,
+    "budget": 256,
+    "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "qa_files": {
+      "config.json": "688d980e03e028843d378fb3bf9919dc4b677b24e2a6ef37c97815d5c056151b",
+      "model.safetensors": "240478c7251d5e55be35feb47177054b960259b9328af662ea3cee87ce9755a6",
+      "README.md": "4be17750ace7cfef930939987619382f61f77252bdb4b57422c369e9d6b589eb",
+      "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+      "tokenizer_config.json": "c95bd2738add69376f7b8dea64d917128f949f174daa48910c5d8bf87bad36e2",
+      "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+    },
+    "extraction": "week02 cleaned page plus v6 sidecar",
+    "protocol": "docs/WEEK06_PROTOCOL.md",
+    "selection": "safety, grounded exact answers, median stage sum",
+    "dependency_lock": "requirements-week04-lock.txt"
+  },
+  "threads": 4,
+  "load_seconds": 16.283184100000653,
+  "commit": "d1b5fd2b9c12855a2d944e12b4debd8ea25a8dd0",
+  "eligible": [
+    [
+      -60,
+      83.32990000053542,
+      120,
+      3
+    ],
+    [
+      -60,
+      83.22565000162285,
+      120,
+      6
+    ],
+    [
+      -60,
+      83.0251249972207,
+      240,
+      3
+    ],
+    [
+      -60,
+      82.92929999879561,
+      240,
+      6
+    ]
+  ],
+  "radius": 240,
+  "margin": 6
+}
