@@ -18,9 +18,10 @@ from .server import LocalServer, Workspace
 def memory():
     if os.name != "nt":
         return None
-    counters = (ctypes.c_size_t * 12)()
+    counters = (ctypes.c_size_t * 9)()
+    counters[0] = ctypes.sizeof(counters)
     if ctypes.windll.psapi.GetProcessMemoryInfo(
-        ctypes.windll.kernel32.GetCurrentProcess(),
+        ctypes.c_void_p(-1),
         ctypes.byref(counters),
         ctypes.sizeof(counters),
     ):
