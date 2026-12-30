@@ -1,5 +1,17 @@
 # ResearchLens AI
 
+## Local document search and evidence explorer
+
+Create collections, search PDF, DOCX and TXT sources, inspect highlighted passages and export saved citations. The browser interface runs locally. Results may be relevant without answering the question.
+
+[First-time setup](docs/WEEK09_PRODUCT_GUIDE.md) · [3-minute walkthrough](docs/week09/walkthrough.webm) · [Week 9 completion](docs/WEEK09_COMPLETION.md) · [Test results](docs/WEEK09_RESULTS.md)
+
+With the existing Python environment and local model cache, run `./scripts/start_product.ps1` in PowerShell and open [ResearchLens](http://127.0.0.1:8765).
+
+![Local evidence explorer with highlighted text](docs/week09/context.png)
+
+## Earlier research
+
 [Stable demo guide](docs/STABLE_DEMO_GUIDE.md) · [Week 8 completion](docs/WEEK08_COMPLETION.md) · [Week 7 completion](docs/WEEK07_COMPLETION.md) · [Project progress](ResearchLens_AI_Progress.md)
 
 Use the stable profile for ranked passage search. The experimental Week 8 verifier abstained on every exposed regression question and remains disabled by default.
