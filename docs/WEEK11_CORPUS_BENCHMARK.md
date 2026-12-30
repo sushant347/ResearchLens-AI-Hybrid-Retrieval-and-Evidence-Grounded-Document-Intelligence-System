@@ -36,11 +36,12 @@ The Ryzen 7 7435HS laptop had about 15.8 GiB RAM, four OpenMP threads, pinned CP
 
 ## Repeat
 
-Use the environment from [the validation plan](WEEK11_PLAN.md). Fetch public inputs once with network access from a fresh checkout. Compare hashes to the raw records before drawing comparisons. The extra monitoring dependency stays outside the project environment.
+Use the environment from [the validation plan](WEEK11_PLAN.md). The source downloader verifies the size and SHA-256 of each of the 29 RFC files against the published 30-file trial. Rerun it to fetch missing files after interruption. For a network-free check, run `& $py -m scripts.week11_sources --offline`. A mismatch leaves the cached file intact. Investigate it and move it aside before retrying. The scan comes from the repository. The extra monitoring dependency stays outside the project environment.
 
 ```powershell
 & $py -m pip install --target artifacts/week11/tools psutil==7.2.2
 & $py -m scripts.week11_sources
+if ($LASTEXITCODE) { throw 'Source verification failed' }
 $env:PYTHONPATH = "$PWD/artifacts/week11/tools"
 foreach ($n in 5,15,30) {
     & $py -X utf8 -m scripts.benchmark_longform artifacts/week11/new-trial $n
