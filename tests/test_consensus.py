@@ -63,3 +63,26 @@ def test_null_and_structural_gates():
     ]
     for reason in ["CONFLICT", "MISSING_SLOT", "UNCERTAIN_HEADER", "SCOPE_MISMATCH"]:
         assert not eligible("Who manages it?", dict(accepted=False, reason=reason))
+
+
+@pytest.mark.parametrize(
+    "witness,reason",
+    [
+        (dict(chunk=0, start=5, end=9, text="blue"), "NO_AGREEMENT"),
+        (dict(chunk=1, start=0, end=4, text="gold"), "NO_AGREEMENT"),
+        (dict(chunk=0, start=0, end=4, text="gray"), "NO_AGREEMENT"),
+        (dict(chunk=0, start=0, end=4, text="gold"), "CONFLICT"),
+    ],
+)
+def test_require_matching_source_offsets_and_unique_value(witness, reason):
+    query = "What color is the label?"
+    chunk = SimpleNamespace(
+        id=0, start=0, text="gold blue", source="guide.txt", page=1, sha256="abc"
+    )
+    gold = dict(chunk=0, start=0, end=4, text="gold", margin=7)
+    blue = dict(chunk=0, start=5, end=9, text="blue", margin=7)
+    candidates = [gold, blue] if reason == "CONFLICT" else [gold]
+    first = dict(slots=[query], candidates=[[witness, *candidates[1:]]], error=None)
+    second = dict(slots=[query], candidates=[candidates], error=None)
+    result = consensus(query, [chunk], first, second, 3)
+    assert not result["accepted"] and result["reason"] == reason
