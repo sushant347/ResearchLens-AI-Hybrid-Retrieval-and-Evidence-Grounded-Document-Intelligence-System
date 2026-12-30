@@ -7,7 +7,9 @@ from .proposition import ACTIONS, TYPES, mismatch
 
 def bind(slot, line, context):
     scope = ""
-    if prefix := re.match(r"In ((?:revision|version|section) [\w-]+), ", line, re.IGNORECASE):
+    if prefix := re.match(
+        r"In ((?:revision|version|section) [\w-]+), ", line, re.IGNORECASE
+    ):
         scope = prefix[1].lower()
         line = line[prefix.end() :]
     if scope != slot.scope or (scope and not context):
@@ -91,8 +93,17 @@ def proofs(slot, chunk, page, cells, context):
     ):
         yield "MISSING_CITATION", None
         return
+    if page.method == "ocr":
+        yield "MISSING_CITATION", None
+        return
+    under_heading = False
     for match in re.finditer(r"(?m)^[^\n]+", page.text):
+        if re.match(r"^(?:#{1,6}|\d+\.?|revision|section|version)\s+", match[0], re.I):
+            under_heading = True
         if match.start() < chunk.start or match.end() > chunk.end or "|" in match[0]:
+            continue
+        if under_heading:
+            yield "SCOPE_MISMATCH", None
             continue
         reason, value = bind(slot, match[0].strip(), context)
         if reason:

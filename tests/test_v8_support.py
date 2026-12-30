@@ -124,6 +124,9 @@ def test_cell_binding():
 
 
 def test_context():
+    assert not decide(
+        "Who owns the dock?", "# Old version\nTom Hall owns the dock.", "Tom Hall"
+    )["accepted"]
     text = "The dock was inspected by Kim West."
     q = "Who inspected the dock?"
     assert not decide(q, text, "Kim West", profile="E3")["accepted"]

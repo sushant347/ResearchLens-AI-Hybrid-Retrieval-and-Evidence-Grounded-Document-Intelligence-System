@@ -53,9 +53,10 @@ def parse(question):
         return None
     if m := re.fullmatch(r"(?:who|which person) (" + ACTIONS + r") " + SUB, q):
         return Slot(m[2], m[1], "person", scope, unit)
-    if m := re.fullmatch(r"what is (?:the )?(\w+) (?:of|for) " + SUB, q):
-        if m[1] in TYPES:
-            return Slot(m[2], m[1], TYPES[m[1]], scope, unit)
+    if (m := re.fullmatch(r"what is (?:the )?(\w+) (?:of|for) " + SUB, q)) and m[
+        1
+    ] in TYPES:
+        return Slot(m[2], m[1], TYPES[m[1]], scope, unit)
     for pattern, relation in [
         (r"what color is " + SUB, "color"),
         (r"how tall is " + SUB, "height"),
