@@ -1,0 +1,627 @@
+{
+  "startup_seconds": 11.39021639999919,
+  "small": {
+    "files": [
+      {
+        "name": "lumen.txt",
+        "sha256": "e34a6e16cf859b6affdb79727dc665d4e1ab596d5cd9c53cdb31f2a9ae5ebabe",
+        "size": 92,
+        "pages": 1,
+        "kind": "txt",
+        "status": "ready"
+      },
+      {
+        "name": "northwind.docx",
+        "sha256": "8fdb99ed3a7039d0d1f8483012e3c12a6c1413cb7a413442498dc8d2c53f3de0",
+        "size": 36645,
+        "pages": 1,
+        "kind": "docx",
+        "status": "ready"
+      },
+      {
+        "name": "echo.pdf",
+        "sha256": "a517e4ba61462f580e1cf82b24e018476ad4974360c0527691779ebbaba0ff6c",
+        "size": 1812,
+        "pages": 1,
+        "kind": "pdf",
+        "status": "ready"
+      }
+    ],
+    "cached": true,
+    "status": "ready",
+    "index_seconds": 0.03875219999827095,
+    "chunks": 3,
+    "ocr_pages": 0,
+    "disk_bytes": 47647,
+    "query_lengths": [
+      25,
+      23,
+      34
+    ],
+    "samples_ms": [
+      37.118100000952836,
+      36.12589999829652,
+      28.035500003170455,
+      25.197599999955855,
+      23.579299999255454,
+      21.91529999981867,
+      25.188600000547012,
+      23.76200000071549,
+      27.748500000598142,
+      26.225900001008995,
+      27.056400002038572,
+      25.78400000129477,
+      42.16989999986254,
+      18.139300002076197,
+      20.21700000113924,
+      23.367900001176167,
+      20.460399999137735,
+      25.83749999757856,
+      24.729000000661472,
+      25.02950000052806,
+      23.467799997888505,
+      26.912599998468067,
+      24.264699997729622,
+      27.398600002925377,
+      26.763399997435044,
+      24.958199999673525,
+      24.5506999999634,
+      22.594400001253234,
+      21.06100000310107,
+      19.959199998993427
+    ],
+    "percentiles_ms": [
+      24.993850000100792,
+      36.67160999975749,
+      42.16989999986254
+    ],
+    "burst_ms": [
+      28.889799999888055,
+      48.16669999854639,
+      66.7297999971197,
+      57.24259999988135,
+      54.28150000079768,
+      49.43240000284277
+    ],
+    "preview_ms": 432.20990000190795,
+    "process_mib": 469.0
+  },
+  "medium": {
+    "files": [
+      {
+        "name": "cinder.txt",
+        "sha256": "ac73cf324a28bb6118998d2c9238626ac94a9b3be529c302a9263509c1966935",
+        "size": 120,
+        "pages": 1,
+        "kind": "txt",
+        "status": "ready"
+      },
+      {
+        "name": "delta.txt",
+        "sha256": "ae8dced46b13901c858184805aef0f7f6e7a50f9948dbb0023be4aecf25ebea2",
+        "size": 130,
+        "pages": 1,
+        "kind": "txt",
+        "status": "ready"
+      },
+      {
+        "name": "echo.pdf",
+        "sha256": "a517e4ba61462f580e1cf82b24e018476ad4974360c0527691779ebbaba0ff6c",
+        "size": 1812,
+        "pages": 1,
+        "kind": "pdf",
+        "status": "ready"
+      },
+      {
+        "name": "lumen.txt",
+        "sha256": "e34a6e16cf859b6affdb79727dc665d4e1ab596d5cd9c53cdb31f2a9ae5ebabe",
+        "size": 92,
+        "pages": 1,
+        "kind": "txt",
+        "status": "ready"
+      },
+      {
+        "name": "marble.pdf",
+        "sha256": "9e33fbf745b566871232d12e3385c06566f665182af41accc9f65d85c0049196",
+        "size": 1240,
+        "pages": 1,
+        "kind": "pdf",
+        "status": "ready"
+      },
+      {
+        "name": "northwind.docx",
+        "sha256": "8fdb99ed3a7039d0d1f8483012e3c12a6c1413cb7a413442498dc8d2c53f3de0",
+        "size": 36645,
+        "pages": 1,
+        "kind": "docx",
+        "status": "ready"
+      },
+      {
+        "name": "quartz.txt",
+        "sha256": "0c7bcc742852617dcd9439944437a80c7890d5f6ef361793dd8beac98abc6c66",
+        "size": 149,
+        "pages": 1,
+        "kind": "txt",
+        "status": "ready"
+      },
+      {
+        "name": "sorrel.pdf",
+        "sha256": "862c78b9cf4d6126db4946d1e6bf1c69d5c46b1bc33269b6cb9e5660a680327a",
+        "size": 1190,
+        "pages": 1,
+        "kind": "pdf",
+        "status": "ready"
+      },
+      {
+        "name": "topaz.docx",
+        "sha256": "78ca09955b0cdb94e47b14c19dcc4553a5f74b806a6dd672acded4e2e5c1640e",
+        "size": 36640,
+        "pages": 1,
+        "kind": "docx",
+        "status": "ready"
+      },
+      {
+        "name": "willow.docx",
+        "sha256": "cfaa27818b2f5a2fcada2b72ec9b20b1c804f2a8e1c0b5e115d016c6b14dc875",
+        "size": 36615,
+        "pages": 1,
+        "kind": "docx",
+        "status": "ready"
+      }
+    ],
+    "cached": true,
+    "status": "ready",
+    "index_seconds": 0.0968892999990203,
+    "chunks": 10,
+    "ocr_pages": 0,
+    "disk_bytes": 142633,
+    "query_lengths": [
+      25,
+      23,
+      34
+    ],
+    "samples_ms": [
+      22.233299998333678,
+      21.616199999698438,
+      18.849000000045635,
+      20.69169999958831,
+      18.979799999215174,
+      19.7163000011642,
+      21.99269999982789,
+      40.379700003541075,
+      19.997800001874566,
+      18.10250000198721,
+      19.454599998425692,
+      19.355000000359723,
+      17.188200003147358,
+      17.908499998156913,
+      20.838300002651522,
+      19.30759999959264,
+      18.503799998143222,
+      21.941799997875933,
+      20.375099997181678,
+      18.759599999611964,
+      33.50160000263713,
+      22.207099998922786,
+      17.847999999503372,
+      21.79989999785903,
+      18.26010000149836,
+      18.25480000115931,
+      18.970400000398513,
+      20.758799997565802,
+      17.065800002455944,
+      18.688600001041777
+    ],
+    "percentiles_ms": [
+      19.404799999392708,
+      28.430865000700546,
+      40.379700003541075
+    ],
+    "burst_ms": [
+      27.162800000951393,
+      48.08630000115954,
+      66.96809999994002,
+      63.59320000046864,
+      59.35799999861047,
+      56.85850000008941
+    ],
+    "preview_ms": 425.64169999968726,
+    "process_mib": 488.3
+  },
+  "large": {
+    "files": [
+      {
+        "name": "cinder.txt",
+        "sha256": "ac73cf324a28bb6118998d2c9238626ac94a9b3be529c302a9263509c1966935",
+        "size": 120,
+        "pages": 1,
+        "kind": "txt",
+        "status": "ready"
+      },
+      {
+        "name": "delta.txt",
+        "sha256": "ae8dced46b13901c858184805aef0f7f6e7a50f9948dbb0023be4aecf25ebea2",
+        "size": 130,
+        "pages": 1,
+        "kind": "txt",
+        "status": "ready"
+      },
+      {
+        "name": "echo.pdf",
+        "sha256": "a517e4ba61462f580e1cf82b24e018476ad4974360c0527691779ebbaba0ff6c",
+        "size": 1812,
+        "pages": 1,
+        "kind": "pdf",
+        "status": "ready"
+      },
+      {
+        "name": "lumen.txt",
+        "sha256": "e34a6e16cf859b6affdb79727dc665d4e1ab596d5cd9c53cdb31f2a9ae5ebabe",
+        "size": 92,
+        "pages": 1,
+        "kind": "txt",
+        "status": "ready"
+      },
+      {
+        "name": "marble.pdf",
+        "sha256": "9e33fbf745b566871232d12e3385c06566f665182af41accc9f65d85c0049196",
+        "size": 1240,
+        "pages": 1,
+        "kind": "pdf",
+        "status": "ready"
+      },
+      {
+        "name": "northwind.docx",
+        "sha256": "8fdb99ed3a7039d0d1f8483012e3c12a6c1413cb7a413442498dc8d2c53f3de0",
+        "size": 36645,
+        "pages": 1,
+        "kind": "docx",
+        "status": "ready"
+      },
+      {
+        "name": "quartz.txt",
+        "sha256": "0c7bcc742852617dcd9439944437a80c7890d5f6ef361793dd8beac98abc6c66",
+        "size": 149,
+        "pages": 1,
+        "kind": "txt",
+        "status": "ready"
+      },
+      {
+        "name": "sorrel.pdf",
+        "sha256": "862c78b9cf4d6126db4946d1e6bf1c69d5c46b1bc33269b6cb9e5660a680327a",
+        "size": 1190,
+        "pages": 1,
+        "kind": "pdf",
+        "status": "ready"
+      },
+      {
+        "name": "topaz.docx",
+        "sha256": "78ca09955b0cdb94e47b14c19dcc4553a5f74b806a6dd672acded4e2e5c1640e",
+        "size": 36640,
+        "pages": 1,
+        "kind": "docx",
+        "status": "ready"
+      },
+      {
+        "name": "willow.docx",
+        "sha256": "cfaa27818b2f5a2fcada2b72ec9b20b1c804f2a8e1c0b5e115d016c6b14dc875",
+        "size": 36615,
+        "pages": 1,
+        "kind": "docx",
+        "status": "ready"
+      },
+      {
+        "name": "costume.txt",
+        "sha256": "ae0cad4d9a6bb60e26b816d22d50b63244d81a153910abc73169b1cbcf69ddb6",
+        "size": 191,
+        "pages": 1,
+        "kind": "txt",
+        "status": "ready"
+      },
+      {
+        "name": "freight.txt",
+        "sha256": "604cbe77d2fea1ee620b3fecdcf17781c973fd2feb009ce21e5629eca158f956",
+        "size": 101,
+        "pages": 1,
+        "kind": "txt",
+        "status": "ready"
+      },
+      {
+        "name": "kiln.txt",
+        "sha256": "bc9f14afced75154bc4fd7e59d5c36aa2d8eb07107b5df4e727105f66e4857fe",
+        "size": 113,
+        "pages": 1,
+        "kind": "txt",
+        "status": "ready"
+      },
+      {
+        "name": "lab.pdf",
+        "sha256": "86a0ea0799bd66f8483eee3557809235d17f48ceaf2697f67951231e707116f4",
+        "size": 876,
+        "pages": 1,
+        "kind": "pdf",
+        "status": "ready"
+      },
+      {
+        "name": "press.pdf",
+        "sha256": "dde74b1e556cfddde531dfcaa5c790b177f7dc4734b6e31260fd2fb258c01352",
+        "size": 874,
+        "pages": 1,
+        "kind": "pdf",
+        "status": "ready"
+      },
+      {
+        "name": "printing.txt",
+        "sha256": "6c88de295edec7689f90a296cf628226908ed366e549c3e6dfe63872706981cd",
+        "size": 204,
+        "pages": 1,
+        "kind": "txt",
+        "status": "ready"
+      },
+      {
+        "name": "relay.docx",
+        "sha256": "7f7893892c21971795c8aeb0b08eb10fae972695f8cf1f7d5d3bd0a85ae1e2bb",
+        "size": 36813,
+        "pages": 1,
+        "kind": "docx",
+        "status": "ready"
+      },
+      {
+        "name": "tunnel.docx",
+        "sha256": "9903249d52e73340d4294463ca93f9a9a9f08a20394004ff11c31731dc38c79c",
+        "size": 36810,
+        "pages": 1,
+        "kind": "docx",
+        "status": "ready"
+      },
+      {
+        "name": "amber.docx",
+        "sha256": "5367af10595986fa9589f99c49f6880b388540acd2d9407be776861d34f4836b",
+        "size": 36900,
+        "pages": 1,
+        "kind": "docx",
+        "status": "ready"
+      },
+      {
+        "name": "cobalt.txt",
+        "sha256": "61efaefdeee2d8a4ec5e94e7aa3e51fbc760acda132a7b518be2578a893fd5ec",
+        "size": 710,
+        "pages": 1,
+        "kind": "txt",
+        "status": "ready"
+      },
+      {
+        "name": "copper.docx",
+        "sha256": "cc8308774fedaafb13dcd08be17d2a1f5c949817afdcc1b1bf790d0fd8b29d2d",
+        "size": 36895,
+        "pages": 1,
+        "kind": "docx",
+        "status": "ready"
+      },
+      {
+        "name": "drift.txt",
+        "sha256": "a8c1b5c4317e7e5aa2b5a5073d48416351c880ed4f23450cd1c69c9d27e39426",
+        "size": 706,
+        "pages": 1,
+        "kind": "txt",
+        "status": "ready"
+      },
+      {
+        "name": "fern.txt",
+        "sha256": "1fd5d22a5095ca5abfcb7419491c8fd4b5c7dc84b86bfab57276aa73f2eb6c7b",
+        "size": 701,
+        "pages": 1,
+        "kind": "txt",
+        "status": "ready"
+      },
+      {
+        "name": "indigo.docx",
+        "sha256": "5843bd25a6a01d55d616125bbba282b5c8b61cbbd6acd7b64e73e337f879168f",
+        "size": 36898,
+        "pages": 1,
+        "kind": "docx",
+        "status": "ready"
+      },
+      {
+        "name": "maple.docx",
+        "sha256": "f78dc8b70c62b79e9f129a07e8c4398add6a14e7a399e0146f10afb204b796e3",
+        "size": 36898,
+        "pages": 1,
+        "kind": "docx",
+        "status": "ready"
+      },
+      {
+        "name": "orbit.txt",
+        "sha256": "6ac0c7d656de0c882aad66c9ec2005a61b17952bbdf664a74fbaf905dd1d5ae5",
+        "size": 697,
+        "pages": 1,
+        "kind": "txt",
+        "status": "ready"
+      },
+      {
+        "name": "plover.docx",
+        "sha256": "21d972c8252fe3f99a21739718411500f9452c9b4912a722ac713adec63f6d08",
+        "size": 36895,
+        "pages": 1,
+        "kind": "docx",
+        "status": "ready"
+      },
+      {
+        "name": "prairie.txt",
+        "sha256": "294c6b5857c8cfa7190029802cd5fe60f733bca4cde0b840572c97d47ba1607c",
+        "size": 724,
+        "pages": 1,
+        "kind": "txt",
+        "status": "ready"
+      },
+      {
+        "name": "saffron.docx",
+        "sha256": "1dab0206be9d8b3be3bfc6e1e90cb97c9d221be0e1882309aa4466747088080a",
+        "size": 36889,
+        "pages": 1,
+        "kind": "docx",
+        "status": "ready"
+      },
+      {
+        "name": "zenith.txt",
+        "sha256": "d112ba4289eb1991656c10743076f63d41a3806c2038224929514c69772fb4c4",
+        "size": 710,
+        "pages": 1,
+        "kind": "txt",
+        "status": "ready"
+      }
+    ],
+    "cached": true,
+    "status": "ready",
+    "index_seconds": 11.128231300001062,
+    "chunks": 30,
+    "ocr_pages": 0,
+    "disk_bytes": 512142,
+    "query_lengths": [
+      25,
+      23,
+      34
+    ],
+    "samples_ms": [
+      20.03849999891827,
+      22.250199999689357,
+      19.58320000267122,
+      19.810000001598382,
+      18.688700001803227,
+      20.474699998885626,
+      20.097500000701984,
+      19.6529000022565,
+      17.93320000069798,
+      19.793200001004152,
+      19.74310000150581,
+      21.97859999796492,
+      16.52950000061537,
+      21.915000001172302,
+      19.73820000057458,
+      21.106299998791656,
+      19.9560000000929,
+      18.130199998267926,
+      20.23900000131107,
+      42.40639999989071,
+      21.191299998463364,
+      20.310599997173995,
+      19.11370000016177,
+      21.786099998280406,
+      21.524600000702776,
+      38.13349999836646,
+      24.225299999670824,
+      20.283100002416177,
+      20.549199998640688,
+      20.066099998075515
+    ],
+    "percentiles_ms": [
+      20.168250001006527,
+      31.874809998953385,
+      42.40639999989071
+    ],
+    "burst_ms": [
+      29.498700001568068,
+      50.43599999771686,
+      73.62689999717986,
+      66.06979999924079,
+      62.75639999876148,
+      57.241400001657894
+    ],
+    "preview_ms": 433.14050000117277,
+    "process_mib": 507.3
+  },
+  "mixed": {
+    "files": [
+      {
+        "name": "lumen.txt",
+        "sha256": "e34a6e16cf859b6affdb79727dc665d4e1ab596d5cd9c53cdb31f2a9ae5ebabe",
+        "size": 92,
+        "pages": 1,
+        "kind": "txt",
+        "status": "ready"
+      },
+      {
+        "name": "northwind.docx",
+        "sha256": "8fdb99ed3a7039d0d1f8483012e3c12a6c1413cb7a413442498dc8d2c53f3de0",
+        "size": 36645,
+        "pages": 1,
+        "kind": "docx",
+        "status": "ready"
+      },
+      {
+        "name": "echo.pdf",
+        "sha256": "a517e4ba61462f580e1cf82b24e018476ad4974360c0527691779ebbaba0ff6c",
+        "size": 1812,
+        "pages": 1,
+        "kind": "pdf",
+        "status": "ready"
+      },
+      {
+        "name": "intake-scan.pdf",
+        "sha256": "0751e65d4071cfb044975b12502abf48a1ab42e859808db61d3784954437beb0",
+        "size": 53242,
+        "pages": 2,
+        "kind": "pdf",
+        "status": "ready"
+      }
+    ],
+    "cached": true,
+    "status": "ready",
+    "index_seconds": 0.033571299998584436,
+    "chunks": 5,
+    "ocr_pages": 2,
+    "disk_bytes": 105710,
+    "query_lengths": [
+      25,
+      23,
+      34
+    ],
+    "samples_ms": [
+      22.732499997800915,
+      21.481799998582574,
+      19.182100000762148,
+      20.452799999475246,
+      17.99310000205878,
+      18.74839999800315,
+      18.5142000009364,
+      21.66600000055041,
+      22.465799997007707,
+      21.78009999988717,
+      21.065299999463605,
+      19.313299999339506,
+      20.721200002299156,
+      20.896199999697274,
+      21.285199996782467,
+      21.29320000312873,
+      22.001299999828916,
+      21.058199999970384,
+      20.39890000014566,
+      20.010699998238124,
+      19.896400001016445,
+      21.810099999129307,
+      20.16899999944144,
+      20.88510000248789,
+      20.627199999580625,
+      19.480099999782396,
+      18.44350000101258,
+      21.04680000047665,
+      21.459299998241477,
+      22.918099999515107
+    ],
+    "percentiles_ms": [
+      20.89065000109258,
+      22.61248499744397,
+      22.918099999515107
+    ],
+    "burst_ms": [
+      25.839199999609264,
+      40.699000001040986,
+      62.249100003100466,
+      58.77870000040275,
+      61.37779999698978,
+      55.20489999980782
+    ],
+    "preview_ms": 435.0467000003846,
+    "process_mib": 527.3
+  }
+}
