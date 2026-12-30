@@ -1,6 +1,8 @@
 # ResearchLens AI
 
-[Stable demo guide](docs/STABLE_DEMO_GUIDE.md) · [Week 7 completion](docs/WEEK07_COMPLETION.md) · [Seven-week progress](ResearchLens_AI_Progress.md)
+[Stable demo guide](docs/STABLE_DEMO_GUIDE.md) · [Week 8 completion](docs/WEEK08_COMPLETION.md) · [Week 7 completion](docs/WEEK07_COMPLETION.md) · [Project progress](ResearchLens_AI_Progress.md)
+
+Use the stable profile for ranked passage search. The experimental Week 8 verifier abstained on every exposed regression question and remains disabled by default.
 
 [Week 6 structured evidence](docs/WEEK06_COMPLETION.md) · [Week 6 validation](docs/WEEK06_RESULTS.md)
 
