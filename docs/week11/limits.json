@@ -1,0 +1,14 @@
+{
+  "scan_parse_seconds": 1.533463200001279,
+  "methods": [
+    "ocr",
+    "ocr"
+  ],
+  "warnings": [],
+  "rejected": [
+    "12 MiB + 1 byte",
+    "11 blank pages",
+    "101 pages"
+  ],
+  "simulated_timeout_handled": true
+}
