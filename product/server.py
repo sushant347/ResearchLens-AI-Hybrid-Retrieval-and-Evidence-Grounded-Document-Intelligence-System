@@ -109,7 +109,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send(
             data,
             200,
-            "application/octet-stream"
+            ("image/png" if "/preview/" in path else "application/octet-stream")
             if isinstance(value, bytes)
             else "application/json",
         )

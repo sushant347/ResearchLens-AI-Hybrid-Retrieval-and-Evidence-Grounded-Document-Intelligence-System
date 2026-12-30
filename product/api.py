@@ -3,6 +3,7 @@
 from urllib.parse import unquote
 
 from .evidence import Locator, Name, Save, Selection
+from .extract import extract
 from .files import Problem
 from .library import find
 from .search import Query
@@ -48,6 +49,12 @@ def route(w, method, path, body, name=""):
             return w.search(c, Query.model_validate(body))
         case "POST", ["context"]:
             return w.context(c, Locator.model_validate(body))
+        case "GET", ["preview", key, revision, chunk]:
+            w.context(c, Locator(document_id=key, revision=revision, chunk_id=chunk))
+            hit = w.active(c)[0].by_id[chunk]
+            if hit.kind != "pdf":
+                raise Problem("PDF previews only.")
+            return extract(w.original(c, find(c["documents"], key)), f"page:{hit.page}")
         case "GET", ["bookmarks"]:
             return c["bookmarks"]
         case "POST", ["bookmarks"]:

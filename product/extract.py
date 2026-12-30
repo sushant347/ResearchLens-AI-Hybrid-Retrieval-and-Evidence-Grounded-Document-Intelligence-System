@@ -16,6 +16,10 @@ def extract(raw, kind):
             timeout=90,
             check=True,
         )
+        if kind.startswith("page:"):
+            if not result.stdout.startswith(b"\x89PNG"):
+                raise ValueError
+            return result.stdout
         return json.loads(result.stdout)
     except subprocess.TimeoutExpired:
         raise Problem("Extraction timed out after 90 seconds.") from None
@@ -59,5 +63,23 @@ def parse(raw, kind):
     return {"pages": pages, "count": count, "warnings": warnings}
 
 
+def preview(raw, number):
+    import pymupdf
+
+    with pymupdf.open(stream=raw, filetype="pdf") as doc:
+        if not 1 <= number <= len(doc):
+            raise ValueError
+        page = doc[number - 1]
+        scale = min(2, 1600 / max(page.rect.width, page.rect.height))
+        return page.get_pixmap(
+            matrix=pymupdf.Matrix(scale, scale), annots=False
+        ).tobytes("png")
+
+
 if __name__ == "__main__":
-    print(json.dumps(parse(sys.stdin.buffer.read(), sys.argv[1])))
+    raw = sys.stdin.buffer.read()
+    kind = sys.argv[1]
+    if kind.startswith("page:"):
+        sys.stdout.buffer.write(preview(raw, int(kind.split(":")[1])))
+    else:
+        print(json.dumps(parse(raw, kind)))

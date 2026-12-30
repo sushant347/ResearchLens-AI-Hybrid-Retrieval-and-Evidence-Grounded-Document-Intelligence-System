@@ -131,7 +131,7 @@ class Jobs(Library):
                     seconds=perf_counter() - start,
                 )
                 self.save(c)
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001 - never leave a failed background job marked active
             with self.lock:
                 self.loaded.pop(c["id"], None)
                 c.update(
